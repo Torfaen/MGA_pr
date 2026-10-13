@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 from maa.controller import CustomController
 from maa.custom_action import CustomAction
+from maa.custom_recognition import CustomRecognition
 from maa.resource import Resource
 from maa.tasker import LoggingLevelEnum, Tasker
 
@@ -183,3 +184,42 @@ with contextlib.redirect_stdout(io.StringIO()):
             assert tasker.get_node_detail(job.get().node_id_list[-1]).name == tracker._SLOT_NEXT[slot]
 print(f"原生流水线 {cases} 个完成/失败/软跳过场景及 3 个类别不明返回场景通过。")
 print("原生流水线 15 个特殊委托跳过/内容不明返回场景通过。")
+
+
+class RoleScreenSequence(CustomRecognition):
+    """Simulate visible controls while retaining the production next/on_error graph."""
+
+    def analyze(self, context, argv):
+        if self.remaining and argv.node_name == self.remaining[0]:
+            self.remaining.pop(0)
+            return (1053, 551, 55, 38)
+        return None
+
+
+screens = RoleScreenSequence()
+assert resource.register_custom_recognition("RoleScreenSequence", screens)
+for state, sequence in {
+    "未承接": ["角色要求_承接强化部队", "角色要求_剧情略过", "角色要求_挑战强化部队"],
+    "已承接未完成": ["角色要求_挑战强化部队"],
+    "可报告": ["角色要求_点击报告提交", "角色要求_报告剧情略过",
+               "角色要求_点击回报完成", "角色要求_点击OK确认", "角色要求_点击每周报酬继续"],
+}.items():
+    overrides = json.loads(json.dumps(base))
+    for name, node in role_nodes.items():
+        if node.get("recognition", {}).get("type") in ("OCR", "TemplateMatch"):
+            overrides[name]["recognition"] = {
+                "type": "Custom", "param": {"custom_recognition": "RoleScreenSequence"}
+            }
+    # Stop the unfinished scenarios at the recognized challenge control; the
+    # report scenario runs through the shared completion/confirmation/reward path.
+    overrides[sequence[-1]]["next"] = []
+    screens.remaining = list(sequence)
+    controller.clicks.clear()
+    job = tasker.post_task("角色要求_强化部队操作轮询", overrides).wait()
+    assert job.status.succeeded, state
+    visited = [tasker.get_node_detail(node_id).name for node_id in job.get().node_id_list]
+    assert not screens.remaining, (state, screens.remaining, visited)
+    assert [name for name in visited if name in sequence] == sequence, (state, visited)
+    assert len(controller.clicks) == len(sequence), (state, controller.clicks)
+    assert "角色要求_查找失败" not in visited, (state, visited)
+print("强化部队未承接、已承接未完成、可报告（含确认和奖励）3 个状态分支检查通过。")
