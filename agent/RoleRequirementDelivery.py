@@ -25,6 +25,7 @@ _TARGET_IMAGE_ROI = [53, 123, 424, 440]
 _UNIT_LIBRARY = Path(__file__).resolve().parent.parent / "assets" / "resource" / "units_info"
 _KOMA_FEATURE_TEMPLATE = "角色要求/当前目标棋子.png"
 _KOMA_FEATURE_NODE = "角色要求_开发路线图目标棋子FeatureMatch"
+_SCROLL_ACQUISITION_NODE = "角色要求_上滑查找开发入口"
 
 
 def _parse_params(raw: str) -> dict:
@@ -128,6 +129,9 @@ class RoleRequirementDeliveryRememberTarget(CustomAction):
         global _target_unit_image, _target_unit_id, _target_koma_image
 
         params = _parse_params(argv.custom_action_param)
+        if not context.clear_hit_count(_SCROLL_ACQUISITION_NODE):
+            print("MGA_TASK_FAILED: [角色要求] 无法重置开发入口上滑次数")
+            return False
         image = _screencap(context)
         _target_unit_image = None
         _target_unit_id = ""

@@ -572,7 +572,7 @@
             "type": "Custom"
         },
       "next": [
-        "角色要求_点击移动交付机体"
+        "角色要求_查找开发移动入口"
       ],
         "on_error": [
             "角色要求_查找失败"
@@ -582,6 +582,58 @@
         "type": "DirectHit"
       },
       "timeout": 10000
+    },
+    "角色要求_查找开发移动入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_查找开发移动入口",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_查找开发移动入口",
+            "Node.Action.Failed": "节点动作失败：角色要求_查找开发移动入口",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_查找开发移动入口（请检查动作、识别结果或等待超时）"
+        },
+        "action": {
+            "type": "DoNothing",
+            "param": {}
+        },
+        "next": [
+            "角色要求_点击移动交付机体",
+            "角色要求_上滑查找开发入口"
+        ],
+        "on_error": [
+            "角色要求_查找失败"
+        ],
+        "timeout": 3000
+    },
+    "角色要求_上滑查找开发入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_上滑查找开发入口",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_上滑查找开发入口",
+            "Node.Action.Failed": "节点动作失败：角色要求_上滑查找开发入口",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_上滑查找开发入口（请检查动作、识别结果或等待超时）"
+        },
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["主要获得方式"],
+                "roi": [500, 35, 330, 70]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [640, 360],
+                "end": [640, 150],
+                "duration": 400
+            }
+        },
+        "max_hit": 8,
+        "post_wait_freezes": 400,
+        "next": [
+            "角色要求_查找开发移动入口"
+        ],
+        "on_error": [
+            "角色要求_查找失败"
+        ],
+        "timeout": 3000
     },
     "角色要求_点击移动交付机体": {
         "$__mpe_code": {
@@ -615,8 +667,8 @@
                 "roi": [
                     500,
                     100,
-                    190,
-                    300
+                    210,
+                    505
                 ]
             },
             "type": "OCR"
