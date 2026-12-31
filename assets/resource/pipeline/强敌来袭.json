@@ -31,6 +31,12 @@
         }
     },
     "寻找目标历史战斗": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：寻找目标历史战斗",
+            "Node.Action.Succeeded": "节点动作完成：寻找目标历史战斗",
+            "Node.Action.Failed": "节点动作失败：寻找目标历史战斗",
+            "Node.PipelineNode.Failed": "节点流程异常：寻找目标历史战斗（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 800,
         "rate_limit": 150,
         "next": [
@@ -67,6 +73,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：寻找目标历史战斗_匹配",
+            "Node.Action.Failed": "节点动作失败：寻找目标历史战斗_匹配",
+            "Node.PipelineNode.Failed": "节点流程异常：寻找目标历史战斗_匹配（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "已点击历史战斗列表机体"
         },
         "next": [
@@ -80,6 +89,12 @@
         }
     },
     "尝试下滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：尝试下滑动",
+            "Node.Action.Succeeded": "节点动作完成：尝试下滑动",
+            "Node.Action.Failed": "节点动作失败：尝试下滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：尝试下滑动（请检查动作、识别结果或等待超时）"
+        },
         "max_hit": 3,
         "action": {
             "type": "Swipe",
@@ -109,6 +124,12 @@
         }
     },
     "强敌来袭：主页返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：主页返回",
+            "Node.Action.Succeeded": "节点动作完成：强敌来袭：主页返回",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：主页返回",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：主页返回（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Custom",
             "param": {
@@ -123,6 +144,12 @@
         }
     },
     "强敌来袭：入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：入口",
+            "Node.Action.Succeeded": "节点动作完成：强敌来袭：入口",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：入口",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：入口（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 5000,
         "next": [
             "强敌来袭：检测主画面",
@@ -155,6 +182,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：关卡选择",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：关卡选择",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：关卡选择（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "选择关卡点击成功"
         },
         "next": [
@@ -169,17 +199,10 @@
     },
     "强敌来袭：前往事件": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    0,
-                    360,
-                    1280,
-                    360
-                ],
-                "template": [
-                    "前往事件.PNG"
-                ]
+                "all_of": ["强敌来袭：已选普通活动", "强敌来袭：前往按钮文字"],
+                "box_index": 1
             }
         },
         "action": {
@@ -187,6 +210,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：前往事件",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：前往事件",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：前往事件（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "前往事件点击成功"
         },
         "next": [
@@ -219,6 +245,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：开始进入关卡",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：开始进入关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：开始进入关卡（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "进入关卡点击成功（强敌来袭）"
         },
         "next": [
@@ -233,20 +262,16 @@
     },
     "强敌来袭：强敌界面检测": {
         "recognition": {
-            "type": "OCR",
+            "type": "And",
             "param": {
-                "roi": [
-                    0,
-                    0,
-                    320,
-                    90
-                ],
-                "expected": [
-                    "强敌来袭"
-                ]
+                "all_of": ["强敌来袭：普通页面标题", "强敌来袭：普通页面关卡选择"]
             }
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：强敌界面检测",
+            "Node.Action.Succeeded": "节点动作完成：强敌来袭：强敌界面检测",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：强敌界面检测",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：强敌界面检测（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "进入强敌来袭界面成功"
         },
         "next": [
@@ -266,6 +291,18 @@
             }
         }
     },
+    "强敌来袭：普通页面标题": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"roi": [85, 0, 330, 76], "expected": ["^[强強][敌敵][来來][袭襲]$"]}
+        }
+    },
+    "强敌来袭：普通页面关卡选择": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"roi": [930, 521, 350, 125], "expected": ["^[关關]卡[选選][择擇]$"]}
+        }
+    },
     "强敌来袭：强敌目标进入成功检测": {
         "recognition": {
             "type": "OCR",
@@ -282,6 +319,10 @@
             }
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：强敌目标进入成功检测",
+            "Node.Action.Succeeded": "节点动作完成：强敌来袭：强敌目标进入成功检测",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：强敌目标进入成功检测",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：强敌目标进入成功检测（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "强敌目标进入成功：已识别「选择关卡」"
         },
         "next": [
@@ -305,6 +346,10 @@
             }
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：检测主画面",
+            "Node.Action.Succeeded": "节点动作完成：强敌来袭：检测主画面",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：检测主画面",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：检测主画面（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "检测到当前为主画面（强敌来袭）"
         },
         "next": [
@@ -321,26 +366,24 @@
         "recognition": {
             "type": "OCR",
             "param": {
-                "roi": [
-                    426,
-                    0,
-                    427,
-                    720
-                ],
-                "expected": [
-                    "事件"
-                ]
+                "roi": [605, 315, 335, 140],
+                "expected": ["^EVENT$"]
             }
         },
         "action": {
             "type": "Click",
-            "param": {}
+            "param": {"target": [758, 366, 32, 30]}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：进入事件关",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：进入事件关",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：进入事件关（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "进入事件关点击成功"
         },
+        "post_delay": 750,
         "next": [
-            "强敌来袭：选择强敌来袭"
+            "强敌来袭：选择强敌来袭",
+            "强敌来袭：翻找普通活动"
         ],
         "$__mpe_code": {
             "position": {
@@ -371,6 +414,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：进入出击准备",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：进入出击准备",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：进入出击准备（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "强敌来袭：右下区识别「挑战」，接入战斗出击链"
         },
         "next": [
@@ -385,35 +431,26 @@
     },
     "强敌来袭：选择强敌来袭": {
         "recognition": {
-            "type": "OCR",
+            "type": "Custom",
             "param": {
-                "roi": [
-                    0,
-                    0,
-                    256,
-                    720
-                ],
-                "expected": [
-                    "强敌来袭"
-                ]
+                "roi": [0, 72, 253, 451],
+                "custom_recognition": "OrdinaryStrongEnemyEvent"
             }
         },
         "action": {
             "type": "Click",
             "param": {}
         },
-        "timeout": 3000,
+        "post_delay": 550,
+        "timeout": 5000,
         "focus": {
-            "Node.Action.Succeeded": "选择强敌来袭成功"
+            "Node.Action.Starting": "节点开始：强敌来袭：选择强敌来袭",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：选择强敌来袭",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：选择强敌来袭（请检查动作、识别结果或等待超时）",
+            "Node.Action.Succeeded": "已点击普通强敌来袭卡片"
         },
         "next": [
             "强敌来袭：前往事件"
-        ],
-        "on_error": [
-            {
-                "name": "强敌来袭：选择强敌来袭重试",
-                "jump_back": true
-            }
         ],
         "$__mpe_code": {
             "position": {
@@ -422,21 +459,67 @@
             }
         }
     },
-    "强敌来袭：选择强敌来袭重试": {
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_delay": 600,
-        "timeout": 3000,
-        "focus": {
-            "Node.Action.Succeeded": "未识别到强敌来袭入口，稍后单步重试"
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 660,
-                "y": -87
+    "强敌来袭：活动列表文字": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"expected": [".+"]}
+        }
+    },
+    "强敌来袭：已选普通活动": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "roi": [0, 72, 253, 451],
+                "custom_recognition": "OrdinaryStrongEnemyEvent",
+                "custom_recognition_param": {"selected": true}
             }
+        }
+    },
+    "强敌来袭：详情特务文字": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"roi": [250, 410, 580, 208], "expected": ["特[务務]|模式"]}
+        }
+    },
+    "强敌来袭：前往按钮文字": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"roi": [960, 510, 320, 150], "expected": ["^前往事件$"]}
+        }
+    },
+    "强敌来袭：普通活动卡标记": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {"template": ["强敌来袭/强敌来袭.PNG"], "threshold": [0.88]}
+        }
+    },
+    "强敌来袭：事件列表标题": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"roi": [80, 0, 215, 70], "expected": ["^事件$"]}
+        }
+    },
+    "强敌来袭：翻找普通活动": {
+        "recognition": {
+            "type": "And",
+            "param": {"all_of": ["强敌来袭：事件列表标题"]}
+        },
+        "action": {
+            "type": "Custom",
+            "param": {"custom_action": "FindOrdinaryStrongEnemy"}
+        },
+        "next": ["强敌来袭：选择强敌来袭"],
+        "focus": {
+            "Node.Action.Failed": "MGA_TASK_FAILED: 未能确认普通强敌来袭的活动列表，请检查画面"
+        }
+    },
+    "强敌来袭：普通活动未找到": {
+        "recognition": {
+            "type": "And",
+            "param": {"all_of": ["强敌来袭：事件列表标题"]}
+        },
+        "focus": {
+            "Node.Action.Succeeded": "普通强敌来袭未开放，已跳过本项"
         }
     },
     "强敌来袭：选择机体": {
@@ -445,7 +528,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "强敌来袭/斯德毕尔.PNG"
+                    "强敌来袭/魔鬼高达Jr.PNG"
                 ],
                 "threshold": [
                     0.65
@@ -457,6 +540,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：强敌来袭：选择机体",
+            "Node.Action.Failed": "节点动作失败：强敌来袭：选择机体",
+            "Node.PipelineNode.Failed": "节点流程异常：强敌来袭：选择机体（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "已点击机体选项"
         },
         "next": [
@@ -493,6 +579,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：进入历史战斗",
+            "Node.Action.Failed": "节点动作失败：进入历史战斗",
+            "Node.PipelineNode.Failed": "节点流程异常：进入历史战斗（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "已进入历史战斗页签"
         },
         "next": [
