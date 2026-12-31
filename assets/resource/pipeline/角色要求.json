@@ -4,6 +4,38 @@
             "filename": "角色要求"
         }
     },
+    "角色要求_收据后等待列表": {
+        "action": "DoNothing",
+        "post_delay": 2000,
+        "next": ["角色要求_列表前关闭每周报酬", "角色要求_收据后确认列表"],
+        "timeout": 10000
+    },
+    "角色要求_列表前关闭每周报酬": {
+        "recognition": {
+            "type": "And",
+            "param": {"all_of": ["角色要求_周报酬中央标题", "角色要求_周报酬底部继续"], "box_index": 1}
+        },
+        "action": "Click",
+        "next": ["角色要求_收据后确认列表"],
+        "timeout": 10000,
+        "focus": {"Node.Action.Succeeded": "角色要求已点击每周报酬的继续提示"}
+    },
+    "角色要求_周报酬中央标题": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^[每海]周报酬$"], "roi": [500, 210, 290, 85]}}
+    },
+    "角色要求_周报酬底部继续": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^[-－—]?[ ]*TAP[ ]*TO[ ]*NEXT[ ]*[-－—]?$"], "roi": [500, 596, 280, 85]}}
+    },
+    "角色要求_收据后确认列表": {
+        "recognition": {"type": "And", "param": {"all_of": ["角色要求_列表要求信息", "角色要求_列表达成数"]}},
+        "next": ["角色要求_等待角色列表_全检查"]
+    },
+    "角色要求_列表要求信息": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^要求信息$"], "roi": [1080, 4, 190, 72]}}
+    },
+    "角色要求_列表达成数": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^达成数$"], "roi": [345, 562, 139, 66]}}
+    },
     "角色要求入口": {
         "$__mpe_code": {
             "position": {
@@ -12,10 +44,16 @@
             }
         },
         "action": {
-            "param": {},
+            "param": {
+                "target": [830, 682, 1, 1]
+            },
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求入口",
+            "Node.Action.Succeeded": "节点动作完成：角色要求入口",
+            "Node.Action.Failed": "节点动作失败：角色要求入口",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求入口（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始查找角色要求"
         },
         "next": [
@@ -28,11 +66,12 @@
             "param": {
                 "expected": [
                     "个人基地"
-                ]
+                ],
+                "roi": [744, 650, 174, 70]
             },
             "type": "OCR"
         },
-        "timeout": 2000
+        "timeout": 15000
     },
     "角色要求_返回主页": {
         "$__mpe_code": {
@@ -48,6 +87,9 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Starting": "MGA_TASK_FAILED: 未确认进入个人基地，开始返回主页",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_返回主页",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_返回主页（请检查动作、识别结果或等待超时）",
             "Node.Action.Failed": "MGA_TASK_FAILED: 强制返回主页失败"
         },
         "recognition": {
@@ -57,6 +99,12 @@
         "timeout": 5000
     },
     "角色要求_记录开始": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_记录开始",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_记录开始",
+            "Node.Action.Failed": "节点动作失败：角色要求_记录开始",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_记录开始（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -820,
@@ -73,18 +121,30 @@
             "type": "Custom"
         },
         "next": [
+            "点击角色要求",
             "角色要求_右复位"
         ],
         "on_error": [
             "角色要求_查找失败"
         ],
         "recognition": {
-            "param": {},
-            "type": "DirectHit"
+            "param": {
+                "expected": [
+                    "个人基地"
+                ],
+                "roi": [0, 0, 240, 75]
+            },
+            "type": "OCR"
         },
         "timeout": 5000
     },
     "角色要求_右复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_右复位",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_右复位",
+            "Node.Action.Failed": "节点动作失败：角色要求_右复位",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_右复位（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1237,
@@ -116,6 +176,12 @@
         "repeat": 4
     },
     "角色要求_上复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_上复位",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_上复位",
+            "Node.Action.Failed": "节点动作失败：角色要求_上复位",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_上复位（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 944,
@@ -147,6 +213,12 @@
         "repeat": 4
     },
     "角色要求_尝试下滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_尝试下滑动",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_尝试下滑动",
+            "Node.Action.Failed": "节点动作失败：角色要求_尝试下滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_尝试下滑动（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1650,
@@ -179,6 +251,12 @@
         "post_wait_freezes": 200
     },
     "角色要求_向左滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_向左滑动",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_向左滑动",
+            "Node.Action.Failed": "节点动作失败：角色要求_向左滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_向左滑动（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1542,
@@ -233,6 +311,10 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：点击角色要求",
+            "Node.Action.Succeeded": "节点动作完成：点击角色要求",
+            "Node.Action.Failed": "节点动作失败：点击角色要求",
+            "Node.PipelineNode.Failed": "节点流程异常：点击角色要求（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "已找到角色要求，点击进入"
         },
         "next": [
@@ -252,6 +334,12 @@
         "timeout": 15000
     },
     "角色要求_等待角色列表_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待角色列表_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待角色列表_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待角色列表_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待角色列表_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1840,
@@ -286,6 +374,12 @@
         "timeout": 10000
     },
     "角色要求_左角色距离更新跳过_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_左角色距离更新跳过_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_左角色距离更新跳过_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_左角色距离更新跳过_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_左角色距离更新跳过_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2060,
@@ -323,6 +417,12 @@
         "timeout": 3000
     },
     "角色要求_点击左角色_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击左角色_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击左角色_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击左角色_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击左角色_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2060,
@@ -358,6 +458,12 @@
         }
     },
     "角色要求_记录当前角色跳过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_记录当前角色跳过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_记录当前角色跳过",
+            "Node.Action.Failed": "节点动作失败：角色要求_记录当前角色跳过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_记录当前角色跳过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2420,
@@ -385,6 +491,12 @@
         "timeout": 5000
     },
     "角色要求_当前角色返回列表_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_当前角色返回列表_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_当前角色返回列表_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_当前角色返回列表_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_当前角色返回列表_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2500,
@@ -420,6 +532,12 @@
         ]
     },
     "角色要求_检查中角色更新_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检查中角色更新_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检查中角色更新_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检查中角色更新_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检查中角色更新_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2720,
@@ -441,6 +559,12 @@
         "timeout": 3000
     },
     "角色要求_中角色距离更新跳过_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_中角色距离更新跳过_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_中角色距离更新跳过_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_中角色距离更新跳过_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_中角色距离更新跳过_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2720,
@@ -478,6 +602,12 @@
         "timeout": 3000
     },
     "角色要求_点击中角色_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击中角色_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击中角色_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击中角色_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击中角色_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2060,
@@ -513,6 +643,12 @@
         }
     },
     "角色要求_检查右角色更新_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检查右角色更新_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检查右角色更新_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检查右角色更新_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检查右角色更新_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2940,
@@ -534,6 +670,12 @@
         "timeout": 3000
     },
     "角色要求_右角色距离更新跳过_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_右角色距离更新跳过_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_右角色距离更新跳过_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_右角色距离更新跳过_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_右角色距离更新跳过_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2940,
@@ -571,6 +713,12 @@
         "timeout": 3000
     },
     "角色要求_点击右角色_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击右角色_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击右角色_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击右角色_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击右角色_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2060,
@@ -606,6 +754,12 @@
         }
     },
     "角色要求_等待角色要求报告": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待角色要求报告",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待角色要求报告",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待角色要求报告",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待角色要求报告（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 4700,
@@ -650,6 +804,9 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击报告提交",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击报告提交",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击报告提交（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "角色要求已点击报告提交"
         },
         "next": [
@@ -675,6 +832,12 @@
         "timeout": 10000
     },
     "角色要求_报告剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_报告剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_报告剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_报告剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_报告剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 5140,
@@ -719,6 +882,9 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击回报完成",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击回报完成",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击回报完成（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "角色要求任务回报完成"
         },
         "next": [
@@ -744,6 +910,15 @@
         "timeout": 10000
     },
     "角色要求_回报后状态轮询": {
+        "anchor": {
+            "角色要求_TAP返回": "角色要求_回报后状态轮询"
+        },
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_回报后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_回报后状态轮询",
+            "Node.Action.Failed": "节点动作失败：角色要求_回报后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_回报后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 5480,
@@ -758,14 +933,65 @@
             "角色要求_点击特殊要求提示",
             "角色要求_点击回报完成",
             "角色要求_点击交付完成",
-            "角色要求_点击OK确认"
+            "角色要求_点击OK确认",
+            "角色要求_点击TAP_TO_NEXT"
         ],
         "on_error": [
             "角色要求_查找失败"
         ],
         "timeout": 10000
     },
+    "角色要求_点击TAP_TO_NEXT": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击TAP_TO_NEXT",
+            "Node.Action.Succeeded": "角色要求已点击 TAP TO NEXT",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击TAP_TO_NEXT",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击TAP_TO_NEXT（请检查动作、识别结果或等待超时）"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 5580,
+                "y": 500
+            }
+        },
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "TAP",
+                    "NEXT"
+                ],
+                "roi": [
+                    360,
+                    520,
+                    560,
+                    180
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {}
+        },
+        "next": [
+            {
+                "name": "角色要求_TAP返回",
+                "anchor": true
+            }
+        ],
+        "on_error": [
+            "角色要求_查找失败"
+        ],
+        "post_delay": 500,
+        "timeout": 10000
+    },
     "角色要求_点击交付完成": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击交付完成",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击交付完成",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击交付完成",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击交付完成（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 5480,
@@ -793,6 +1019,12 @@
         "timeout": 10000
     },
     "角色要求_点击特殊要求提示": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击特殊要求提示",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击特殊要求提示",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击特殊要求提示",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击特殊要求提示（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 5580,
@@ -834,14 +1066,16 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击OK确认",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击OK确认",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击OK确认（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "角色要求任务已点击OK确认"
         },
         "next": [
-            "角色要求_点击每周报酬继续",
-            "角色要求_报酬后返回界面"
+            "角色要求_报酬后状态轮询"
         ],
         "on_error": [
-            "角色要求_报酬弹窗已结束"
+            "角色要求_查找失败"
         ],
         "recognition": {
             "param": {
@@ -862,6 +1096,30 @@
         },
         "timeout": 10000
     },
+    "角色要求_报酬后状态轮询": {
+        "anchor": {
+            "角色要求_TAP返回": "角色要求_报酬后状态轮询"
+        },
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_报酬后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_报酬后状态轮询",
+            "Node.Action.Failed": "节点动作失败：角色要求_报酬后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_报酬后状态轮询（请检查动作、识别结果或等待超时）"
+        },
+        "action": {
+            "type": "DoNothing",
+            "param": {}
+        },
+        "next": [
+            "角色要求_点击TAP_TO_NEXT",
+            "角色要求_点击每周报酬继续",
+            "角色要求_报酬弹窗已结束"
+        ],
+        "on_error": [
+            "角色要求_查找失败"
+        ],
+        "timeout": 10000
+    },
     "角色要求_点击每周报酬继续": {
         "recognition": {
             "type": "OCR",
@@ -877,11 +1135,27 @@
             }
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击每周报酬继续",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击每周报酬继续",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击每周报酬继续（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "角色要求已点击每周报酬 TAP TO NEXT"
         },
-        "post_delay": 500
+        "next": [
+            "角色要求_报酬后状态轮询"
+        ],
+        "on_error": [
+            "角色要求_查找失败"
+        ],
+        "post_delay": 500,
+        "timeout": 10000
     },
     "角色要求_报酬后返回界面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_报酬后返回界面",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_报酬后返回界面",
+            "Node.Action.Failed": "节点动作失败：角色要求_报酬后返回界面",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_报酬后返回界面（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -896,14 +1170,38 @@
         }
     },
     "角色要求_报酬弹窗已结束": {
+        "anchor": {
+            "角色要求_TAP返回": "角色要求_报酬后状态轮询"
+        },
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_报酬弹窗已结束",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_报酬弹窗已结束",
+            "Node.Action.Failed": "节点动作失败：角色要求_报酬弹窗已结束",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_报酬弹窗已结束（请检查动作、识别结果或等待超时）"
+        },
+        "inverse": true,
         "recognition": {
-            "type": "DirectHit",
-            "param": {}
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    "角色要求_点击TAP_TO_NEXT",
+                    "角色要求_点击每周报酬继续"
+                ]
+            }
         },
         "action": {
             "type": "DoNothing",
             "param": {}
-        }
+        },
+        "next": [
+            "角色要求_点击TAP_TO_NEXT",
+            "角色要求_点击每周报酬继续",
+            "角色要求_报酬后返回界面"
+        ],
+        "on_error": [
+            "角色要求_查找失败"
+        ],
+        "timeout": 10000
     },
     "角色要求_完成": {
         "$__mpe_code": {
@@ -922,6 +1220,9 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_完成",
+            "Node.Action.Failed": "节点动作失败：角色要求_完成",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_完成（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "角色要求流程结束"
         },
         "recognition": {
@@ -943,10 +1244,19 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Succeeded": "节点动作完成：角色要求_查找失败",
+            "Node.Action.Failed": "节点动作失败：角色要求_查找失败",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_查找失败（请检查动作、识别结果或等待超时）",
             "Node.Action.Starting": "MGA_TASK_FAILED: 角色要求查找失败，4次未找到角色要求，跳过该任务，开始返回主页"
         }
     },
     "角色要求_点击当前角色_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击当前角色_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击当前角色_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击当前角色_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击当前角色_全检查（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "recognition": {
             "type": "DirectHit",
@@ -978,6 +1288,12 @@
         "timeout": 3000
     },
     "角色要求_处理失败返回列表": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_处理失败返回列表",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_处理失败返回列表",
+            "Node.Action.Failed": "节点动作失败：角色要求_处理失败返回列表",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_处理失败返回列表（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}

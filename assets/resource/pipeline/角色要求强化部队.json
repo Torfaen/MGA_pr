@@ -5,6 +5,12 @@
         }
     },
     "角色要求_处理强化部队": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_处理强化部队",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_处理强化部队",
+            "Node.Action.Failed": "节点动作失败：角色要求_处理强化部队",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_处理强化部队（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1620,
@@ -23,7 +29,7 @@
             "type": "Custom"
         },
         "next": [
-            "角色要求_等待角色列表_全检查"
+            "角色要求_收据后等待列表"
         ],
         "on_error": [
             "角色要求_查找失败"
@@ -35,6 +41,12 @@
         "timeout": 10000
     },
     "角色要求_检测强化部队_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检测强化部队_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检测强化部队_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检测强化部队_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检测强化部队_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2280,
@@ -68,6 +80,12 @@
         "timeout": 3000
     },
     "角色要求_强化部队操作轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_强化部队操作轮询",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_强化部队操作轮询",
+            "Node.Action.Failed": "节点动作失败：角色要求_强化部队操作轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_强化部队操作轮询（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1620,
@@ -89,6 +107,12 @@
         "timeout": 10000
     },
     "角色要求_承接强化部队": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_承接强化部队",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_承接强化部队",
+            "Node.Action.Failed": "节点动作失败：角色要求_承接强化部队",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_承接强化部队（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1620,
@@ -119,6 +143,12 @@
         "timeout": 5000
     },
     "角色要求_剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1840,
@@ -152,6 +182,12 @@
         "timeout": 30000
     },
     "角色要求_挑战强化部队": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_挑战强化部队",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_挑战强化部队",
+            "Node.Action.Failed": "节点动作失败：角色要求_挑战强化部队",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_挑战强化部队（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2060,
@@ -182,6 +218,12 @@
         "timeout": 10000
     },
     "角色要求_点击排列顺序按钮": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击排列顺序按钮",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击排列顺序按钮",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击排列顺序按钮",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击排列顺序按钮（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2280,
@@ -233,6 +275,9 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击左上角机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击左上角机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击左上角机体（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "角色要求强化部队已点击左上角机体"
         },
         "next": [
@@ -245,6 +290,12 @@
         "timeout": 10000
     },
     "角色要求_等待单位资料页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待单位资料页",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待单位资料页",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待单位资料页",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待单位资料页（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2720,
@@ -278,6 +329,12 @@
         "timeout": 10000
     },
     "角色要求_点击LV强化": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击LV强化",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击LV强化",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击LV强化",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击LV强化（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2940,
@@ -308,6 +365,12 @@
         "timeout": 5000
     },
     "角色要求_等待提升LV弹窗": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待提升LV弹窗",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待提升LV弹窗",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待提升LV弹窗",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待提升LV弹窗（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3160,
@@ -341,6 +404,12 @@
         "timeout": 10000
     },
     "角色要求_点击LV右箭头四次": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击LV右箭头四次",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击LV右箭头四次",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击LV右箭头四次",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击LV右箭头四次（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3380,
@@ -376,6 +445,12 @@
         "timeout": 5000
     },
     "角色要求_点击提升LV": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击提升LV",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击提升LV",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击提升LV",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击提升LV（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3600,
@@ -406,6 +481,12 @@
         "timeout": 15000
     },
     "角色要求_点击提升结果TAP": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击提升结果TAP",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击提升结果TAP",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击提升结果TAP",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击提升结果TAP（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3820,
@@ -437,6 +518,12 @@
         "timeout": 15000
     },
     "角色要求_点击返回到机库": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击返回到机库",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击返回到机库",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击返回到机库",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击返回到机库（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 4040,
@@ -470,6 +557,12 @@
         "timeout": 10000
     },
     "角色要求_等待机库强化页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待机库强化页",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待机库强化页",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待机库强化页",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待机库强化页（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 4260,
@@ -503,6 +596,12 @@
         "timeout": 10000
     },
     "角色要求_点击返回到角色要求": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击返回到角色要求",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击返回到角色要求",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击返回到角色要求",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击返回到角色要求（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 4480,

@@ -5,6 +5,12 @@
         }
     },
     "角色要求_处理调度资金": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_处理调度资金",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_处理调度资金",
+            "Node.Action.Failed": "节点动作失败：角色要求_处理调度资金",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_处理调度资金（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1840,
@@ -23,7 +29,7 @@
             "type": "Custom"
         },
         "next": [
-            "角色要求_等待角色列表_全检查"
+            "角色要求_收据后等待列表"
         ],
         "on_error": [
             "角色要求_查找失败"
@@ -35,6 +41,12 @@
         "timeout": 10000
     },
     "角色要求_检测调度资金_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检测调度资金_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检测调度资金_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检测调度资金_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检测调度资金_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2280,
@@ -68,6 +80,12 @@
         "timeout": 3000
     },
     "角色要求_调度资金操作轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_调度资金操作轮询",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_调度资金操作轮询",
+            "Node.Action.Failed": "节点动作失败：角色要求_调度资金操作轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_调度资金操作轮询（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1620,
@@ -88,6 +106,12 @@
         "timeout": 10000
     },
     "角色要求_承接调度资金": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_承接调度资金",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_承接调度资金",
+            "Node.Action.Failed": "节点动作失败：角色要求_承接调度资金",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_承接调度资金（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1840,
@@ -121,6 +145,12 @@
         "timeout": 5000
     },
     "角色要求_调度资金接取剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_调度资金接取剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_调度资金接取剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_调度资金接取剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_调度资金接取剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2060,
@@ -154,6 +184,12 @@
         "timeout": 30000
     },
     "角色要求_交付调度资金": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付调度资金",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付调度资金",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付调度资金",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付调度资金（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2280,
@@ -184,6 +220,12 @@
         "timeout": 10000
     },
     "角色要求_确认交付调度资金": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_确认交付调度资金",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_确认交付调度资金",
+            "Node.Action.Failed": "节点动作失败：角色要求_确认交付调度资金",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_确认交付调度资金（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2500,
@@ -217,6 +259,12 @@
         "timeout": 10000
     },
     "角色要求_调度资金交付剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_调度资金交付剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_调度资金交付剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_调度资金交付剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_调度资金交付剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2720,

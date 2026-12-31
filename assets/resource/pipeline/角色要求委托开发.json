@@ -5,6 +5,12 @@
         }
     },
     "角色要求_检测委托开发_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检测委托开发_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检测委托开发_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检测委托开发_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检测委托开发_全检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -32,6 +38,12 @@
         ]
     },
     "角色要求_处理委托开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_处理委托开发",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_处理委托开发",
+            "Node.Action.Failed": "节点动作失败：角色要求_处理委托开发",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_处理委托开发（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -49,13 +61,19 @@
         },
         "timeout": 10000,
         "next": [
-            "角色要求_等待角色列表_全检查"
+            "角色要求_收据后等待列表"
         ],
         "on_error": [
             "角色要求_处理失败返回列表"
         ]
     },
     "角色要求_委托开发入口状态分流": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发入口状态分流",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发入口状态分流",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发入口状态分流",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发入口状态分流（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -75,6 +93,12 @@
         ]
     },
     "角色要求_委托开发承接": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发承接",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发承接",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发承接",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发承接（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -102,6 +126,12 @@
         ]
     },
     "角色要求_委托开发接取剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发接取剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发接取剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发接取剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发接取剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -129,6 +159,12 @@
         ]
     },
     "角色要求_委托开发接取后状态分流": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发接取后状态分流",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发接取后状态分流",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发接取后状态分流",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发接取后状态分流（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -147,6 +183,12 @@
         ]
     },
     "角色要求_委托开发点击挑战": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发点击挑战",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发点击挑战",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发点击挑战",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发点击挑战（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -174,6 +216,12 @@
         ]
     },
     "角色要求_委托开发等待开发路线图": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发等待开发路线图",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发等待开发路线图",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发等待开发路线图",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发等待开发路线图（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -201,6 +249,12 @@
         ]
     },
     "角色要求_委托开发选择机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发选择机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发选择机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发选择机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发选择机体（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -220,6 +274,12 @@
         ]
     },
     "角色要求_委托开发等待全部开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发等待全部开发",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发等待全部开发",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发等待全部开发",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发等待全部开发（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -237,6 +297,12 @@
         ]
     },
     "角色要求_委托开发返回状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发返回状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发返回状态轮询",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发返回状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发返回状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -255,6 +321,12 @@
         ]
     },
     "角色要求_委托开发点击返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发点击返回",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发点击返回",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发点击返回",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发点击返回（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -287,6 +359,12 @@
         "post_wait_freezes": 500
     },
     "角色要求_委托开发已回详情并跳过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发已回详情并跳过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发已回详情并跳过",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发已回详情并跳过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发已回详情并跳过（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -313,6 +391,12 @@
         "timeout": 5000
     },
     "角色要求_委托开发_N特征": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_N特征",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_N特征",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_N特征",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_N特征（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "FeatureMatch",
             "param": {
@@ -339,6 +423,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_N颜色": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_N颜色",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_N颜色",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_N颜色",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_N颜色（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -374,6 +464,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_R特征": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_R特征",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_R特征",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_R特征",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_R特征（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "FeatureMatch",
             "param": {
@@ -400,6 +496,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_R颜色": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_R颜色",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_R颜色",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_R颜色",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_R颜色（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -435,6 +537,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_SR特征": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_SR特征",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_SR特征",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_SR特征",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_SR特征（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "FeatureMatch",
             "param": {
@@ -461,6 +569,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_SR颜色": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_SR颜色",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_SR颜色",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_SR颜色",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_SR颜色（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -496,6 +610,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_SSR特征": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_SSR特征",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_SSR特征",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_SSR特征",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_SSR特征（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "FeatureMatch",
             "param": {
@@ -514,6 +634,12 @@
         "timeout": 10000
     },
     "角色要求_委托开发_SSR颜色": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_委托开发_SSR颜色",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_委托开发_SSR颜色",
+            "Node.Action.Failed": "节点动作失败：角色要求_委托开发_SSR颜色",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_委托开发_SSR颜色（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {

@@ -37,18 +37,22 @@ def _record_done(slot: str, requirement_type: str) -> None:
     }
 
 
+def _record_unconfirmed(slot: str, record: dict) -> bool:
+    previous = _records.get(slot)
+    if previous and previous["status"] == "done":
+        print(f"[角色要求] 再次检查{_slot_label(slot)}，保留已确认的{previous['type']}完成记录")
+        return False
+    _records[slot] = record
+    return True
+
+
 def _record_failed(slot: str, requirement_type: str) -> None:
-    _records[slot] = {
-        "status": "failed",
-        "type": requirement_type,
-    }
+    _record_unconfirmed(slot, {"status": "failed", "type": requirement_type})
 
 
 def _record_skipped(slot: str, reason: str) -> None:
-    _records[slot] = {
-        "status": "skip",
-        "reason": reason,
-    }
+    if _record_unconfirmed(slot, {"status": "skip", "reason": reason}):
+        print(f"[角色要求] {_slot_label(slot)}：{reason}，已跳过")
 
 
 def _format_slot_summary(slot: str) -> str:
@@ -115,7 +119,6 @@ class RoleRequirementRecord(CustomAction):
                 return False
 
             _record_skipped(slot, reason)
-            print(f"[角色要求] {_slot_label(slot)}：{reason}，已跳过")
             return True
 
         if op == "skip_if_unprocessed":
@@ -127,7 +130,6 @@ class RoleRequirementRecord(CustomAction):
 
             if slot not in _records:
                 _record_skipped(slot, reason)
-                print(f"[角色要求] {_slot_label(slot)}：{reason}，已跳过")
             return True
 
         if op == "summary":
@@ -172,9 +174,18 @@ class RoleRequirementRunAndRecord(CustomAction):
 
         if skip_reason:
             _record_skipped(slot, skip_reason)
-            print(f"[角色要求] {_slot_label(slot)}：{skip_reason}，已跳过")
             # False intentionally routes the outer delivery node to the
             # slot-specific detail-page return branch.
+            return False
+
+        # Recovery can finish the subtask successfully after returning home.
+        # Only the recognized post-reward terminals confirm this slot's request.
+        last = context.tasker.get_node_detail(result.node_id_list[-1]) if result.node_id_list else None
+        if not last or not last.completed or last.name not in (
+            "角色要求_报酬后返回界面", "角色要求_点击每周报酬继续",
+        ):
+            _record_failed(slot, requirement_type)
+            print(f"MGA_TASK_FAILED: [角色要求] {_slot_label(slot)} {requirement_type}：未确认交付结果")
             return False
 
         _record_done(slot, requirement_type)

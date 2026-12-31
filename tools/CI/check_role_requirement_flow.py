@@ -3,12 +3,14 @@ import contextlib
 import io
 import json
 import sys
+import time
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import numpy as np
 from maa.controller import CustomController
+from maa.context import ContextEventSink
 from maa.custom_action import CustomAction
 from maa.custom_recognition import CustomRecognition
 from maa.resource import Resource
@@ -39,8 +41,15 @@ for path in (ROOT / "assets/resource/pipeline").glob("*.json"):
 role_nodes = {name: node for name, node in nodes.items() if name.startswith("角色要求")}
 for name, node in role_nodes.items():
     assert not any(f"检测{slot}角色" in name or f"处理{slot}角色" in name for slot in "左中右")
+    for target in node.get("anchor", {}).values():
+        assert target in nodes, (name, "anchor", target)
     for field in ("next", "on_error"):
         for child in node.get(field, []):
+            if isinstance(child, dict):
+                if child.get("anchor"):
+                    assert any(child["name"] in parent.get("anchor", {}) for parent in role_nodes.values())
+                    continue
+                child = child["name"]
             assert child in nodes, (name, field, child)
 
 record = tracker.RoleRequirementRecord()
@@ -138,6 +147,10 @@ with contextlib.redirect_stdout(io.StringIO()):
                 child = nodes[f"角色要求_处理{kind}"]["action"]["param"]["custom_action_param"]["entry"]
                 overrides[child] = {**base[child], **leaf,
                                     "action": {"type": "Custom", "param": {"custom_action": "RoleFlowTestOutcome"}}}
+                if status == "done":
+                    receipt = "角色要求_报酬后返回界面"
+                    overrides[child]["next"] = [receipt]
+                    overrides[receipt] = {**base[receipt], **leaf}
                 job = tasker.post_task(f"角色要求_点击{slot}角色_全检查", overrides).wait()
                 assert job.status.succeeded, (slot, kind, status)
                 assert tracker._records == {slot: ({"status": status, "type": kind} if status != "skip"
@@ -151,6 +164,26 @@ with contextlib.redirect_stdout(io.StringIO()):
                             "角色要求_查找失败" if kind in ("强化部队", "调度资金") else tracker._SLOT_NEXT[slot])
                 assert last == expected, (slot, kind, status, last, expected)
                 cases += 1
+        # A nested recovery that returns home is itself a successful task.
+        # Verify its receipt is scoped to this attempt, even immediately after
+        # a successful weekly-reward terminal from the packaged role resource.
+        child = nodes["角色要求_处理交付机体"]["action"]["param"]["custom_action_param"]["entry"]
+        for receipt, expected in (("角色要求_点击每周报酬继续", "done"), ("角色要求_查找失败", "failed"),
+                                  ("角色要求_报酬弹窗已结束", "failed")):
+            tracker._records.clear()
+            overrides = json.loads(json.dumps(base))
+            overrides[child] = {**leaf, "next": [receipt]}
+            if expected == "failed":
+                unavailable = "角色要求_点击移动交付机体"
+                overrides[unavailable] = {"enabled": False}
+                overrides[child].update(next=[unavailable], timeout=100, on_error=[receipt])
+            overrides[receipt] = {**base[receipt], **leaf, "inverse": False}
+            previous = tasker.get_latest_node(receipt)
+            job = tasker.post_task("角色要求_处理交付机体", overrides).wait()
+            assert job.status.succeeded, (slot, receipt)
+            current = tasker.get_latest_node(receipt)
+            assert current and current.completed and (not previous or previous.node_id != current.node_id), receipt
+            assert tracker._records[slot] == {"status": expected, "type": "交付机体"}, (slot, receipt, tracker._records)
         # Unknown type must return according to the selected slot after timeout.
         tracker._records.clear()
         overrides = json.loads(json.dumps(base))
@@ -183,7 +216,40 @@ with contextlib.redirect_stdout(io.StringIO()):
             assert tracker._records == {slot: {"status": "skip", "reason": reason}}, (slot, kind, tracker._records)
             assert tasker.get_node_detail(job.get().node_id_list[-1]).name == tracker._SLOT_NEXT[slot]
 print(f"原生流水线 {cases} 个完成/失败/软跳过场景及 3 个类别不明返回场景通过。")
+print("三个角色位置的每周报酬收据、超时回主页及无收据结束检查通过。")
 print("原生流水线 15 个特殊委托跳过/内容不明返回场景通过。")
+
+
+# After receiving the reward the game can reopen the same slot on the role list.
+assert record.run(ctx, arg({"op": "reset"}))
+slot = "中"
+select = "角色要求_点击中角色_全检查"
+kind = "交付机体"
+open_delivery = "角色要求_检测交付机体_全检查"
+receipt = "角色要求_报酬后返回界面"
+unknown = json.loads(json.dumps(base))
+for name in detectors:
+    unknown[name] = {**unknown[name], "enabled": False}
+complete = json.loads(json.dumps(unknown))
+complete[open_delivery].update(enabled=True, recognition=leaf["recognition"])
+complete[child] = {**leaf, "next": [receipt]}
+complete[receipt] = {**base[receipt], **leaf}
+assert tasker.post_task(select, complete).wait().succeeded
+confirmed = {"status": "done", "type": kind}
+assert tracker._records[slot] == confirmed
+assert tasker.post_task(select, unknown).wait().succeeded
+assert tracker._records[slot] == confirmed
+unconfirmed = {**complete, child: leaf}
+assert tasker.post_task(select, unconfirmed).wait().succeeded
+assert tracker._records[slot] == confirmed
+summary = io.StringIO()
+with contextlib.redirect_stdout(summary):
+    assert record.run(ctx, arg({"op": "summary"}))
+assert "中=交付机体完成" in summary.getvalue()
+assert record.run(ctx, arg({"op": "reset"}))
+assert tasker.post_task(select, unknown).wait().succeeded
+assert tracker._records == {slot: {"status": "skip", "reason": "类别不明"}}
+print("中角色领取报酬后重访、未确认和下一轮重置检查通过。")
 
 
 class RoleScreenSequence(CustomRecognition):
@@ -223,3 +289,91 @@ for state, sequence in {
     assert len(controller.clicks) == len(sequence), (state, controller.clicks)
     assert "角色要求_查找失败" not in visited, (state, visited)
 print("强化部队未承接、已承接未完成、可报告（含确认和奖励）3 个状态分支检查通过。")
+
+
+class RewardController(LocalController):
+    def reset(self, frames, click_ok=True):
+        self.frames = list(frames)
+        self.click_ok = click_ok
+        self.clicks.clear()
+
+    def click(self, x, y):
+        self.clicks.append((x, y))
+        if not self.click_ok and self.frames[0] != "OK":
+            return False
+        if self.frames[0] == "TAP":
+            assert 560 <= x <= 720 and 620 <= y <= 650, (x, y)
+        self.frames.pop(0)
+        return True
+
+
+class RewardRecognition(CustomRecognition):
+    def analyze(self, context, argv):
+        frame = reward_controller.frames[0]
+        if argv.node_name == "角色要求_点击OK确认" and frame == "OK":
+            return (550, 640, 100, 40)
+        if argv.node_name == "角色要求_点击TAP_TO_NEXT" and frame == "TAP":
+            return (560, 620, 160, 30)
+        if argv.node_name == "角色要求_点击回报完成" and frame == "回报完成":
+            return (520, 215, 260, 90)
+        if argv.node_name == "角色要求_点击每周报酬继续" and frame == "每周报酬":
+            return (500, 210, 290, 85)
+        # The background back button may match throughout the reward popup.
+        if argv.node_name == "角色要求_报酬后返回界面" and frame != "未知":
+            return (15, 15, 100, 40)
+        return None
+
+
+class RewardEvents(ContextEventSink):
+    def on_raw_notification(self, context, msg, details):
+        if (msg == "Node.Action.Succeeded" and details.get("name") == "角色要求_报酬弹窗已结束"
+                and reward_controller.frames[0] == "弹窗间隔"):
+            # A second reward appears after the empty screen was recognized.
+            reward_controller.frames.pop(0)
+
+
+reward_controller = RewardController()
+assert reward_controller.post_connection().wait().status.succeeded
+reward_tasker = Tasker()
+assert reward_tasker.bind(resource, reward_controller)
+reward_tasker.add_context_sink(RewardEvents())
+assert resource.register_custom_recognition("RewardRecognition", RewardRecognition())
+for state, frames, click_ok, expected_last in [
+    ("每周标题未识别", ["OK", "TAP", "返回"], True, "角色要求_报酬后返回界面"),
+    ("首次点击未关闭", ["OK", "TAP", "TAP", "返回"], True, "角色要求_报酬后返回界面"),
+    ("仅识别每周标题", ["OK", "每周报酬", "返回"], True, "角色要求_报酬后返回界面"),
+    ("连续报酬弹窗", ["OK", "TAP", "每周报酬", "返回"], True, "角色要求_报酬后返回界面"),
+    ("没有报酬弹窗", ["OK", "返回"], True, "角色要求_报酬后返回界面"),
+    ("点击报酬失败", ["OK", "TAP", "返回"], False, "角色要求_查找失败"),
+    ("未识别到返回界面", ["OK", "未知"], True, "角色要求_查找失败"),
+    ("回报与报酬共用TAP", ["TAP", "回报完成", "OK", "TAP", "返回"], True, "角色要求_报酬后返回界面"),
+    ("回报连续TAP", ["TAP", "TAP", "OK", "返回"], True, "角色要求_报酬后返回界面"),
+    ("回报点击失败", ["TAP", "OK", "返回"], False, "角色要求_查找失败"),
+    ("结束检查后又出现报酬", ["OK", "弹窗间隔", "TAP", "返回"], True, "角色要求_报酬后返回界面"),
+]:
+    overrides = json.loads(json.dumps(base))
+    for name, node in role_nodes.items():
+        if node.get("recognition", {}).get("type") in ("OCR", "TemplateMatch"):
+            overrides[name]["recognition"] = {
+                "type": "Custom", "param": {"custom_recognition": "RewardRecognition"}
+            }
+    # Keep the production caller polling, shared TAP return anchor and inverse guard.
+    reward_controller.reset(frames, click_ok)
+    job = reward_tasker.post_task("角色要求_回报后状态轮询", overrides)
+    deadline = time.monotonic() + 5
+    while not job.status.done:
+        if time.monotonic() >= deadline:
+            reward_tasker.post_stop().wait()
+            raise AssertionError((state, "状态轮询超过 5 秒", reward_controller.frames))
+        time.sleep(0.01)
+    assert job.status.succeeded, state
+    visited = [reward_tasker.get_node_detail(node_id).name for node_id in job.get().node_id_list]
+    assert visited[-1] == expected_last, (state, visited)
+    if expected_last == "角色要求_报酬后返回界面":
+        assert reward_controller.frames == ["返回"], (state, reward_controller.frames, visited)
+        expected_clicks = sum(frame not in ("返回", "弹窗间隔") for frame in frames)
+        assert len(reward_controller.clicks) == expected_clicks, (state, reward_controller.clicks)
+        assert visited.count("角色要求_点击TAP_TO_NEXT") == frames.count("TAP"), (state, visited)
+    else:
+        assert "角色要求_报酬后返回界面" not in visited, (state, visited)
+print("回报与报酬共用 TAP TO NEXT、点击重试、背景返回按钮、无弹窗及失败处理 11 个场景通过。")

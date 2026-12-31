@@ -5,6 +5,12 @@
         }
     },
     "角色要求_检测请求出击_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检测请求出击_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检测请求出击_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检测请求出击_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检测请求出击_全检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -28,6 +34,12 @@
         ]
     },
     "角色要求_处理请求出击": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_处理请求出击",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_处理请求出击",
+            "Node.Action.Failed": "节点动作失败：角色要求_处理请求出击",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_处理请求出击（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "DirectHit",
             "param": {}
@@ -44,13 +56,19 @@
             }
         },
         "next": [
-            "角色要求_等待角色列表_全检查"
+            "角色要求_收据后等待列表"
         ],
         "on_error": [
             "角色要求_处理失败返回列表"
         ]
     },
     "角色要求_请求出击入口状态分流": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击入口状态分流",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击入口状态分流",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击入口状态分流",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击入口状态分流（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "DirectHit", "param": {} },
         "action": { "type": "DoNothing", "param": {} },
         "next": ["角色要求_请求出击承接", "角色要求_点击报告提交", "角色要求_请求出击点击挑战"],
@@ -58,6 +76,12 @@
         "timeout": 10000
     },
     "角色要求_请求出击承接": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击承接",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击承接",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击承接",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击承接（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["承接"], "roi": [900, 520, 330, 150] } },
         "action": { "type": "Click", "param": {} },
         "next": ["角色要求_请求出击接取剧情略过"],
@@ -65,6 +89,12 @@
         "timeout": 5000
     },
     "角色要求_请求出击接取剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击接取剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击接取剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击接取剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击接取剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["略过"], "roi": [1080, 0, 200, 90] } },
         "action": { "type": "Click", "param": {} },
         "next": ["角色要求_请求出击接取后状态分流"],
@@ -72,12 +102,24 @@
         "timeout": 10000
     },
     "角色要求_请求出击接取后状态分流": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击接取后状态分流",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击接取后状态分流",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击接取后状态分流",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击接取后状态分流（请检查动作、识别结果或等待超时）"
+        },
         "action": { "type": "DoNothing", "param": {} },
         "next": ["角色要求_点击报告提交", "角色要求_请求出击点击挑战"],
         "on_error": ["角色要求_查找失败"],
         "timeout": 10000
     },
     "角色要求_请求出击点击挑战": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击点击挑战",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击点击挑战",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击点击挑战",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击点击挑战（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["挑战"], "roi": [961, 530, 245, 85] } },
         "action": { "type": "Click", "param": {} },
         "next": ["角色要求_请求出击界面确认"],
@@ -85,6 +127,12 @@
         "timeout": 15000
     },
     "角色要求_请求出击界面确认": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击界面确认",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击界面确认",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击界面确认",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击界面确认（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["选择关卡"], "roi": [139, 9, 187, 51] } },
         "action": { "type": "DoNothing", "param": {} },
         "next": ["角色要求_请求出击选择关卡2"],
@@ -92,12 +140,24 @@
         "timeout": 15000
     },
     "角色要求_请求出击选择关卡2": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击选择关卡2",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击选择关卡2",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击选择关卡2",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击选择关卡2（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "DirectHit", "param": {} },
         "action": { "type": "Custom", "param": { "custom_action": "运行子任务", "custom_action_param": { "entry": "角色要求_请求出击故事复位" } } },
         "next": ["角色要求_请求出击执行略过"],
         "on_error": ["角色要求_查找失败"]
     },
     "角色要求_请求出击重试界面确认": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击重试界面确认",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击重试界面确认",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击重试界面确认",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击重试界面确认（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["选择关卡"], "roi": [139, 9, 187, 51] } },
         "action": { "type": "DoNothing", "param": {} },
         "next": ["角色要求_请求出击选择关卡3"],
@@ -105,6 +165,12 @@
         "timeout": 15000
     },
     "角色要求_请求出击选择关卡3": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击选择关卡3",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击选择关卡3",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击选择关卡3",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击选择关卡3（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "DirectHit", "param": {} },
         "action": { "type": "Custom", "param": { "custom_action": "运行子任务", "custom_action_param": {
             "entry": "角色要求_请求出击故事复位",
@@ -125,6 +191,12 @@
         "on_error": ["角色要求_查找失败"]
     },
     "角色要求_请求出击故事复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击故事复位",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击故事复位",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击故事复位",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击故事复位（请检查动作、识别结果或等待超时）"
+        },
         "action": { "type": "Swipe", "param": { "begin": [570, 390, 50, 30], "end": [[1130, 390, 50, 30]], "duration": 150 } },
         "repeat": 3,
         "post_wait_freezes": 300,
@@ -132,6 +204,12 @@
         "timeout": 10000
     },
     "角色要求_请求出击关卡图像匹配": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击关卡图像匹配",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击关卡图像匹配",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击关卡图像匹配",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击关卡图像匹配（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "FeatureMatch", "param": {
             "roi": [200, 385, 450, 245],
             "template": ["角色要求/请求出击关卡2.png"],
@@ -144,6 +222,12 @@
         "timeout": 10000
     },
     "角色要求_请求出击执行略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击执行略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击执行略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击执行略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击执行略过（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "DirectHit", "param": {} },
         "action": { "type": "Custom", "param": { "custom_action": "运行子任务", "custom_action_param": { "entry": "略过关卡" } } },
         "next": ["角色要求_请求出击返回交任务状态轮询"],
@@ -151,6 +235,12 @@
         "timeout": 60000
     },
     "角色要求_请求出击返回交任务状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击返回交任务状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击返回交任务状态轮询",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击返回交任务状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击返回交任务状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "action": { "type": "DoNothing", "param": {} },
         "next": ["角色要求_请求出击已回任务页报告", "角色要求_请求出击继续挑战", "角色要求_请求出击点击返回"],
         "on_error": ["角色要求_查找失败"],
@@ -158,11 +248,23 @@
         "rate_limit": 500
     },
     "角色要求_请求出击已回任务页报告": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击已回任务页报告",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击已回任务页报告",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击已回任务页报告",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击已回任务页报告（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["报告"], "roi": [900, 520, 330, 150] } },
         "action": { "type": "DoNothing", "param": {} },
         "next": ["角色要求_点击报告提交"]
     },
     "角色要求_请求出击继续挑战": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击继续挑战",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击继续挑战",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击继续挑战",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击继续挑战（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "OCR", "param": { "expected": ["挑战"], "roi": [961, 530, 245, 85] } },
         "action": { "type": "Click", "param": {} },
         "next": ["角色要求_请求出击重试界面确认"],
@@ -170,6 +272,12 @@
         "timeout": 15000
     },
     "角色要求_请求出击点击返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_请求出击点击返回",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_请求出击点击返回",
+            "Node.Action.Failed": "节点动作失败：角色要求_请求出击点击返回",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_请求出击点击返回（请检查动作、识别结果或等待超时）"
+        },
         "recognition": { "type": "TemplateMatch", "param": { "roi": [0, 0, 170, 90], "template": ["角色要求/返回按钮.png"], "threshold": [0.75] } },
         "action": { "type": "Click", "param": {} },
         "next": ["角色要求_请求出击返回交任务状态轮询"],
