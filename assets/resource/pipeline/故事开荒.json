@@ -9,7 +9,12 @@
             "type": "StopTask",
             "param": {}
         },
-        "focus": "战斗任务完成",
+        "focus": {
+            "Node.Action.Succeeded": "战斗任务完成",
+            "Node.Action.Starting": "节点开始：故事开荒独立_战斗出口",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_战斗出口",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_战斗出口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 5799,
@@ -31,6 +36,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_体力不够退出",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_体力不够退出",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_体力不够退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "体力不够，退出任务"
         },
         "$__mpe_code": {
@@ -41,6 +49,12 @@
         }
     },
     "故事开荒独立_补充体力_选择体力包": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_补充体力_选择体力包",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_补充体力_选择体力包",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_补充体力_选择体力包",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_补充体力_选择体力包（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "max_hit": 3,
         "recognition": {
@@ -64,6 +78,12 @@
         ]
     },
     "故事开荒独立_补充体力_执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_补充体力_执行",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_补充体力_执行",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_补充体力_执行",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_补充体力_执行（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -86,6 +106,12 @@
         ]
     },
     "故事开荒独立_补充体力_关闭": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_补充体力_关闭",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_补充体力_关闭",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_补充体力_关闭",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_补充体力_关闭（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -113,6 +139,10 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_意外失败",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_意外失败",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_意外失败",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_意外失败（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "MGA_TASK_FAILED: 关卡意外失败"
         },
         "$__mpe_code": {
@@ -123,6 +153,12 @@
         }
     },
     "故事开荒独立入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立入口",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立入口",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立入口",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立入口（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 5000,
         "next": [
             "故事开荒独立_寻找NEXT"
@@ -135,13 +171,19 @@
         }
     },
     "故事开荒独立_寻找NEXT": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_寻找NEXT",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_寻找NEXT",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_寻找NEXT",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_寻找NEXT（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
                     0,
                     96,
-                    680,
+                    1280,
                     460
                 ],
                 "expected": [
@@ -157,6 +199,7 @@
         "post_wait_freezes": 500,
         "timeout": 5000,
         "next": [
+            "故事开荒独立_点击NEXT后NEXT检测",
             "故事开荒独立_点击出击"
         ],
         "on_error": [
@@ -170,31 +213,58 @@
         }
     },
     "故事开荒独立_点击出击": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_点击出击",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_点击出击",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_点击出击",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_点击出击（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
-            "type": "OCR",
+            "type": "Or",
             "param": {
-                "roi": [
-                    1060,
-                    560,
-                    150,
-                    45
-                ],
-                "expected": [
-                    "出击",
-                    "出击准备"
+                "any_of": [
+                    {
+                        "recognition": {
+                            "type": "OCR",
+                            "param": {
+                                "roi": [
+                                    1060,
+                                    560,
+                                    150,
+                                    45
+                                ],
+                                "expected": [
+                                    "出击",
+                                    "出击准备"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "recognition": {
+                            "type": "TemplateMatch",
+                            "param": {
+                                "roi": [
+                                    0,
+                                    0,
+                                    1280,
+                                    720
+                                ],
+                                "template": [
+                                    "故事开荒/出击准备.png"
+                                ],
+                                "threshold": [
+                                    0.75
+                                ]
+                            }
+                        }
+                    }
                 ]
             }
         },
         "action": {
             "type": "Click",
-            "param": {
-                "target": [
-                    1065,
-                    565,
-                    135,
-                    35
-                ]
-            }
+            "param": {}
         },
         "post_wait_freezes": 500,
         "timeout": 120000,
@@ -212,7 +282,54 @@
             }
         }
     },
+    "故事开荒独立_点击NEXT后NEXT检测": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_点击NEXT后NEXT检测",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_点击NEXT后NEXT检测",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_点击NEXT后NEXT检测",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_点击NEXT后NEXT检测（请检查动作、识别结果或等待超时）",
+            "Node.Recognition.Succeeded": "点击 NEXT 后仍有 NEXT，返回重新点击"
+        },
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    813,
+                    424,
+                    409,
+                    82
+                ],
+                "expected": [
+                    "NEXT"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing",
+            "param": {}
+        },
+        "timeout": 1000,
+        "rate_limit": 1000,
+        "next": [
+            "故事开荒独立_寻找NEXT"
+        ],
+        "on_error": [
+            "故事开荒独立_点击出击"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -488,
+                "y": -1028
+            }
+        }
+    },
     "故事开荒独立_出击后状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_出击后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_出击后状态轮询",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_出击后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_出击后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -274,6 +391,12 @@
         }
     },
     "故事开荒独立_体力不足异常检测": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_体力不足异常检测",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_体力不足异常检测",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_体力不足异常检测",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_体力不足异常检测（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -302,6 +425,12 @@
         "timeout": 10000
     },
     "故事开荒独立_体力不足异常处理": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_体力不足异常处理",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_体力不足异常处理",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_体力不足异常处理",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_体力不足异常处理（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "recognition": {
             "type": "TemplateMatch",
@@ -335,6 +464,12 @@
         "post_wait_freezes": 500
     },
     "故事开荒独立_体力不足取消": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_体力不足取消",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_体力不足取消",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_体力不足取消",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_体力不足取消（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -367,6 +502,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_体力不足停止任务",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_体力不足停止任务",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_体力不足停止任务（请检查动作、识别结果或等待超时）",
             "Node.Action.Starting": "MGA_TASK_FAILED: 故事开荒AP不足，停止任务"
         }
     },
@@ -387,10 +525,19 @@
             "故事开荒独立_体力不足停止任务"
         ],
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_体力不足退出",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_体力不足退出",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_体力不足退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "MGA_TASK_FAILED: 故事开荒体力不足，关闭补充弹窗并退出任务"
         }
     },
     "故事开荒独立_固定小队执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_固定小队执行",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_固定小队执行",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_固定小队执行",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_固定小队执行（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -460,6 +607,10 @@
             "故事开荒独立_出击后状态轮询"
         ],
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_消耗次数出击",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_消耗次数出击",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_消耗次数出击",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_消耗次数出击（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒消耗次数弹窗点击出击"
         },
         "$__mpe_code": {
@@ -501,6 +652,10 @@
             "故事开荒独立_出击后状态轮询"
         ],
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_自选小队出击",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_自选小队出击",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_自选小队出击",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_自选小队出击（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒自选小队页点击出击"
         },
         "$__mpe_code": {
@@ -509,6 +664,67 @@
                 "y": -1548
             }
         }
+    },
+    "故事开荒独立_结算后状态轮询入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_结算后状态轮询入口",
+            "Node.Action.Succeeded": "已进入奖励状态轮询，等待可识别画面",
+            "Node.PipelineNode.Failed": "奖励状态暂未恢复，继续等待"
+        },
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 500000,
+        "rate_limit": 1000,
+        "next": [
+            "故事开荒独立_结算后状态轮询"
+        ],
+        "on_error": [
+            "故事开荒独立_结算后状态轮询入口"
+        ]
+    },
+    "故事开荒独立_奖励后战斗说明": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    360,
+                    1280,
+                    360
+                ],
+                "template": [
+                    "故事开荒/战斗说明TAP_TO_NEXT.png"
+                ],
+                "threshold": [
+                    0.75
+                ]
+            }
+        },
+        "pre_wait_freezes": 300,
+        "action": {
+            "type": "Click",
+            "param": {}
+        },
+        "post_wait_freezes": 500,
+        "timeout": 500000,
+        "rate_limit": 10000,
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_奖励后战斗说明",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_奖励后战斗说明",
+            "Node.Action.Failed": "奖励战斗说明点击失败，返回奖励状态轮询",
+            "Node.PipelineNode.Failed": "奖励战斗说明流程异常，返回奖励状态轮询"
+        },
+        "next": [
+            "故事开荒独立_进入auto检查",
+            "故事开荒独立_结算后状态轮询入口"
+        ],
+        "on_error": [
+            "故事开荒独立_结算后状态轮询入口"
+        ]
     },
     "故事开荒独立_战斗说明检测": {
         "enabled": false,
@@ -537,6 +753,10 @@
         "post_wait_freezes": 500,
         "timeout": 500000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_战斗说明检测",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_战斗说明检测",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_战斗说明检测",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_战斗说明检测（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒无剧情，点击战斗说明 TAP TO NEXT"
         },
         "next": [
@@ -548,7 +768,10 @@
                 "x": 562,
                 "y": -1548
             }
-        }
+        },
+        "on_error": [
+            "故事开荒独立_战斗中状态轮询入口"
+        ]
     },
     "故事开荒独立_资源下载": {
         "recognition": {
@@ -573,6 +796,10 @@
         "timeout": 500000,
         "rate_limit": 1000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_资源下载",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_资源下载",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_资源下载",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_资源下载（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒检测到资源未下载，开始下载"
         },
         "next": [
@@ -586,6 +813,12 @@
         }
     },
     "故事开荒独立_寻找点击Menu": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_寻找点击Menu",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_寻找点击Menu",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_寻找点击Menu",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_寻找点击Menu（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -617,7 +850,7 @@
             "故事开荒独立_剧情后状态轮询"
         ],
         "on_error": [
-            "故事开荒独立_剧情后状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -627,6 +860,12 @@
         }
     },
     "故事开荒独立_剧情Skip": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_剧情Skip",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_剧情Skip",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_剧情Skip",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_剧情Skip（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -652,7 +891,7 @@
             "故事开荒独立_剧情后状态轮询"
         ],
         "on_error": [
-            "故事开荒独立_剧情后状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -688,6 +927,10 @@
         "timeout": 500000,
         "rate_limit": 10000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_点击战斗说明",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_点击战斗说明",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_点击战斗说明",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_点击战斗说明（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒点击战斗说明 TAP TO NEXT"
         },
         "next": [
@@ -699,7 +942,10 @@
                 "x": 912,
                 "y": -1198
             }
-        }
+        },
+        "on_error": [
+            "故事开荒独立_战斗中状态轮询入口"
+        ]
     },
     "故事开荒独立_点击战斗说明OCR": {
         "recognition": {
@@ -726,14 +972,18 @@
         "timeout": 10000,
         "rate_limit": 1000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_点击战斗说明OCR",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_点击战斗说明OCR",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_点击战斗说明OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_点击战斗说明OCR（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒OCR点击战斗说明 TAP TO NEXT"
         },
         "next": [
             "故事开荒独立_进入auto检查",
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -743,6 +993,12 @@
         }
     },
     "故事开荒独立_剧情后状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_剧情后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_剧情后状态轮询",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_剧情后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_剧情后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -779,11 +1035,11 @@
             "故事开荒独立_BOSS等待",
             "故事开荒独立_关卡结算前置",
             "故事开荒独立_剧情后状态轮询",
-            "故事开荒独立_战斗中状态轮询",
+            "故事开荒独立_战斗中状态轮询入口",
             "故事开荒独立_结算后状态轮询"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -793,6 +1049,12 @@
         }
     },
     "故事开荒独立_战斗结束过渡等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_战斗结束过渡等待",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_战斗结束过渡等待",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_战斗结束过渡等待",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_战斗结束过渡等待（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -806,11 +1068,11 @@
         "rate_limit": 1000,
         "next": [
             "故事开荒独立_关卡结算前置",
-            "故事开荒独立_结算后状态轮询",
+            "故事开荒独立_结算后状态轮询入口",
             "故事开荒独立_战斗结束过渡等待"
         ],
         "on_error": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -820,6 +1082,12 @@
         }
     },
     "故事开荒独立_战斗中状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_战斗中状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_战斗中状态轮询",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_战斗中状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_战斗中状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -855,11 +1123,12 @@
             "故事开荒独立_困难BOSS挑战",
             "故事开荒独立_BOSS等待",
             "故事开荒独立_关卡结算前置",
+            "故事开荒独立_进入倍速检查",
             "故事开荒独立_结算后状态轮询",
             "故事开荒独立_战斗中状态轮询"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -886,6 +1155,10 @@
         "timeout": 500000,
         "rate_limit": 10000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_开始战斗",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_开始战斗",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_开始战斗",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_开始战斗（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒进入战斗等待"
         },
         "next": [
@@ -896,9 +1169,18 @@
                 "x": 1262,
                 "y": -1198
             }
-        }
+        },
+        "on_error": [
+            "故事开荒独立_战斗中状态轮询入口"
+        ]
     },
     "故事开荒独立_困难BOSS挑战": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_困难BOSS挑战",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_困难BOSS挑战",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_困难BOSS挑战",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_困难BOSS挑战（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -915,10 +1197,10 @@
         "timeout": 10000,
         "rate_limit": 1000,
         "next": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -928,6 +1210,12 @@
         }
     },
     "故事开荒独立_BOSS等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_BOSS等待",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_BOSS等待",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_BOSS等待",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_BOSS等待（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -954,10 +1242,10 @@
         "timeout": 500000,
         "rate_limit": 10000,
         "next": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_意外失败"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -997,14 +1285,18 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_奖励回故事",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_奖励回故事",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_奖励回故事",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_奖励回故事（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒首通奖励页返回故事"
         },
         "next": [
-            "故事开荒独立_结算后状态轮询",
+            "故事开荒独立_结算后状态轮询入口",
             "故事开荒独立_回到关卡页"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1044,14 +1336,18 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_奖励选关",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_奖励选关",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_奖励选关",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_奖励选关（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "故事开荒奖励页选择关卡"
         },
         "next": [
-            "故事开荒独立_结算后状态轮询",
+            "故事开荒独立_结算后状态轮询入口",
             "故事开荒独立_回到关卡页"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1061,6 +1357,12 @@
         }
     },
     "故事开荒独立_奖励后剧情Menu": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_奖励后剧情Menu",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_奖励后剧情Menu",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_奖励后剧情Menu",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_奖励后剧情Menu（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1089,10 +1391,10 @@
         "rate_limit": 1000,
         "next": [
             "故事开荒独立_奖励后剧情Skip",
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1102,6 +1404,12 @@
         }
     },
     "故事开荒独立_奖励后剧情Skip": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_奖励后剧情Skip",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_奖励后剧情Skip",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_奖励后剧情Skip",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_奖励后剧情Skip（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1124,10 +1432,10 @@
         "timeout": 10000,
         "rate_limit": 1000,
         "next": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_出击后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1137,6 +1445,12 @@
         }
     },
     "故事开荒独立_结算后状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_结算后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_结算后状态轮询",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_结算后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_结算后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1171,11 +1485,11 @@
             "故事开荒独立_奖励后剧情Skip",
             "故事开荒独立_奖励后剧情Menu",
             "故事开荒独立_点击战斗说明OCR",
-            "故事开荒独立_点击战斗说明",
+            "故事开荒独立_奖励后战斗说明",
             "故事开荒独立_回到关卡页"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1185,6 +1499,12 @@
         }
     },
     "故事开荒独立_结算明细等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_结算明细等待",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_结算明细等待",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_结算明细等待",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_结算明细等待（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1201,10 +1521,10 @@
         "next": [
             "故事开荒独立_关卡结算前置",
             "故事开荒独立_结算明细等待",
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1214,6 +1534,12 @@
         }
     },
     "故事开荒独立_回到关卡页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_回到关卡页",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_回到关卡页",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_回到关卡页",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_回到关卡页（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1236,7 +1562,7 @@
             "故事开荒独立_寻找NEXT"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1246,6 +1572,12 @@
         }
     },
     "故事开荒独立_进入auto检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_进入auto检查",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_进入auto检查",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_进入auto检查",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_进入auto检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1265,11 +1597,10 @@
         "next": [
             "故事开荒独立_auto检查",
             "故事开荒独立_点击auto",
-            "故事开荒独立_进入倍速检查",
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1279,6 +1610,12 @@
         }
     },
     "故事开荒独立_auto检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_auto检查",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_auto检查",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_auto检查",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_auto检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -1306,10 +1643,10 @@
         "pre_delay": 1000,
         "timeout": 1000,
         "next": [
-            "故事开荒独立_进入倍速检查"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1319,6 +1656,12 @@
         }
     },
     "故事开荒独立_点击auto": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_点击auto",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_点击auto",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_点击auto",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_点击auto（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1348,10 +1691,10 @@
         "timeout": 1000,
         "next": [
             "故事开荒独立_auto检查",
-            "故事开荒独立_点击auto"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1360,7 +1703,34 @@
             }
         }
     },
+    "故事开荒独立_战斗中状态轮询入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_战斗中状态轮询入口",
+            "Node.Action.Succeeded": "已进入战斗状态轮询，等待可识别画面",
+            "Node.PipelineNode.Failed": "等待战斗状态恢复超时：故事开荒独立_战斗中状态轮询入口"
+        },
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 500000,
+        "rate_limit": 1000,
+        "next": [
+            "故事开荒独立_战斗中状态轮询"
+        ],
+        "on_error": [
+            "故事开荒独立_战斗中状态轮询入口"
+        ]
+    },
     "故事开荒独立_进入倍速检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_进入倍速检查",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_进入倍速检查",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_进入倍速检查",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_进入倍速检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1383,10 +1753,10 @@
         "next": [
             "故事开荒独立_倍速检查",
             "故事开荒独立_点击倍速",
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1396,6 +1766,12 @@
         }
     },
     "故事开荒独立_倍速检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_倍速检查",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_倍速检查",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_倍速检查",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_倍速检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -1422,10 +1798,10 @@
         "pre_delay": 1000,
         "timeout": 1000,
         "next": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1435,6 +1811,12 @@
         }
     },
     "故事开荒独立_点击倍速": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_点击倍速",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_点击倍速",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_点击倍速",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_点击倍速（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1466,10 +1848,10 @@
         "post_wait_freezes": 1000,
         "timeout": 1000,
         "next": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗中状态轮询"
+            "故事开荒独立_战斗中状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1479,6 +1861,12 @@
         }
     },
     "故事开荒独立_关卡结算前置": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_关卡结算前置",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_关卡结算前置",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_关卡结算前置",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_关卡结算前置（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1501,7 +1889,7 @@
             "故事开荒独立_升级"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1511,6 +1899,12 @@
         }
     },
     "故事开荒独立_关卡结算": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_关卡结算",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_关卡结算",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_关卡结算",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_关卡结算（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1533,10 +1927,10 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1546,6 +1940,12 @@
         }
     },
     "故事开荒独立_经验结算前置": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_经验结算前置",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_经验结算前置",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_经验结算前置",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_经验结算前置（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "recognition": {
             "type": "OCR",
@@ -1562,7 +1962,7 @@
             "故事开荒独立_经验结算"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1572,6 +1972,12 @@
         }
     },
     "故事开荒独立_经验结算": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_经验结算",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_经验结算",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_经验结算",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_经验结算（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "recognition": {
             "type": "ColorMatch",
@@ -1604,10 +2010,10 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1617,6 +2023,12 @@
         }
     },
     "故事开荒独立_升级": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_升级",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_升级",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_升级",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_升级（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1633,10 +2045,10 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "故事开荒独立_结算后状态轮询"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "on_error": [
-            "故事开荒独立_战斗出口"
+            "故事开荒独立_结算后状态轮询入口"
         ],
         "$__mpe_code": {
             "position": {
@@ -1651,6 +2063,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_战斗寻找错误退出",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_战斗寻找错误退出",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_战斗寻找错误退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "战斗寻找意外错误"
         },
         "$__mpe_code": {
@@ -1661,6 +2076,12 @@
         }
     },
     "故事开荒独立_执行关卡略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_执行关卡略过",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_执行关卡略过",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_执行关卡略过",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_执行关卡略过（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1684,6 +2105,12 @@
         }
     },
     "故事开荒独立_略过结果_状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_略过结果_状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_略过结果_状态轮询",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_略过结果_状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_略过结果_状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "DoNothing",
             "param": {}
@@ -1725,6 +2152,10 @@
         },
         "post_wait_freezes": 500,
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_略过结果_TAP_TO_NEXT",
+            "Node.Action.Succeeded": "节点动作完成：故事开荒独立_略过结果_TAP_TO_NEXT",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_略过结果_TAP_TO_NEXT",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_略过结果_TAP_TO_NEXT（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "略过结果点击 TAP TO NEXT"
         },
         "next": [
@@ -1747,6 +2178,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：故事开荒独立_等待退出",
+            "Node.Action.Failed": "节点动作失败：故事开荒独立_等待退出",
+            "Node.PipelineNode.Failed": "节点流程异常：故事开荒独立_等待退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "关卡略过成功"
         },
         "$__mpe_code": {

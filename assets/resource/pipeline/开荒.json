@@ -5,15 +5,29 @@
         }
     },
     "BOSS挑战开荒入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒入口",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒入口",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒入口",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒入口（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 5000,
         "next": [
-            "BOSS挑战开荒_当前页检测"
+            "BOSS挑战开荒_当前页检测",
+            "BOSS挑战开荒_挑战确认界面",
+            "BOSS挑战开荒_出击后状态轮询"
         ],
         "on_error": [
             "战斗出口"
         ]
     },
     "BOSS挑战开荒_当前页检测": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_当前页检测",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_当前页检测",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_当前页检测",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_当前页检测（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -32,13 +46,47 @@
         },
         "timeout": 5000,
         "next": [
-            "BOSS挑战开荒_选择可挑战难度"
+            "BOSS挑战开荒_列表置顶"
         ],
         "on_error": [
             "战斗出口"
         ]
     },
+    "BOSS挑战开荒_列表置顶": {
+        "recognition": {"type": "OCR", "param": {"roi": [0, 0, 360, 100], "expected": ["BOSS战斗", "Boss战斗"]}},
+        "action": {"type": "Swipe", "param": {"begin": [1200, 180, 1, 1], "end": [1200, 570, 1, 1], "duration": 500}},
+        "post_delay": 700,
+        "next": ["BOSS挑战开荒_选择可挑战难度"],
+        "timeout": 10000,
+        "on_error": ["战斗出口"]
+    },
+    "BOSS挑战开荒_列表翻到底": {
+        "recognition": {"type": "OCR", "param": {"roi": [0, 0, 360, 100], "expected": ["BOSS战斗", "Boss战斗"]}},
+        "action": {"type": "Swipe", "param": {"begin": [1200, 550, 1, 1], "end": [1200, 150, 1, 1], "duration": 500}},
+        "post_delay": 700,
+        "next": ["BOSS挑战开荒_底部选择可挑战难度"],
+        "timeout": 10000,
+        "on_error": ["战斗出口"]
+    },
+    "BOSS挑战开荒_底部选择可挑战难度": {
+        "recognition": {"type": "OCR", "param": {"roi": [0, 0, 360, 100], "expected": ["BOSS战斗", "Boss战斗"]}},
+        "next": ["BOSS挑战开荒_挑战EXPERT", "BOSS挑战开荒_挑战HARD", "BOSS挑战开荒_挑战NORMAL"],
+        "timeout": 2000,
+        "rate_limit": 500,
+        "on_error": ["BOSS挑战开荒_完成"]
+    },
+    "BOSS挑战开荒_完成": {
+        "recognition": {"type": "OCR", "param": {"roi": [0, 0, 360, 100], "expected": ["BOSS战斗", "Boss战斗"]}},
+        "action": {"type": "DoNothing"},
+        "focus": {"Node.Action.Succeeded": "BOSS开荒结束：当前没有已解锁且未首通的可挑战难度"}
+    },
     "BOSS挑战开荒_选择可挑战难度": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_选择可挑战难度",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_选择可挑战难度",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_选择可挑战难度",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_选择可挑战难度（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -53,7 +101,7 @@
                 ]
             }
         },
-        "timeout": 30000,
+        "timeout": 2000,
         "rate_limit": 1000,
         "next": [
             "BOSS挑战开荒_挑战EXPERT",
@@ -61,45 +109,32 @@
             "BOSS挑战开荒_挑战NORMAL"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_列表翻到底"
         ]
     },
     "BOSS挑战开荒_挑战EXPERT": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_挑战EXPERT",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_挑战EXPERT",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_挑战EXPERT",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_挑战EXPERT（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
-            "type": "ColorMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    1040,
-                    95,
-                    200,
-                    70
+                "all_of": [
+                    {"sub_name": "难度", "recognition": {"type": "OCR", "param": {"roi": [680, 85, 150, 460], "expected": ["EXPERT"]}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [350, 90, 140, 90], "expected": ["挑战"]}}},
+                    {"recognition": {"type": "ColorMatch", "param": {"roi": "难度", "roi_offset": [350, 90, 140, 90], "lower": [[20, 70, 150]], "upper": [[80, 170, 255]], "count": 400}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [-10, 130, 100, 50], "expected": ["首次"]}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [0, 100, 20, 45], "expected": ["[x×X][0-9]+"]}}}
                 ],
-                "lower": [
-                    [
-                        25,
-                        115,
-                        180
-                    ]
-                ],
-                "upper": [
-                    [
-                        95,
-                        210,
-                        255
-                    ]
-                ]
+                "box_index": 1
             }
         },
         "action": {
             "type": "Click",
-            "param": {
-                "target": [
-                    1045,
-                    100,
-                    190,
-                    60
-                ]
-            }
+            "param": {}
         },
         "post_wait_freezes": 1000,
         "timeout": 10000,
@@ -112,41 +147,28 @@
         ]
     },
     "BOSS挑战开荒_挑战HARD": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_挑战HARD",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_挑战HARD",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_挑战HARD",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_挑战HARD（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
-            "type": "ColorMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    1040,
-                    340,
-                    200,
-                    70
+                "all_of": [
+                    {"sub_name": "难度", "recognition": {"type": "OCR", "param": {"roi": [680, 85, 150, 460], "expected": ["HARD"]}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [350, 90, 140, 90], "expected": ["挑战"]}}},
+                    {"recognition": {"type": "ColorMatch", "param": {"roi": "难度", "roi_offset": [350, 90, 140, 90], "lower": [[20, 70, 150]], "upper": [[80, 170, 255]], "count": 400}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [-10, 130, 100, 50], "expected": ["首次"]}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [0, 100, 20, 45], "expected": ["[x×X][0-9]+"]}}}
                 ],
-                "lower": [
-                    [
-                        25,
-                        115,
-                        180
-                    ]
-                ],
-                "upper": [
-                    [
-                        95,
-                        210,
-                        255
-                    ]
-                ]
+                "box_index": 1
             }
         },
         "action": {
             "type": "Click",
-            "param": {
-                "target": [
-                    1045,
-                    345,
-                    190,
-                    60
-                ]
-            }
+            "param": {}
         },
         "post_wait_freezes": 1000,
         "timeout": 10000,
@@ -159,41 +181,28 @@
         ]
     },
     "BOSS挑战开荒_挑战NORMAL": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_挑战NORMAL",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_挑战NORMAL",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_挑战NORMAL",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_挑战NORMAL（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
-            "type": "ColorMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    1040,
-                    550,
-                    200,
-                    105
+                "all_of": [
+                    {"sub_name": "难度", "recognition": {"type": "OCR", "param": {"roi": [680, 85, 150, 460], "expected": ["NORMAL"]}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [350, 90, 140, 90], "expected": ["挑战"]}}},
+                    {"recognition": {"type": "ColorMatch", "param": {"roi": "难度", "roi_offset": [350, 90, 140, 90], "lower": [[20, 70, 150]], "upper": [[80, 170, 255]], "count": 400}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [-10, 130, 100, 50], "expected": ["首次"]}}},
+                    {"recognition": {"type": "OCR", "param": {"roi": "难度", "roi_offset": [0, 100, 20, 45], "expected": ["[x×X][0-9]+"]}}}
                 ],
-                "lower": [
-                    [
-                        25,
-                        115,
-                        180
-                    ]
-                ],
-                "upper": [
-                    [
-                        95,
-                        210,
-                        255
-                    ]
-                ]
+                "box_index": 1
             }
         },
         "action": {
             "type": "Click",
-            "param": {
-                "target": [
-                    1045,
-                    590,
-                    190,
-                    60
-                ]
-            }
+            "param": {}
         },
         "post_wait_freezes": 1000,
         "timeout": 10000,
@@ -206,14 +215,20 @@
         ]
     },
     "BOSS挑战开荒_挑战确认界面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_挑战确认界面",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_挑战确认界面",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_挑战确认界面",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_挑战确认界面（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    990,
-                    545,
-                    245,
-                    65
+                    980,
+                    610,
+                    270,
+                    100
                 ],
                 "expected": [
                     "出击",
@@ -231,14 +246,20 @@
         ]
     },
     "BOSS挑战开荒_点击出击": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_点击出击",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_点击出击",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_点击出击",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_点击出击（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    990,
-                    545,
-                    245,
-                    65
+                    980,
+                    610,
+                    270,
+                    100
                 ],
                 "expected": [
                     "出击",
@@ -248,14 +269,7 @@
         },
         "action": {
             "type": "Click",
-            "param": {
-                "target": [
-                    1000,
-                    550,
-                    225,
-                    55
-                ]
-            }
+            "param": {}
         },
         "post_wait_freezes": 2000,
         "timeout": 120000,
@@ -268,6 +282,12 @@
         ]
     },
     "BOSS挑战开荒_出击后状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_出击后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_出击后状态轮询",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_出击后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_出击后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -304,6 +324,7 @@
             "BOSS挑战开荒_消耗次数出击",
             "BOSS挑战开荒_自选小队出击",
             "BOSS挑战开荒_点击出击",
+            "BOSS挑战开荒_点击战斗说明OCR",
             "BOSS挑战开荒_剧情Skip",
             "BOSS挑战开荒_寻找点击Menu",
             "BOSS挑战开荒_点击战斗说明",
@@ -321,6 +342,12 @@
         ]
     },
     "BOSS挑战开荒_固定小队执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_固定小队执行",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_固定小队执行",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_固定小队执行",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_固定小队执行（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -347,12 +374,21 @@
             }
         },
         "post_wait_freezes": 1000,
-        "timeout": 1500,
+        "timeout": 120000,
         "next": [
             "BOSS挑战开荒_出击后状态轮询"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_出击后等待入口"
         ]
     },
     "BOSS挑战开荒_资源下载": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_资源下载",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_资源下载",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_资源下载",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_资源下载（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -379,6 +415,12 @@
         ]
     },
     "BOSS挑战开荒_消耗次数出击": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_消耗次数出击",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_消耗次数出击",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_消耗次数出击",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_消耗次数出击（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -405,12 +447,21 @@
             }
         },
         "post_wait_freezes": 2000,
-        "timeout": 1500,
+        "timeout": 120000,
         "next": [
             "BOSS挑战开荒_出击后状态轮询"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_出击后等待入口"
         ]
     },
     "BOSS挑战开荒_自选小队出击": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_自选小队出击",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_自选小队出击",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_自选小队出击",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_自选小队出击（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -437,82 +488,49 @@
             }
         },
         "post_wait_freezes": 2000,
-        "timeout": 1500,
+        "timeout": 120000,
         "next": [
             "BOSS挑战开荒_出击后状态轮询"
-        ]
-    },
-    "BOSS挑战开荒_寻找点击Menu": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1040,
-                    0,
-                    240,
-                    120
-                ],
-                "template": [
-                    "剧情MENU.png",
-                    "剧情MENU_对话.png"
-                ],
-                "threshold": [
-                    0.75,
-                    0.75
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    1134,
-                    6,
-                    130,
-                    54
-                ]
-            }
-        },
-        "post_wait_freezes": 1000,
-        "timeout": 30000,
-        "rate_limit": 1000,
-        "next": [
-            "BOSS挑战开荒_剧情Skip"
         ],
         "on_error": [
-            "BOSS挑战开荒_剧情后状态轮询"
+            "BOSS挑战开荒_出击后等待入口"
         ]
     },
-    "BOSS挑战开荒_剧情Skip": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1080,
-                    120,
-                    200,
-                    260
-                ],
-                "expected": [
-                    "SKIP"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 1500,
+    "BOSS挑战开荒_出击后等待入口": {
+        "recognition": {"type": "DirectHit"},
+        "action": {"type": "DoNothing"},
         "timeout": 120000,
+        "next": ["BOSS挑战开荒_出击后状态轮询"],
+        "on_error": ["战斗出口"]
+    },
+    "BOSS挑战开荒_结算后状态轮询入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_结算后状态轮询入口",
+            "Node.Action.Succeeded": "已进入奖励状态轮询，等待可识别画面",
+            "Node.PipelineNode.Failed": "奖励状态暂未恢复，继续等待"
+        },
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 500000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_剧情后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询"
         ],
         "on_error": [
-            "BOSS挑战开荒_剧情后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
-    "BOSS挑战开荒_点击战斗说明": {
+    "BOSS挑战开荒_奖励后战斗说明": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_奖励后战斗说明",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_奖励后战斗说明",
+            "Node.Action.Failed": "奖励战斗说明点击失败，返回奖励状态轮询",
+            "Node.PipelineNode.Failed": "奖励战斗说明流程异常，返回奖励状态轮询"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -540,9 +558,129 @@
         "rate_limit": 10000,
         "next": [
             "BOSS挑战开荒_进入auto检查"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_结算后状态轮询入口"
+        ]
+    },
+    "BOSS挑战开荒_寻找点击Menu": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_寻找点击Menu",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_寻找点击Menu",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_寻找点击Menu",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_寻找点击Menu（请检查动作、识别结果或等待超时）"
+        },
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": ["BOSS挑战开荒_剧情菜单模板"],
+                "box_index": 0
+            }
+        },
+        "action": {"type": "DoNothing"},
+        "post_wait_freezes": 1000,
+        "timeout": 30000,
+        "rate_limit": 1000,
+        "next": [
+            "BOSS挑战开荒_进入auto检查",
+            "BOSS挑战开荒_点击剧情Menu"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_战斗中状态轮询入口"
+        ]
+    },
+    "BOSS挑战开荒_剧情菜单模板": {
+        "recognition": {"type": "TemplateMatch", "param": {"roi": [1040, 0, 240, 120], "template": ["剧情MENU.png", "剧情MENU_对话.png"], "threshold": [0.75, 0.75]}}
+    },
+    "BOSS挑战开荒_点击剧情Menu": {
+        "recognition": {"type": "And", "param": {"all_of": ["BOSS挑战开荒_剧情菜单模板"]}},
+        "action": {"type": "Click", "param": {}},
+        "post_delay": 500,
+        "next": ["BOSS挑战开荒_剧情Skip"],
+        "timeout": 10000,
+        "on_error": ["BOSS挑战开荒_战斗中状态轮询入口"]
+    },
+    "BOSS挑战开荒_剧情Skip": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_剧情Skip",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_剧情Skip",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_剧情Skip",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_剧情Skip（请检查动作、识别结果或等待超时）"
+        },
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1080,
+                    120,
+                    200,
+                    260
+                ],
+                "expected": [
+                    "SKIP"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {}
+        },
+        "post_wait_freezes": 1500,
+        "timeout": 120000,
+        "rate_limit": 1000,
+        "next": [
+            "BOSS挑战开荒_剧情后状态轮询"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_战斗中状态轮询入口"
+        ]
+    },
+    "BOSS挑战开荒_点击战斗说明": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_点击战斗说明",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_点击战斗说明",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_点击战斗说明",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_点击战斗说明（请检查动作、识别结果或等待超时）"
+        },
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    360,
+                    1280,
+                    360
+                ],
+                "template": [
+                    "战斗说明TAP_TO_NEXT.png"
+                ],
+                "threshold": [
+                    0.75
+                ]
+            }
+        },
+        "pre_wait_freezes": 1000,
+        "action": {
+            "type": "Click",
+            "param": {}
+        },
+        "post_wait_freezes": 1500,
+        "timeout": 500000,
+        "rate_limit": 10000,
+        "next": [
+            "BOSS挑战开荒_进入auto检查"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_点击战斗说明OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_点击战斗说明OCR",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_点击战斗说明OCR",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_点击战斗说明OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_点击战斗说明OCR（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -570,10 +708,16 @@
             "BOSS挑战开荒_进入auto检查"
         ],
         "on_error": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_剧情后状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_剧情后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_剧情后状态轮询",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_剧情后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_剧情后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -602,6 +746,7 @@
         "timeout": 500000,
         "rate_limit": 1000,
         "next": [
+            "BOSS挑战开荒_点击战斗说明OCR",
             "BOSS挑战开荒_剧情Skip",
             "BOSS挑战开荒_寻找点击Menu",
             "BOSS挑战开荒_点击战斗说明",
@@ -611,16 +756,21 @@
             "BOSS挑战开荒_奖励选关",
             "BOSS挑战开荒_BOSS等待",
             "BOSS挑战开荒_关卡结算前置",
-            "BOSS挑战开荒_剧情后状态轮询",
-            "BOSS挑战开荒_战斗中状态轮询",
+            "BOSS挑战开荒_返回BOSS页",
             "BOSS挑战开荒_结算后状态轮询",
-            "BOSS挑战开荒_返回BOSS页"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_战斗结束过渡等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_战斗结束过渡等待",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_战斗结束过渡等待",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_战斗结束过渡等待",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_战斗结束过渡等待（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -634,14 +784,20 @@
         "rate_limit": 1000,
         "next": [
             "BOSS挑战开荒_关卡结算前置",
-            "BOSS挑战开荒_结算后状态轮询",
+            "BOSS挑战开荒_结算后状态轮询入口",
             "BOSS挑战开荒_战斗结束过渡等待"
         ],
         "on_error": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_战斗中状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_战斗中状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_战斗中状态轮询",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_战斗中状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_战斗中状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -670,6 +826,7 @@
         "timeout": 500000,
         "rate_limit": 1000,
         "next": [
+            "BOSS挑战开荒_点击战斗说明OCR",
             "BOSS挑战开荒_剧情Skip",
             "BOSS挑战开荒_寻找点击Menu",
             "BOSS挑战开荒_点击战斗说明",
@@ -678,15 +835,23 @@
             "BOSS挑战开荒_奖励选关",
             "BOSS挑战开荒_BOSS等待",
             "BOSS挑战开荒_关卡结算前置",
+            "BOSS挑战开荒_进入auto检查",
+            "BOSS挑战开荒_进入倍速检查",
+            "BOSS挑战开荒_返回BOSS页",
             "BOSS挑战开荒_结算后状态轮询",
-            "BOSS挑战开荒_战斗中状态轮询",
-            "BOSS挑战开荒_返回BOSS页"
+            "BOSS挑战开荒_战斗中状态轮询"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_BOSS等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_BOSS等待",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_BOSS等待",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_BOSS等待",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_BOSS等待（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -713,13 +878,19 @@
         "timeout": 500000,
         "rate_limit": 10000,
         "next": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ],
         "on_error": [
-            "意外失败"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_奖励回故事": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_奖励回故事",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_奖励回故事",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_奖励回故事",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_奖励回故事（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -742,7 +913,7 @@
                     985,
                     650,
                     240,
-                    88
+                    55
                 ]
             }
         },
@@ -750,13 +921,19 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_奖励选关": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_奖励选关",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_奖励选关",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_奖励选关",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_奖励选关（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -779,7 +956,7 @@
                     985,
                     650,
                     240,
-                    88
+                    55
                 ]
             }
         },
@@ -787,54 +964,53 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_奖励后剧情Menu": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_奖励后剧情Menu",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_奖励后剧情Menu",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_奖励后剧情Menu",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_奖励后剧情Menu（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    1040,
-                    0,
-                    240,
-                    120
-                ],
-                "template": [
-                    "剧情MENU.png",
-                    "剧情MENU_对话.png"
-                ],
-                "threshold": [
-                    0.75,
-                    0.75
-                ]
+                "all_of": ["BOSS挑战开荒_剧情菜单模板"],
+                "box_index": 0
             }
         },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    1134,
-                    6,
-                    130,
-                    54
-                ]
-            }
-        },
+        "action": {"type": "DoNothing"},
         "post_wait_freezes": 1000,
         "timeout": 30000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_奖励后剧情Skip"
+            "BOSS挑战开荒_进入auto检查",
+            "BOSS挑战开荒_奖励后点击剧情Menu"
         ],
         "on_error": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
+    "BOSS挑战开荒_奖励后点击剧情Menu": {
+        "recognition": {"type": "And", "param": {"all_of": ["BOSS挑战开荒_剧情菜单模板"]}},
+        "action": {"type": "Click", "param": {}},
+        "post_delay": 500,
+        "next": ["BOSS挑战开荒_奖励后剧情Skip"],
+        "timeout": 10000,
+        "on_error": ["BOSS挑战开荒_结算后状态轮询入口"]
+    },
     "BOSS挑战开荒_奖励后剧情Skip": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_奖励后剧情Skip",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_奖励后剧情Skip",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_奖励后剧情Skip",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_奖励后剧情Skip（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -857,13 +1033,19 @@
         "timeout": 10000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ],
         "on_error": [
-            "BOSS挑战开荒_出击后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_结算后状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_结算后状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_结算后状态轮询",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_结算后状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_结算后状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -895,14 +1077,20 @@
             "BOSS挑战开荒_奖励后剧情Skip",
             "BOSS挑战开荒_奖励后剧情Menu",
             "BOSS挑战开荒_点击战斗说明OCR",
-            "BOSS挑战开荒_点击战斗说明",
+            "BOSS挑战开荒_奖励后战斗说明",
             "BOSS挑战开荒_返回BOSS页"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_返回BOSS页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_返回BOSS页",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_返回BOSS页",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_返回BOSS页",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_返回BOSS页（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -921,13 +1109,19 @@
         },
         "timeout": 5000,
         "next": [
-            "BOSS挑战开荒_选择可挑战难度"
+            "BOSS挑战开荒_列表置顶"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_进入auto检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_进入auto检查",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_进入auto检查",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_进入auto检查",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_进入auto检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -947,14 +1141,19 @@
         "next": [
             "BOSS挑战开荒_auto检查",
             "BOSS挑战开荒_点击auto",
-            "BOSS挑战开荒_进入倍速检查",
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ],
         "on_error": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_auto检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_auto检查",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_auto检查",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_auto检查",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_auto检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -982,13 +1181,20 @@
         "pre_delay": 1000,
         "timeout": 1000,
         "next": [
-            "BOSS挑战开荒_进入倍速检查"
+            "BOSS挑战开荒_进入倍速检查",
+            "BOSS挑战开荒_自动战斗等待"
         ],
         "on_error": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_点击auto": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_点击auto",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_点击auto",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_点击auto",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_点击auto（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1017,13 +1223,40 @@
         "post_wait_freezes": 1000,
         "timeout": 1000,
         "next": [
-            "BOSS挑战开荒_进入倍速检查"
+            "BOSS挑战开荒_自动战斗等待"
         ],
         "on_error": [
+            "BOSS挑战开荒_战斗中状态轮询入口"
+        ]
+    },
+    "BOSS挑战开荒_战斗中状态轮询入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_战斗中状态轮询入口",
+            "Node.Action.Succeeded": "已进入战斗状态轮询，等待可识别画面",
+            "Node.PipelineNode.Failed": "等待战斗状态恢复超时：BOSS挑战开荒_战斗中状态轮询入口"
+        },
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "timeout": 500000,
+        "rate_limit": 1000,
+        "next": [
             "BOSS挑战开荒_战斗中状态轮询"
+        ],
+        "on_error": [
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_进入倍速检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_进入倍速检查",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_进入倍速检查",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_进入倍速检查",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_进入倍速检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1046,13 +1279,19 @@
         "next": [
             "BOSS挑战开荒_倍速检查",
             "BOSS挑战开荒_点击倍速",
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ],
         "on_error": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_倍速检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_倍速检查",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_倍速检查",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_倍速检查",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_倍速检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -1079,13 +1318,19 @@
         "pre_delay": 1000,
         "timeout": 1000,
         "next": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_自动战斗等待"
         ],
         "on_error": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
     "BOSS挑战开荒_点击倍速": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_点击倍速",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_点击倍速",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_点击倍速",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_点击倍速（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1117,13 +1362,27 @@
         "post_wait_freezes": 1000,
         "timeout": 1000,
         "next": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_自动战斗等待"
         ],
         "on_error": [
-            "BOSS挑战开荒_战斗中状态轮询"
+            "BOSS挑战开荒_战斗中状态轮询入口"
         ]
     },
+    "BOSS挑战开荒_自动战斗等待": {
+        "recognition": {"type": "DirectHit"},
+        "action": {"type": "DoNothing"},
+        "post_delay": 2000,
+        "next": ["BOSS挑战开荒_战斗中状态轮询"],
+        "timeout": 120000,
+        "on_error": ["BOSS挑战开荒_战斗中状态轮询入口"]
+    },
     "BOSS挑战开荒_关卡结算前置": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_关卡结算前置",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_关卡结算前置",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_关卡结算前置",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_关卡结算前置（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1142,14 +1401,38 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
+            "BOSS挑战开荒_战报继续",
             "BOSS挑战开荒_关卡结算",
             "BOSS挑战开荒_升级"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
+    "BOSS挑战开荒_战报继续": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "BOSS挑战开荒_关卡结算_继续OCR",
+                    {"recognition": {"type": "OCR", "param": {"roi": [40, 210, 260, 110], "expected": ["BOSS HP", "BOSSHP", "TOTAL DAMAGE"]}}}
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {"type": "Click", "param": {}},
+        "post_delay": 500,
+        "next": ["BOSS挑战开荒_结算后状态轮询入口"],
+        "timeout": 120000,
+        "on_error": ["BOSS挑战开荒_结算后状态轮询入口"]
+    },
     "BOSS挑战开荒_关卡结算": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_关卡结算",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_关卡结算",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_关卡结算",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_关卡结算（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "And",
             "param": {
@@ -1169,13 +1452,19 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     },
     "BOSS挑战开荒_关卡结算_继续OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_关卡结算_继续OCR",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_关卡结算_继续OCR",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_关卡结算_继续OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_关卡结算_继续OCR（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1192,6 +1481,12 @@
         }
     },
     "BOSS挑战开荒_关卡结算_REWARD标题模板": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_关卡结算_REWARD标题模板",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_关卡结算_REWARD标题模板",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_关卡结算_REWARD标题模板",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_关卡结算_REWARD标题模板（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1207,6 +1502,12 @@
         }
     },
     "BOSS挑战开荒_升级": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS挑战开荒_升级",
+            "Node.Action.Succeeded": "节点动作完成：BOSS挑战开荒_升级",
+            "Node.Action.Failed": "节点动作失败：BOSS挑战开荒_升级",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS挑战开荒_升级（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1223,10 +1524,10 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
-            "BOSS挑战开荒_结算后状态轮询"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ],
         "on_error": [
-            "战斗出口"
+            "BOSS挑战开荒_结算后状态轮询入口"
         ]
     }
 }
