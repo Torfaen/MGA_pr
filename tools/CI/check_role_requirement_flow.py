@@ -122,6 +122,9 @@ leaf = {"recognition": {"type": "DirectHit", "param": {}},
         "action": {"type": "DoNothing", "param": {}}, "next": [], "on_error": []}
 for name in [*tracker._SLOT_NEXT.values(), "角色要求_等待角色列表_全检查", "角色要求_查找失败"]:
     base[name] = {**base[name], **leaf}
+# 分派测试的空白帧模拟已回到列表，保留收据后的实际跳转链。
+base["角色要求_列表前关闭每周报酬"]["enabled"] = False
+base["角色要求_收据后确认列表"]["recognition"] = leaf["recognition"]
 base["角色要求_当前角色返回列表_全检查"] = {
     **base["角色要求_当前角色返回列表_全检查"],
     "recognition": {"type": "DirectHit", "param": {}},
