@@ -78,7 +78,8 @@ class PipelineController(OfflineController):
         if self.scene == "opponents" and 240 <= y <= 300:
             self.selected = min(range(5), key=lambda i: abs(x - round((143 + 286 * i) * 2 / 3)))
             action = "select"
-        elif self.scene == "opponents" and y >= 580 and x < 940:
+        # 第五个刷新框从 x=883 起，宽 58，覆盖到 940。对战框从 970 起。
+        elif self.scene == "opponents" and y >= 580 and x < 970:
             self.selected = min(range(5), key=lambda i: abs(x - (round((180 + 286 * i) * 2 / 3) + 29)))
             self.scene, action = "refresh_dialog", "refresh"
         elif self.scene == "opponents":
