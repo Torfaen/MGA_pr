@@ -1,0 +1,12 @@
+{
+    "自动修补入口": {
+        "action": {
+            "type": "Custom",
+            "param": {"custom_action": "冷启动前检查主数据缓存"}
+        },
+        "focus": {
+            "Node.Action.Starting": "自动修补：检查游戏主数据缓存",
+            "Node.Action.Failed": "自动修补失败，请查看缓存校验日志"
+        }
+    }
+}

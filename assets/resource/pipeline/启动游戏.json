@@ -7,6 +7,16 @@
         }
     },
     "启动游戏入口": {
+        "action": {
+            "type": "Custom",
+            "param": {"custom_action": "冷启动前检查主数据缓存"}
+        },
+        "focus": {
+            "Node.Action.Starting": "启动游戏前检查主数据缓存",
+            "Node.Action.Succeeded": "节点动作完成：启动游戏入口",
+            "Node.Action.Failed": "启动游戏前的缓存预检不可用，继续启动游戏",
+            "Node.PipelineNode.Failed": "节点流程异常：启动游戏入口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -200,
@@ -14,6 +24,9 @@
             }
         },
         "next": [
+            "启动游戏执行"
+        ],
+        "on_error": [
             "启动游戏执行"
         ],
         "timeout": 5000
@@ -32,6 +45,8 @@
             "type": "StartApp"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：启动游戏执行",
+            "Node.PipelineNode.Failed": "节点流程异常：启动游戏执行（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "已执行启动游戏（StartApp）",
             "Node.Action.Failed": "MGA_TASK_FAILED: 启动游戏失败，请检查 package 与设备连接"
         },
@@ -52,6 +67,9 @@
             "type": "StopTask"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：启动游戏任务结束",
+            "Node.Action.Failed": "节点动作失败：启动游戏任务结束",
+            "Node.PipelineNode.Failed": "节点流程异常：启动游戏任务结束（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "启动游戏任务已结束（仅拉起应用）"
         },
         "recognition": {

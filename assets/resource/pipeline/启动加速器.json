@@ -7,6 +7,12 @@
         }
     },
     "启动加速器入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：启动加速器入口",
+            "Node.Action.Succeeded": "节点动作完成：启动加速器入口",
+            "Node.Action.Failed": "节点动作失败：启动加速器入口",
+            "Node.PipelineNode.Failed": "节点流程异常：启动加速器入口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -200,
@@ -32,6 +38,8 @@
             "type": "StartApp"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：启动加速器执行",
+            "Node.PipelineNode.Failed": "节点流程异常：启动加速器执行（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "已执行启动加速器（StartApp）",
             "Node.Action.Failed": "MGA_TASK_FAILED: 启动加速器失败，请检查 package 与设备连接"
         },
@@ -52,9 +60,14 @@
             "type": "DoNothing"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：加速器原生_锚点图标",
+            "Node.Action.Succeeded": "节点动作完成：加速器原生_锚点图标",
+            "Node.Action.Failed": "节点动作失败：加速器原生_锚点图标",
+            "Node.PipelineNode.Failed": "节点流程异常：加速器原生_锚点图标（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Failed": "未在画面中找到高达游戏图标（请检查模板/分辨率）"
         },
         "next": [
+            "加速器原生_目标游戏已在加速",
             "加速器原生_点加速"
         ],
         "pre_delay": 1500,
@@ -73,6 +86,40 @@
         },
         "timeout": 90000
     },
+    "加速器原生_目标游戏已在加速": {
+        "recognition": {
+            "type": "And",
+            "param": {"all_of": ["加速器原生_同行游戏名", "加速器原生_同行加速状态", "加速器原生_同行计时"]}
+        },
+        "focus": {"Node.Action.Succeeded": "已确认 SD高达 G世代 永恒正在加速"}
+    },
+    "加速器原生_同行游戏名": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "加速器原生_锚点图标", "roi_offset": [80, -10, 460, -23],
+                "expected": ["^SD\\s*高达\\s*G\\s*世代\\s*永恒$"]
+            }
+        }
+    },
+    "加速器原生_同行加速状态": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "加速器原生_锚点图标", "roi_offset": [155, 36, 100, -34],
+                "expected": ["^正在加速[.。…·]*$"]
+            }
+        }
+    },
+    "加速器原生_同行计时": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "加速器原生_锚点图标", "roi_offset": [655, -5, 100, -8],
+                "expected": ["^(?!00\\s*[:：]\\s*00\\s*[:：]\\s*00$)[0-9]{2}\\s*[:：]\\s*[0-5][0-9]\\s*[:：]\\s*[0-5][0-9]$"]
+            }
+        }
+    },
     "加速器原生_点加速": {
         "$__mpe_code": {
             "position": {
@@ -85,6 +132,9 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：加速器原生_点加速",
+            "Node.Action.Failed": "节点动作失败：加速器原生_点加速",
+            "Node.PipelineNode.Failed": "节点流程异常：加速器原生_点加速（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "已点击该行加速按钮",
             "Node.Recognition.Failed": "已找到图标，但右侧未匹配到加速按钮（可调 roi_offset、阈值或更换按钮裁图，参见技巧文档 8.8）"
         },
