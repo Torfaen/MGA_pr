@@ -135,6 +135,10 @@ class RepeatedLookup(CustomAction):
 assert resource.register_custom_action("RepeatedLookup", RepeatedLookup())
 with contextlib.redirect_stdout(io.StringIO()), patch.object(delivery, "_screencap", return_value=controller.screencap()), patch.object(
     delivery, "_match_target_portrait", return_value=("test-unit", "test-koma.png", None)
+), patch.object(
+    delivery, "_portrait_library", return_value=(None, None, {"test-unit": {"name": "测试机体"}}, None)
+), patch.object(
+    delivery, "remember_badge", return_value=object()
 ):
     for needed in (0, 1, 3, LIMIT, LIMIT + 1, None):
         check_case(needed)
