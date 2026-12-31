@@ -5,6 +5,12 @@
         }
     },
     "角色要求_检测交付机体_全检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检测交付机体_全检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检测交付机体_全检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_检测交付机体_全检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检测交付机体_全检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 0,
@@ -38,6 +44,12 @@
         "timeout": 3000
     },
     "角色要求_处理交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_处理交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_处理交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_处理交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_处理交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 240,
@@ -56,7 +68,7 @@
             "type": "Custom"
         },
         "next": [
-            "角色要求_等待角色列表_全检查"
+            "角色要求_收据后等待列表"
         ],
         "on_error": [
             "角色要求_处理失败返回列表"
@@ -68,6 +80,12 @@
         "timeout": 10000
     },
     "角色要求_交付机体入口状态分流": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体入口状态分流",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体入口状态分流",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体入口状态分流",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体入口状态分流（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 520,
@@ -89,6 +107,12 @@
         "timeout": 10000
     },
     "角色要求_承接交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_承接交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_承接交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_承接交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_承接交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 760,
@@ -122,6 +146,12 @@
         "timeout": 5000
     },
     "角色要求_交付机体接取剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体接取剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体接取剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体接取剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体接取剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1000,
@@ -155,6 +185,12 @@
         "timeout": 30000
     },
     "角色要求_交付机体接取后状态分流": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体接取后状态分流",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体接取后状态分流",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体接取后状态分流",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体接取后状态分流（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1240,
@@ -175,6 +211,12 @@
         "timeout": 10000
     },
     "角色要求_交付已有机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付已有机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付已有机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付已有机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付已有机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1480,
@@ -208,6 +250,12 @@
         "timeout": 10000
     },
     "角色要求_等待确认交付界面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待确认交付界面",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待确认交付界面",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待确认交付界面",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待确认交付界面（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1720,
@@ -241,6 +289,12 @@
         "timeout": 2000
     },
     "角色要求_检测交付机体保护标志": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_检测交付机体保护标志",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_检测交付机体保护标志",
+            "Node.Action.Failed": "节点动作失败：角色要求_检测交付机体保护标志",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_检测交付机体保护标志（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1960,
@@ -277,6 +331,12 @@
         "timeout": 5000
     },
     "角色要求_点击交付保护OFF": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击交付保护OFF",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击交付保护OFF",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击交付保护OFF",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击交付保护OFF（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2200,
@@ -321,6 +381,12 @@
         "timeout": 5000
     },
     "角色要求_解锁时点击可交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_解锁时点击可交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_解锁时点击可交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_解锁时点击可交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_解锁时点击可交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2440,
@@ -352,6 +418,12 @@
         "timeout": 5000
     },
     "角色要求_点击交付保护ON": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击交付保护ON",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击交付保护ON",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击交付保护ON",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击交付保护ON（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2680,
@@ -396,6 +468,12 @@
         "timeout": 5000
     },
     "角色要求_选择可交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_选择可交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_选择可交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_选择可交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_选择可交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2920,
@@ -427,6 +505,12 @@
         "timeout": 5000
     },
     "角色要求_确认交付已有机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_确认交付已有机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_确认交付已有机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_确认交付已有机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_确认交付已有机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3160,
@@ -460,6 +544,12 @@
         "timeout": 10000
     },
     "角色要求_交付机体交付剧情略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体交付剧情略过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体交付剧情略过",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体交付剧情略过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体交付剧情略过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1960,
@@ -493,6 +583,12 @@
         "timeout": 30000
     },
     "角色要求_点击获取途径交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击获取途径交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击获取途径交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击获取途径交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击获取途径交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 760,
@@ -526,6 +622,12 @@
         "timeout": 10000
     },
     "角色要求_等待主要获得方式": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待主要获得方式",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待主要获得方式",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待主要获得方式",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待主要获得方式（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1000,
@@ -559,6 +661,12 @@
         "timeout": 10000
     },
     "角色要求_记录交付机体目标信息": {
+      "focus": {
+        "Node.Action.Starting": "节点开始：角色要求_记录交付机体目标信息",
+        "Node.Action.Succeeded": "节点动作完成：角色要求_记录交付机体目标信息",
+        "Node.Action.Failed": "节点动作失败：角色要求_记录交付机体目标信息",
+        "Node.PipelineNode.Failed": "节点流程异常：角色要求_记录交付机体目标信息（请检查动作、识别结果或等待超时）"
+      },
       "$__mpe_code": {
         "position": {
           "x": 1240,
@@ -636,6 +744,12 @@
         "timeout": 3000
     },
     "角色要求_点击移动交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击移动交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击移动交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击移动交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击移动交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1480,
@@ -676,6 +790,12 @@
         "timeout": 10000
     },
     "角色要求_等待开发路线图": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待开发路线图",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待开发路线图",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待开发路线图",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待开发路线图（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1720,
@@ -709,6 +829,12 @@
         "timeout": 10000
     },
     "角色要求_选择目标交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_选择目标交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_选择目标交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_选择目标交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_选择目标交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1960,
@@ -722,7 +848,7 @@
             "type": "Custom"
         },
         "next": [
-            "角色要求_点击全部开发交付机体"
+            "角色要求_等待确认执行开发"
         ],
         "on_error": [
             "角色要求_交付机体未找到_点击路线图返回"
@@ -734,6 +860,12 @@
         "timeout": 10000
     },
     "角色要求_开发路线图目标棋子FeatureMatch": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发路线图目标棋子FeatureMatch",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发路线图目标棋子FeatureMatch",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发路线图目标棋子FeatureMatch",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发路线图目标棋子FeatureMatch（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "param": {},
             "type": "DoNothing"
@@ -751,6 +883,12 @@
         }
     },
     "角色要求_点击全部开发交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击全部开发交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击全部开发交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击全部开发交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击全部开发交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2200,
@@ -784,6 +922,12 @@
         "timeout": 5000
     },
     "角色要求_等待确认执行开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待确认执行开发",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待确认执行开发",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待确认执行开发",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待确认执行开发（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2440,
@@ -817,6 +961,12 @@
         "timeout": 10000
     },
     "角色要求_全部开发界面确认": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_全部开发界面确认",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_全部开发界面确认",
+            "Node.Action.Failed": "节点动作失败：角色要求_全部开发界面确认",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_全部开发界面确认（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2560,
@@ -850,6 +1000,12 @@
         "timeout": 10000
     },
     "角色要求_点击执行开发交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_点击执行开发交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_点击执行开发交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_点击执行开发交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_点击执行开发交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2680,
@@ -883,6 +1039,12 @@
         "timeout": 10000
     },
     "角色要求_确认执行开发界面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_确认执行开发界面",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_确认执行开发界面",
+            "Node.Action.Failed": "节点动作失败：角色要求_确认执行开发界面",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_确认执行开发界面（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2800,
@@ -916,6 +1078,12 @@
         "timeout": 10000
     },
     "角色要求_确认执行交付机体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_确认执行交付机体",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_确认执行交付机体",
+            "Node.Action.Failed": "节点动作失败：角色要求_确认执行交付机体",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_确认执行交付机体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2920,
@@ -949,6 +1117,12 @@
         "timeout": 120000
     },
     "角色要求_等待开发结果TAP": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_等待开发结果TAP",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_等待开发结果TAP",
+            "Node.Action.Failed": "节点动作失败：角色要求_等待开发结果TAP",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_等待开发结果TAP（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3160,
@@ -983,6 +1157,12 @@
         "timeout": 60000
     },
     "角色要求_开发后返回状态检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后返回状态检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后返回状态检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后返回状态检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后返回状态检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3160,
@@ -1005,6 +1185,12 @@
         "timeout": 15000
     },
     "角色要求_开发后已回任务页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后已回任务页",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后已回任务页",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后已回任务页",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后已回任务页（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3640,
@@ -1035,6 +1221,12 @@
         "timeout": 5000
     },
     "角色要求_开发后已回任务页报告": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后已回任务页报告",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后已回任务页报告",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后已回任务页报告",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后已回任务页报告（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1050,6 +1242,12 @@
         "timeout": 5000
     },
     "角色要求_开发后关闭主要获得方式": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后关闭主要获得方式",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后关闭主要获得方式",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后关闭主要获得方式",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后关闭主要获得方式（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3400,
@@ -1080,6 +1278,12 @@
         "timeout": 5000
     },
     "角色要求_开发后点击路线图返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后点击路线图返回",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后点击路线图返回",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后点击路线图返回",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后点击路线图返回（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3400,
@@ -1115,6 +1319,12 @@
         "timeout": 5000
     },
     "角色要求_开发后返回后的状态检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后返回后的状态检查",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后返回后的状态检查",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后返回后的状态检查",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后返回后的状态检查（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3640,
@@ -1136,6 +1346,12 @@
         "timeout": 10000
     },
     "角色要求_开发后等待任务页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_开发后等待任务页",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_开发后等待任务页",
+            "Node.Action.Failed": "节点动作失败：角色要求_开发后等待任务页",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_开发后等待任务页（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3880,
@@ -1156,6 +1372,12 @@
         "timeout": 15000
     },
     "角色要求_交付机体未找到_点击路线图返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体未找到_点击路线图返回",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体未找到_点击路线图返回",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体未找到_点击路线图返回",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体未找到_点击路线图返回（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2200,
@@ -1193,6 +1415,12 @@
         "timeout": 10000
     },
     "角色要求_交付机体未找到_等待角色要求详情": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体未找到_等待角色要求详情",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体未找到_等待角色要求详情",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体未找到_等待角色要求详情",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体未找到_等待角色要求详情（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2440,
@@ -1226,6 +1454,12 @@
         "timeout": 10000
     },
     "角色要求_交付机体未找到_标记跳过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：角色要求_交付机体未找到_标记跳过",
+            "Node.Action.Succeeded": "节点动作完成：角色要求_交付机体未找到_标记跳过",
+            "Node.Action.Failed": "节点动作失败：角色要求_交付机体未找到_标记跳过",
+            "Node.PipelineNode.Failed": "节点流程异常：角色要求_交付机体未找到_标记跳过（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2680,

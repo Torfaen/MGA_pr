@@ -2,3 +2,4 @@ maafw==5.12.3
 numpy
 openpyxl
 Pillow
+opencv-python-headless==4.11.0.86
