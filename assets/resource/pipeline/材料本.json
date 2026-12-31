@@ -14,6 +14,12 @@
     }
   },
   "主页面检测": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：主页面检测",
+      "Node.Action.Succeeded": "节点动作完成：主页面检测",
+      "Node.Action.Failed": "节点动作失败：主页面检测",
+      "Node.PipelineNode.Failed": "节点流程异常：主页面检测（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": -126,
@@ -49,6 +55,9 @@
       "type": "StopTask"
     },
     "focus": {
+      "Node.Action.Starting": "节点开始：任务结束出口",
+      "Node.Action.Failed": "节点动作失败：任务结束出口",
+      "Node.PipelineNode.Failed": "节点流程异常：任务结束出口（请检查动作、识别结果或等待超时）",
       "Node.Action.Succeeded": "材料任务结束"
     },
     "recognition": {
@@ -68,6 +77,10 @@
       "type": "Click"
     },
     "focus": {
+      "Node.Action.Starting": "节点开始：执行略过",
+      "Node.Action.Succeeded": "节点动作完成：执行略过",
+      "Node.Action.Failed": "节点动作失败：执行略过",
+      "Node.PipelineNode.Failed": "节点流程异常：执行略过（请检查动作、识别结果或等待超时）",
       "Node.Recognition.Failed": "当前任务已完成"
     },
     "next": [
@@ -101,6 +114,9 @@
       "type": "Custom"
     },
     "focus": {
+      "Node.Action.Starting": "节点开始：新建节点5",
+      "Node.Action.Succeeded": "节点动作完成：新建节点5",
+      "Node.PipelineNode.Failed": "节点流程异常：新建节点5（请检查动作、识别结果或等待超时）",
       "Node.Action.Failed": "MGA_TASK_FAILED: 强制返回主页失败"
     },
     "recognition": {
@@ -110,6 +126,12 @@
     "timeout": 5000
   },
   "材料本入口": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：材料本入口",
+      "Node.Action.Succeeded": "节点动作完成：材料本入口",
+      "Node.Action.Failed": "节点动作失败：材料本入口",
+      "Node.PipelineNode.Failed": "节点流程异常：材料本入口（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": -553,
@@ -134,6 +156,12 @@
     "timeout": 5000
   },
   "确认略过": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：确认略过",
+      "Node.Action.Succeeded": "节点动作完成：确认略过",
+      "Node.Action.Failed": "节点动作失败：确认略过",
+      "Node.PipelineNode.Failed": "节点流程异常：确认略过（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 1776,
@@ -157,6 +185,12 @@
     }
   },
   "返回上级": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：返回上级",
+      "Node.Action.Succeeded": "节点动作完成：返回上级",
+      "Node.Action.Failed": "节点动作失败：返回上级",
+      "Node.PipelineNode.Failed": "节点流程异常：返回上级（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 2427,
@@ -178,6 +212,12 @@
     }
   },
   "进入CAPITAL材料": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：进入CAPITAL材料",
+      "Node.Action.Succeeded": "节点动作完成：进入CAPITAL材料",
+      "Node.Action.Failed": "节点动作失败：进入CAPITAL材料",
+      "Node.PipelineNode.Failed": "节点流程异常：进入CAPITAL材料（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 1003,
@@ -202,6 +242,12 @@
     }
   },
   "进入关卡": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：进入关卡",
+      "Node.Action.Succeeded": "节点动作完成：进入关卡",
+      "Node.Action.Failed": "节点动作失败：进入关卡",
+      "Node.PipelineNode.Failed": "节点流程异常：进入关卡（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 290,
@@ -231,6 +277,12 @@
     }
   },
   "进入单位材料": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：进入单位材料",
+      "Node.Action.Succeeded": "节点动作完成：进入单位材料",
+      "Node.Action.Failed": "节点动作失败：进入单位材料",
+      "Node.PipelineNode.Failed": "节点流程异常：进入单位材料（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 991,
@@ -255,6 +307,12 @@
     }
   },
   "进入强化培育关卡": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：进入强化培育关卡",
+      "Node.Action.Succeeded": "节点动作完成：进入强化培育关卡",
+      "Node.Action.Failed": "节点动作失败：进入强化培育关卡",
+      "Node.PipelineNode.Failed": "节点流程异常：进入强化培育关卡（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 608,
@@ -293,6 +351,12 @@
     }
   },
   "进入支援人员材料": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：进入支援人员材料",
+      "Node.Action.Succeeded": "节点动作完成：进入支援人员材料",
+      "Node.Action.Failed": "节点动作失败：进入支援人员材料",
+      "Node.PipelineNode.Failed": "节点流程异常：进入支援人员材料（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 995,
@@ -317,6 +381,12 @@
     }
   },
   "进入角色材料": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：进入角色材料",
+      "Node.Action.Succeeded": "节点动作完成：进入角色材料",
+      "Node.Action.Failed": "节点动作失败：进入角色材料",
+      "Node.PipelineNode.Failed": "节点流程异常：进入角色材料（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 1006,
@@ -341,6 +411,12 @@
     }
   },
   "领取奖励": {
+    "focus": {
+      "Node.Action.Starting": "节点开始：领取奖励",
+      "Node.Action.Succeeded": "节点动作完成：领取奖励",
+      "Node.Action.Failed": "节点动作失败：领取奖励",
+      "Node.PipelineNode.Failed": "节点流程异常：领取奖励（请检查动作、识别结果或等待超时）"
+    },
     "$__mpe_code": {
       "position": {
         "x": 2084,

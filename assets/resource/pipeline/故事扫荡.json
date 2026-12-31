@@ -5,9 +5,15 @@
         }
     },
     "故事扫荡入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡入口",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡入口",
+            "Node.Action.Failed": "节点动作失败：故事扫荡入口",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡入口（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 5000,
         "next": [
-            "战斗检测主画面",
+            "检测主画面",
             {
                 "name": "主页返回",
                 "jump_back": true
@@ -21,6 +27,12 @@
         }
     },
     "故事扫荡关卡右复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡关卡右复位",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡关卡右复位",
+            "Node.Action.Failed": "节点动作失败：故事扫荡关卡右复位",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡关卡右复位（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Swipe",
             "param": {
@@ -57,6 +69,12 @@
         }
     },
     "故事扫荡_HARD1": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡_HARD1",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡_HARD1",
+            "Node.Action.Failed": "节点动作失败：故事扫荡_HARD1",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡_HARD1（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -87,6 +105,12 @@
         }
     },
     "故事扫荡_HARD2": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡_HARD2",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡_HARD2",
+            "Node.Action.Failed": "节点动作失败：故事扫荡_HARD2",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡_HARD2（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -116,6 +140,12 @@
         }
     },
     "故事扫荡_HARD3": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡_HARD3",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡_HARD3",
+            "Node.Action.Failed": "节点动作失败：故事扫荡_HARD3",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡_HARD3（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -144,6 +174,12 @@
         }
     },
     "故事扫荡_HARD4": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡_HARD4",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡_HARD4",
+            "Node.Action.Failed": "节点动作失败：故事扫荡_HARD4",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡_HARD4（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -171,6 +207,12 @@
         }
     },
     "故事扫荡_HARD5": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：故事扫荡_HARD5",
+            "Node.Action.Succeeded": "节点动作完成：故事扫荡_HARD5",
+            "Node.Action.Failed": "节点动作失败：故事扫荡_HARD5",
+            "Node.PipelineNode.Failed": "节点流程异常：故事扫荡_HARD5（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",

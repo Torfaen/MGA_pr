@@ -5,6 +5,12 @@
         }
     },
     "活动扫荡_状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_状态轮询",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 60000,
         "rate_limit": 1000,
         "next": [
@@ -21,6 +27,12 @@
         ]
     },
     "活动扫荡_点击关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_点击关卡",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_点击关卡",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_点击关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_点击关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -49,6 +61,12 @@
         ]
     },
     "活动扫荡_点击事件": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_点击事件",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_点击事件",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_点击事件",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_点击事件（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -77,6 +95,12 @@
         ]
     },
     "活动扫荡_选择活动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_选择活动",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_选择活动",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_选择活动",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_选择活动（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -110,6 +134,12 @@
         ]
     },
     "活动扫荡_点击前往事件": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_点击前往事件",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_点击前往事件",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_点击前往事件",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_点击前往事件（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -140,6 +170,12 @@
         ]
     },
     "活动扫荡_活动页点击事件关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_活动页点击事件关卡",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_活动页点击事件关卡",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_活动页点击事件关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_活动页点击事件关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -176,6 +212,12 @@
         ]
     },
     "活动扫荡_点击事件关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_点击事件关卡",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_点击事件关卡",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_点击事件关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_点击事件关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -204,6 +246,12 @@
         ]
     },
     "活动扫荡_事件关卡加载等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_事件关卡加载等待",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_事件关卡加载等待",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_事件关卡加载等待",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_事件关卡加载等待（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 60000,
         "rate_limit": 1000,
         "next": [
@@ -215,6 +263,12 @@
         ]
     },
     "活动扫荡_事件关卡加载完成": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_事件关卡加载完成",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_事件关卡加载完成",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_事件关卡加载完成",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_事件关卡加载完成（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -240,6 +294,12 @@
         ]
     },
     "活动扫荡_执行HARD扫荡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_执行HARD扫荡",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_执行HARD扫荡",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_执行HARD扫荡",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_执行HARD扫荡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -283,6 +343,12 @@
         ]
     },
     "活动扫荡_选中HARD1": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_选中HARD1",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_选中HARD1",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_选中HARD1",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_选中HARD1（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -299,6 +365,12 @@
         "on_error": ["战斗寻找错误退出"]
     },
     "活动扫荡_选中HARD2": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_选中HARD2",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_选中HARD2",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_选中HARD2",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_选中HARD2（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -315,6 +387,12 @@
         "on_error": ["战斗寻找错误退出"]
     },
     "活动扫荡_选中HARD3": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_选中HARD3",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_选中HARD3",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_选中HARD3",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_选中HARD3（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "action": {
             "type": "Custom",
@@ -335,9 +413,20 @@
             "type": "StopTask",
             "param": {}
         },
-        "focus": "活动 HARD 扫荡完成"
+        "focus": {
+            "Node.Action.Succeeded": "活动 HARD 扫荡完成",
+            "Node.Action.Starting": "节点开始：活动扫荡_仅HARD结束",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_仅HARD结束",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_仅HARD结束（请检查动作、识别结果或等待超时）"
+        }
     },
     "活动扫荡_返回活动页": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：活动扫荡_返回活动页",
+            "Node.Action.Succeeded": "节点动作完成：活动扫荡_返回活动页",
+            "Node.Action.Failed": "节点动作失败：活动扫荡_返回活动页",
+            "Node.PipelineNode.Failed": "节点流程异常：活动扫荡_返回活动页（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {

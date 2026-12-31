@@ -15,6 +15,12 @@
         }
     },
     "GP识别": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：GP识别",
+            "Node.Action.Succeeded": "节点动作完成：GP识别",
+            "Node.Action.Failed": "节点动作失败：GP识别",
+            "Node.PipelineNode.Failed": "节点流程异常：GP识别（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 697,
@@ -40,6 +46,12 @@
         }
     },
     "GP识别结果": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：GP识别结果",
+            "Node.Action.Succeeded": "节点动作完成：GP识别结果",
+            "Node.Action.Failed": "节点动作失败：GP识别结果",
+            "Node.PipelineNode.Failed": "节点流程异常：GP识别结果（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 960,
@@ -66,6 +78,12 @@
         ]
     },
     "下一步点击": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：下一步点击",
+            "Node.Action.Succeeded": "节点动作完成：下一步点击",
+            "Node.Action.Failed": "节点动作失败：下一步点击",
+            "Node.PipelineNode.Failed": "节点流程异常：下一步点击（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 4200,
@@ -88,6 +106,12 @@
         "repeat": 2
     },
     "全部开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：全部开发",
+            "Node.Action.Succeeded": "节点动作完成：全部开发",
+            "Node.Action.Failed": "节点动作失败：全部开发",
+            "Node.PipelineNode.Failed": "节点流程异常：全部开发（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3138,
@@ -115,6 +139,12 @@
         "timeout": 5000
     },
     "勾选确认执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：勾选确认执行",
+            "Node.Action.Succeeded": "节点动作完成：勾选确认执行",
+            "Node.Action.Failed": "节点动作失败：勾选确认执行",
+            "Node.PipelineNode.Failed": "节点流程异常：勾选确认执行（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2923,
@@ -151,6 +181,12 @@
         }
     },
     "寻找开发目标": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：寻找开发目标",
+            "Node.Action.Succeeded": "节点动作完成：寻找开发目标",
+            "Node.Action.Failed": "节点动作失败：寻找开发目标",
+            "Node.PipelineNode.Failed": "节点流程异常：寻找开发目标（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2517,
@@ -185,6 +221,12 @@
         "repeat": 2
     },
     "开始执行解体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：开始执行解体",
+            "Node.Action.Succeeded": "节点动作完成：开始执行解体",
+            "Node.Action.Failed": "节点动作失败：开始执行解体",
+            "Node.PipelineNode.Failed": "节点流程异常：开始执行解体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3181,
@@ -214,6 +256,12 @@
         }
     },
     "执行解体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：执行解体",
+            "Node.Action.Succeeded": "节点动作完成：执行解体",
+            "Node.Action.Failed": "节点动作失败：执行解体",
+            "Node.PipelineNode.Failed": "节点流程异常：执行解体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2644,
@@ -244,6 +292,12 @@
         }
     },
     "批量开发入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：批量开发入口",
+            "Node.Action.Succeeded": "节点动作完成：批量开发入口",
+            "Node.Action.Failed": "节点动作失败：批量开发入口",
+            "Node.PipelineNode.Failed": "节点流程异常：批量开发入口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2009,
@@ -280,11 +334,20 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：新建节点3",
+            "Node.Action.Succeeded": "节点动作完成：新建节点3",
+            "Node.PipelineNode.Failed": "节点流程异常：新建节点3（请检查动作、识别结果或等待超时）",
             "Node.Action.Failed": "MGA_TASK_FAILED: 强制返回主页失败"
         },
         "timeout": 5000
     },
     "点击61车": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击61车",
+            "Node.Action.Succeeded": "节点动作完成：点击61车",
+            "Node.Action.Failed": "节点动作失败：点击61车",
+            "Node.PipelineNode.Failed": "节点流程异常：点击61车（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2827,
@@ -311,6 +374,12 @@
         }
     },
     "点击强化": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击强化",
+            "Node.Action.Succeeded": "节点动作完成：点击强化",
+            "Node.Action.Failed": "节点动作失败：点击强化",
+            "Node.PipelineNode.Failed": "节点流程异常：点击强化（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 181,
@@ -334,6 +403,12 @@
         }
     },
     "点击执行开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击执行开发",
+            "Node.Action.Succeeded": "节点动作完成：点击执行开发",
+            "Node.Action.Failed": "节点动作失败：点击执行开发",
+            "Node.PipelineNode.Failed": "节点流程异常：点击执行开发（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3658,
@@ -358,6 +433,12 @@
         }
     },
     "点击最大值": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击最大值",
+            "Node.Action.Succeeded": "节点动作完成：点击最大值",
+            "Node.Action.Failed": "节点动作失败：点击最大值",
+            "Node.PipelineNode.Failed": "节点流程异常：点击最大值（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3398,
@@ -381,6 +462,12 @@
         }
     },
     "点击确认执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击确认执行",
+            "Node.Action.Succeeded": "节点动作完成：点击确认执行",
+            "Node.Action.Failed": "节点动作失败：点击确认执行",
+            "Node.PipelineNode.Failed": "节点流程异常：点击确认执行（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3919,
@@ -411,6 +498,12 @@
         }
     },
     "点击自动解体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击自动解体",
+            "Node.Action.Succeeded": "节点动作完成：点击自动解体",
+            "Node.Action.Failed": "节点动作失败：点击自动解体",
+            "Node.PipelineNode.Failed": "节点流程异常：点击自动解体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1231,
@@ -435,6 +528,12 @@
         }
     },
     "点击重置": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击重置",
+            "Node.Action.Succeeded": "节点动作完成：点击重置",
+            "Node.Action.Failed": "节点动作失败：点击重置",
+            "Node.PipelineNode.Failed": "节点流程异常：点击重置（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1483,
@@ -459,6 +558,12 @@
         }
     },
     "画面检测": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：画面检测",
+            "Node.Action.Succeeded": "节点动作完成：画面检测",
+            "Node.Action.Failed": "节点动作失败：画面检测",
+            "Node.PipelineNode.Failed": "节点流程异常：画面检测（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -85,
@@ -479,6 +584,12 @@
         "timeout": 5000
     },
     "确定解体单位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：确定解体单位",
+            "Node.Action.Succeeded": "节点动作完成：确定解体单位",
+            "Node.Action.Failed": "节点动作失败：确定解体单位",
+            "Node.PipelineNode.Failed": "节点流程异常：确定解体单位（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2309,
@@ -512,6 +623,12 @@
         "timeout": 2000
     },
     "确认结果": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：确认结果",
+            "Node.Action.Succeeded": "节点动作完成：确认结果",
+            "Node.Action.Failed": "节点动作失败：确认结果",
+            "Node.PipelineNode.Failed": "节点流程异常：确认结果（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 3443,
@@ -534,6 +651,12 @@
         }
     },
     "稀有度勾选": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：稀有度勾选",
+            "Node.Action.Succeeded": "节点动作完成：稀有度勾选",
+            "Node.Action.Failed": "节点动作失败：稀有度勾选",
+            "Node.PipelineNode.Failed": "节点流程异常：稀有度勾选（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1743,
@@ -570,6 +693,12 @@
         }
     },
     "自动解体配置确定": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：自动解体配置确定",
+            "Node.Action.Succeeded": "节点动作完成：自动解体配置确定",
+            "Node.Action.Failed": "节点动作失败：自动解体配置确定",
+            "Node.PipelineNode.Failed": "节点流程异常：自动解体配置确定（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2030,
@@ -595,6 +724,12 @@
         }
     },
     "获得来源勾选": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：获得来源勾选",
+            "Node.Action.Succeeded": "节点动作完成：获得来源勾选",
+            "Node.Action.Failed": "节点动作失败：获得来源勾选",
+            "Node.PipelineNode.Failed": "节点流程异常：获得来源勾选（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2003,
@@ -642,10 +777,20 @@
             "type": "StopTask"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：达到目标GP退出",
+            "Node.Action.Succeeded": "节点动作完成：达到目标GP退出",
+            "Node.Action.Failed": "节点动作失败：达到目标GP退出",
+            "Node.PipelineNode.Failed": "节点流程异常：达到目标GP退出（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Starting": "完成目标GP"
         }
     },
     "进入开发页面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入开发页面",
+            "Node.Action.Succeeded": "节点动作完成：进入开发页面",
+            "Node.Action.Failed": "节点动作失败：进入开发页面",
+            "Node.PipelineNode.Failed": "节点流程异常：进入开发页面（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2257,
@@ -669,6 +814,12 @@
         }
     },
     "进入解体页面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入解体页面",
+            "Node.Action.Succeeded": "节点动作完成：进入解体页面",
+            "Node.Action.Failed": "节点动作失败：进入解体页面",
+            "Node.PipelineNode.Failed": "节点流程异常：进入解体页面（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 445,
@@ -692,6 +843,12 @@
         }
     },
     "退出解体": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：退出解体",
+            "Node.Action.Succeeded": "节点动作完成：退出解体",
+            "Node.Action.Failed": "节点动作失败：退出解体",
+            "Node.PipelineNode.Failed": "节点流程异常：退出解体（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2364,
@@ -717,6 +874,12 @@
         }
     },
     "金币任务入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：金币任务入口",
+            "Node.Action.Succeeded": "节点动作完成：金币任务入口",
+            "Node.Action.Failed": "节点动作失败：金币任务入口",
+            "Node.PipelineNode.Failed": "节点流程异常：金币任务入口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -439,
