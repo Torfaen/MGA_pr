@@ -1,0 +1,144 @@
+{
+  "source_version": "GGEA 1.3.1.1",
+  "scale": "2/3",
+  "files": {
+    "button_battle.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_battle.png",
+      "source_sha256": "4a5d344ad9c29d0df677dd741ff0586fd8ebc994557141011629f634080b630e",
+      "sha256": "a7e3549008cb0c6e88f870b03798078b20a08d957e4bfebd445602e99b4a77ab",
+      "green_mask": false
+    },
+    "button_change_opponent.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_change_opponent.png",
+      "source_sha256": "1ea4fabd08d628314f4a0cabab4bb1bdcacc3ae6d122e22fb11ac7f0ff193fe9",
+      "sha256": "9cde9c92cb4d8a8151ba6a4b5415cdfa1833b22359892608e2a4b4ae1c183a02",
+      "green_mask": false
+    },
+    "button_confirm_empty_formation.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_confirm_empty_formation.png",
+      "source_sha256": "5341d7ce5d0a386dd6e2a92dc1ad42bd1b2455345f8c8d3ac9aa0184a09cb7d0",
+      "sha256": "06c6b589d6213ddd11241395017d58833672eb9b4d890c9c3c108c7a882ca62c",
+      "green_mask": false
+    },
+    "button_confirm_formation.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_confirm_formation.png",
+      "source_sha256": "8d4d00794a617fb2c0ec86f26a5fdfeec94b6696d551415cd5799808bf8a6e2e",
+      "sha256": "72a8154858061ed91ee44625f4a3e4447ba4466d9d67f7e074686348b0503d5e",
+      "green_mask": false
+    },
+    "button_formation.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_formation.png",
+      "source_sha256": "3aeb2b49361872bcb8ca770caedc08bfaa8b78ae2084f36869b6b442c28b8833",
+      "sha256": "3470aff3491486f977cee459a050fa02e2a680ab2ad30f60c9753bf93f7109bb",
+      "green_mask": false
+    },
+    "button_refresh_opponent.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_refresh_opponent.png",
+      "source_sha256": "917813718276199f3353568f0555841dafb5388668ba397adc219235a84c9d41",
+      "sha256": "b9b48d339a9fd9994890df6e8834a53b3b8a95ede07014c65f3fdcba04290d04",
+      "green_mask": false
+    },
+    "button_refresh_opponent_selected.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_refresh_opponent_selected.png",
+      "source_sha256": "8505f11a5d11033ea8a2e99f61c0e510efc01530a5e4c2f7016e6fc8a6466f74",
+      "sha256": "ac571d3bee0da119c9b397bd63beba5544cb80b5b35f309541108a53a3114b65",
+      "green_mask": false
+    },
+    "button_result_select_opponent.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_result_select_opponent.png",
+      "source_sha256": "0c64ee556a2df8c61da08d2ff1597a5d4b95eed1188a960b8ce49b5289eb46c3",
+      "sha256": "bf0abba73a6423f197fa1f3d689cc49e66a030bc14918abf183f4791ae17f502",
+      "green_mask": false
+    },
+    "button_select_opponent.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_select_opponent.png",
+      "source_sha256": "611f76d359b838c1ea728b879ce50c1032700bfb5d3dacfff659dc436949cd04",
+      "sha256": "2d6e3acc952b4a71713ed9a0c60c53a67fe76ad5d339cce85458a5c9c098d235",
+      "green_mask": false
+    },
+    "button_skip.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/button_skip.png",
+      "source_sha256": "edb71b4668461a48c07bd1ec61f419f9a66ff52beb2088b6fde295203b8c1938",
+      "sha256": "a5e468a8a9dd282a6a7fb1bb9feafa7d684b64357df7c1cd9b52e65ed872e2c8",
+      "green_mask": true
+    },
+    "result_defeat.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/result_defeat.png",
+      "source_sha256": "07585e9d560830d7121c067e7a3f6929be6225f7590875eee92f18d105dd9a49",
+      "sha256": "c6ed9c8f7b84617938c4852548899635a344d0ced86185ff0eb5db7290c35e26",
+      "green_mask": false
+    },
+    "result_victory.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/result_victory.png",
+      "source_sha256": "6fa774d453094b7c26865530d2aa3ffbc049499312acb3f11291f5c39aa607dc",
+      "sha256": "380302202475f32678cb0a440924782c7a294cfff7b37e54766e5520542cf15f",
+      "green_mask": true
+    },
+    "title_battle_formation.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/title_battle_formation.png",
+      "source_sha256": "9ffa1a067c343312fe30213854e2f5b45e885192b540c854cdc584b88098a3c3",
+      "sha256": "b2a0025d183dea8452d01d06a7e10cd9d4a36258ce87488fa0ad22bcd38d4f11",
+      "green_mask": false
+    },
+    "title_battle_preparation.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/title_battle_preparation.png",
+      "source_sha256": "ec3c2445906dfd67aa684b6feab1c293529e358614ae18272ce4d3902a270483",
+      "sha256": "8793d0ffc398908e998b17b2ec35f3c409792f5a9532a781ef99fffa65ced7b2",
+      "green_mask": true
+    },
+    "title_change_opponent.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/title_change_opponent.png",
+      "source_sha256": "c82372b0fd4296902a2e7740c20ee81743cd8194223a4cee385e5c17e739a7f8",
+      "sha256": "e14de14cb1a054e4b62416a6e693ecd26c64969110e09b9bedc00965372fdf77",
+      "green_mask": false
+    },
+    "title_master_league.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/title_master_league.png",
+      "source_sha256": "51414f67654e15c1fbd2e8ce228fad4eec9479da8af1b9d3e6713141e3fbd967",
+      "sha256": "b6f762dc5c1599afb8618926f049b227fb2aa306ebfa5ccfa6d5e9976f8cb5b3",
+      "green_mask": false
+    },
+    "title_select_opponent.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/title_select_opponent.png",
+      "source_sha256": "25459b8afc7f1961b4f469126d1b8bc7aa94adbec7c06a2cbe0b15562c841377",
+      "sha256": "faff252f056e9049e61b16db96b14b3bfd45c70ec6791fb468c604812d45fd6c",
+      "green_mask": true
+    },
+    "title_stage_boost_info.png": {
+      "source": "resources/zh-CN/templates/stage/pvp/title_stage_boost_info.png",
+      "source_sha256": "7e95bc0d81d1ed69c9b6b6640cb04642829dcfd1198a4f59b13780e79b57258f",
+      "sha256": "bdab385b0863c961e0c47958405f0597f6c5b9605666a98f2187a6ab1aec9f2f",
+      "green_mask": false
+    },
+    "empty_unit_slot_hint.png": {
+      "source": "resources/zh-CN/templates/dialog/empty_unit_slot_hint.png",
+      "source_sha256": "0d2bc48fa88afb16b81c5896d1388b56d739072f1e36b3e9de477c5819ae9363",
+      "sha256": "30c1f8b7c5779adc59af6329872cc593170227eddb057710cc6332c88f4de835",
+      "green_mask": false
+    },
+    "back.png": {
+      "source": "resources/common/templates/common/back.png",
+      "source_sha256": "11e81213896e94c50a0dd0f63127af219b33a72831f94e74e86789f51f2e16f4",
+      "sha256": "ffafd17082dc270121e038381dba4f10c63e7813b121b2f1350f4c128e305c59",
+      "green_mask": false
+    },
+    "button_confirm.png": {
+      "source": "resources/zh-CN/templates/common/button_confirm.png",
+      "source_sha256": "efcd119101aeece3b2e3713d18176af28e08fe3070b0d02d290c93629007d39e",
+      "sha256": "085168fe5f7929d61013b3201d0eeeb2d0a1c4103692ca0c789de5d5be02bbbe",
+      "green_mask": false
+    },
+    "auto-form.png": {
+      "source": "resources/zh-CN/templates/stage/sortie/auto-form.png",
+      "source_sha256": "0aaa063fc0fbe980cbdcd1fb98f7d5c3e89e1c9960f97eaa330ad9a87965d436",
+      "sha256": "0ef31286e67e360acf6edfd05beb940a24ea9294cf4b2403b657d1a01534c543",
+      "green_mask": false
+    },
+    "button_auto-form.png": {
+      "source": "resources/zh-CN/templates/stage/sortie/button_auto-form.png",
+      "source_sha256": "7f989f3bdb15a982e9d15fdc52ab019fb6e5cbf862cb29bfd2dde44fb0dc8438",
+      "sha256": "c4be339aa76eb99b9d688c6971707cbfdffd78a38e78f80fcbc80480eb33850e",
+      "green_mask": false
+    }
+  }
+}

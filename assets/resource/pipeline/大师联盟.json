@@ -1,0 +1,3023 @@
+{
+    "大师联盟入口": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "auto_formation": false,
+                    "retry_defeated": false,
+                    "op": "init"
+                }
+            }
+        },
+        "focus": {
+            "Node.Action.Starting": "初始化大师联盟会话",
+            "Node.Action.Succeeded": "初始化大师联盟会话完成",
+            "Node.Action.Failed": "初始化大师联盟会话失败",
+            "Node.PipelineNode.Failed": "初始化大师联盟会话：检查下一节点识别或等待超时"
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "大师联盟_页面轮询"
+        ]
+    },
+    "大师联盟_页面轮询": {
+        "action": {
+            "type": "DoNothing"
+        },
+        "next": [
+            "大师联盟_观察下载",
+            "大师联盟_观察关卡情报",
+            "大师联盟_观察结算",
+            "大师联盟_观察继续提示",
+            "大师联盟_观察变更弹窗",
+            "大师联盟_观察对战准备",
+            "大师联盟_读取对手列表",
+            "大师联盟_观察编制空位",
+            "大师联盟_观察自动编制",
+            "大师联盟_观察对战编制",
+            "大师联盟_观察联盟主页",
+            "大师联盟_观察战斗跳过",
+            "大师联盟_观察关卡菜单",
+            "大师联盟_观察游戏主页"
+        ],
+        "on_error": [
+            "大师联盟_识别重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 1000,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "轮询大师联盟页面",
+            "Node.Action.Succeeded": "轮询大师联盟页面完成",
+            "Node.Action.Failed": "轮询大师联盟页面失败",
+            "Node.PipelineNode.Failed": "轮询大师联盟页面：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 800
+            }
+        }
+    },
+    "大师联盟_观察下载": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": ["大师联盟_下载标题", "大师联盟_下载提示"],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": { "op": "observe", "kind": "download" }
+            }
+        },
+        "next": ["大师联盟_点击下载", "大师联盟_等待下一帧"],
+        "on_error": ["大师联盟_未发送重试"],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "识别到关卡数据下载弹窗，优先处理下载",
+            "Node.Action.Failed": "下载弹窗判断失败，保留阶段后重试"
+        }
+    },
+    "大师联盟_允许点击下载": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": { "action": "download" }
+            }
+        }
+    },
+    "大师联盟_点击下载": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": ["大师联盟_允许点击下载", "大师联盟_下载标题", "大师联盟_下载提示", "大师联盟_下载按钮"],
+                "box_index": 3
+            }
+        },
+        "action": { "type": "Click", "param": { "target": true } },
+        "next": ["大师联盟_记录动作完成"],
+        "on_error": ["大师联盟_记录动作结果不明"],
+        "timeout": 5000,
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "focus": {
+            "Node.Action.Starting": "已重新确认下载标题、正文及蓝色按钮，点击下载",
+            "Node.Action.Succeeded": "已发送下载，返回页面轮询等待下载完成",
+            "Node.Action.Failed": "下载点击结果不明，保留当前挑战记录"
+        }
+    },
+    "大师联盟_下载标题": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [420, 130, 440, 60],
+                "expected": "^下载$",
+                "threshold": 0.9
+            }
+        }
+    },
+    "大师联盟_下载提示": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [380, 240, 520, 150],
+                "expected": "即将下载.*关卡.*数据",
+                "threshold": 0.9
+            }
+        }
+    },
+    "大师联盟_下载按钮": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [640, 520, 260, 100],
+                "expected": "^下载$",
+                "threshold": 0.9
+            }
+        }
+    },
+    "大师联盟_允许点击准备页返回": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": { "action": "back_to_opponents" }
+            }
+        }
+    },
+    "大师联盟_点击准备页返回": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": ["大师联盟_允许点击准备页返回", "大师联盟_准备标题", "大师联盟_返回"],
+                "box_index": 2
+            }
+        },
+        "action": { "type": "Click", "param": { "target": true } },
+        "next": ["大师联盟_记录动作完成"],
+        "on_error": ["大师联盟_记录动作结果不明"],
+        "timeout": 5000,
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "focus": {
+            "Node.Action.Starting": "准备页缺少会话目标，返回对手列表重新确认",
+            "Node.Action.Succeeded": "已返回对手列表，保留已有消费记录"
+        }
+    },
+    "大师联盟_观察关卡情报": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_对手页标题",
+                    "大师联盟_关卡情报"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "boost"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击关闭关卡情报",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察关卡情报",
+            "Node.Action.Succeeded": "观察关卡情报完成",
+            "Node.Action.Failed": "观察关卡情报失败",
+            "Node.PipelineNode.Failed": "观察关卡情报：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 0
+            }
+        }
+    },
+    "大师联盟_观察结算": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_结算标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "result"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击结算返回",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察结算",
+            "Node.Action.Succeeded": "观察结算完成",
+            "Node.Action.Failed": "观察结算失败",
+            "Node.PipelineNode.Failed": "观察结算：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 180
+            }
+        }
+    },
+    "大师联盟_观察继续提示": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_继续提示"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "continue"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击继续提示",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察继续提示",
+            "Node.Action.Succeeded": "观察继续提示完成",
+            "Node.Action.Failed": "观察继续提示失败",
+            "Node.PipelineNode.Failed": "观察继续提示：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 360
+            }
+        }
+    },
+    "大师联盟_观察变更弹窗": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_变更标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "refresh_dialog"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击确认变更",
+            "大师联盟_完成",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察变更弹窗",
+            "Node.Action.Succeeded": "观察变更弹窗完成",
+            "Node.Action.Failed": "观察变更弹窗失败",
+            "Node.PipelineNode.Failed": "观察变更弹窗：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 540
+            }
+        }
+    },
+    "大师联盟_观察对战准备": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_准备标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "preparation"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击挑战",
+            "大师联盟_点击准备页返回",
+            "大师联盟_完成",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察对战准备",
+            "Node.Action.Succeeded": "观察对战准备完成",
+            "Node.Action.Failed": "观察对战准备失败",
+            "Node.PipelineNode.Failed": "观察对战准备：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 720
+            }
+        }
+    },
+    "大师联盟_读取对手列表": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_对手页标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "opponents"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击第1位对手",
+            "大师联盟_点击第2位对手",
+            "大师联盟_点击第3位对手",
+            "大师联盟_点击第4位对手",
+            "大师联盟_点击第5位对手",
+            "大师联盟_点击对战",
+            "大师联盟_点击刷新第1位对手",
+            "大师联盟_点击刷新第2位对手",
+            "大师联盟_点击刷新第3位对手",
+            "大师联盟_点击刷新第4位对手",
+            "大师联盟_点击刷新第5位对手",
+            "大师联盟_点击返回联盟",
+            "大师联盟_完成",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "读取对手列表",
+            "Node.Action.Succeeded": "读取对手列表完成",
+            "Node.Action.Failed": "读取对手列表失败",
+            "Node.PipelineNode.Failed": "读取对手列表：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 900
+            }
+        }
+    },
+    "大师联盟_观察编制空位": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_空位提示"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "empty_formation"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击空位确认",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察编制空位",
+            "Node.Action.Succeeded": "观察编制空位完成",
+            "Node.Action.Failed": "观察编制空位失败",
+            "Node.PipelineNode.Failed": "观察编制空位：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 1080
+            }
+        }
+    },
+    "大师联盟_观察自动编制": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_自动编制标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "auto_dialog"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击自动编制确认",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察自动编制",
+            "Node.Action.Succeeded": "观察自动编制完成",
+            "Node.Action.Failed": "观察自动编制失败",
+            "Node.PipelineNode.Failed": "观察自动编制：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 1260
+            }
+        }
+    },
+    "大师联盟_观察对战编制": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_编制标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "formation"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击自动编制",
+            "大师联盟_点击确定编制",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察对战编制",
+            "Node.Action.Succeeded": "观察对战编制完成",
+            "Node.Action.Failed": "观察对战编制失败",
+            "Node.PipelineNode.Failed": "观察对战编制：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 1440
+            }
+        }
+    },
+    "大师联盟_观察联盟主页": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_联盟标题"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "league"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击选择对手",
+            "大师联盟_点击编制",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察联盟主页",
+            "Node.Action.Succeeded": "观察联盟主页完成",
+            "Node.Action.Failed": "观察联盟主页失败",
+            "Node.PipelineNode.Failed": "观察联盟主页：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 1620
+            }
+        }
+    },
+    "大师联盟_观察战斗跳过": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_跳过"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "battle"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击SKIP",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察战斗跳过",
+            "Node.Action.Succeeded": "观察战斗跳过完成",
+            "Node.Action.Failed": "观察战斗跳过失败",
+            "Node.PipelineNode.Failed": "观察战斗跳过：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 1800
+            }
+        }
+    },
+    "大师联盟_观察关卡菜单": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_联盟入口"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "stage"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击大师联盟",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察关卡菜单",
+            "Node.Action.Succeeded": "观察关卡菜单完成",
+            "Node.Action.Failed": "观察关卡菜单失败",
+            "Node.PipelineNode.Failed": "观察关卡菜单：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 1980
+            }
+        }
+    },
+    "大师联盟_观察游戏主页": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_主页"
+                ],
+                "box_index": 0
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "observe",
+                    "kind": "home"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_点击关卡",
+            "大师联盟_等待下一帧"
+        ],
+        "on_error": [
+            "大师联盟_未发送重试"
+        ],
+        "timeout": 5000,
+        "rate_limit": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "观察游戏主页",
+            "Node.Action.Succeeded": "观察游戏主页完成",
+            "Node.Action.Failed": "观察游戏主页失败",
+            "Node.PipelineNode.Failed": "观察游戏主页：检查下一节点识别或等待超时"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 350,
+                "y": 2160
+            }
+        }
+    },
+    "大师联盟_点击关闭关卡情报": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击关闭关卡情报",
+                    "大师联盟_对手页标题",
+                    "大师联盟_关卡情报"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击关闭关卡情报",
+            "Node.Action.Succeeded": "点击关闭关卡情报完成",
+            "Node.Action.Failed": "点击关闭关卡情报失败",
+            "Node.PipelineNode.Failed": "点击关闭关卡情报：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击结算返回": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击结算返回",
+                    "大师联盟_结算标题",
+                    "大师联盟_结算返回"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击结算返回",
+            "Node.Action.Succeeded": "点击结算返回完成",
+            "Node.Action.Failed": "点击结算返回失败",
+            "Node.PipelineNode.Failed": "点击结算返回：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击继续提示": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击继续提示",
+                    "大师联盟_继续提示"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击继续提示",
+            "Node.Action.Succeeded": "点击继续提示完成",
+            "Node.Action.Failed": "点击继续提示失败",
+            "Node.PipelineNode.Failed": "点击继续提示：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击确认变更": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击确认变更",
+                    "大师联盟_变更标题",
+                    "大师联盟_变更确认"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击确认变更",
+            "Node.Action.Succeeded": "点击确认变更完成",
+            "Node.Action.Failed": "点击确认变更失败",
+            "Node.PipelineNode.Failed": "点击确认变更：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击挑战": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击挑战",
+                    "大师联盟_准备标题",
+                    "大师联盟_挑战"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击挑战",
+            "Node.Action.Succeeded": "点击挑战完成",
+            "Node.Action.Failed": "点击挑战失败",
+            "Node.PipelineNode.Failed": "点击挑战：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击对战": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击对战",
+                    "大师联盟_对手页标题",
+                    "大师联盟_对战"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击对战",
+            "Node.Action.Succeeded": "点击对战完成",
+            "Node.Action.Failed": "点击对战失败",
+            "Node.PipelineNode.Failed": "点击对战：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击返回联盟": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击返回联盟",
+                    "大师联盟_对手页标题",
+                    "大师联盟_返回"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击返回联盟",
+            "Node.Action.Succeeded": "点击返回联盟完成",
+            "Node.Action.Failed": "点击返回联盟失败",
+            "Node.PipelineNode.Failed": "点击返回联盟：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击空位确认": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击空位确认",
+                    "大师联盟_空位提示",
+                    "大师联盟_空位确认"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击空位确认",
+            "Node.Action.Succeeded": "点击空位确认完成",
+            "Node.Action.Failed": "点击空位确认失败",
+            "Node.PipelineNode.Failed": "点击空位确认：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击自动编制确认": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击自动编制确认",
+                    "大师联盟_自动编制标题",
+                    "大师联盟_自动编制确认"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击自动编制确认",
+            "Node.Action.Succeeded": "点击自动编制确认完成",
+            "Node.Action.Failed": "点击自动编制确认失败",
+            "Node.PipelineNode.Failed": "点击自动编制确认：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击自动编制": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击自动编制",
+                    "大师联盟_编制标题",
+                    "大师联盟_自动编制按钮"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击自动编制",
+            "Node.Action.Succeeded": "点击自动编制完成",
+            "Node.Action.Failed": "点击自动编制失败",
+            "Node.PipelineNode.Failed": "点击自动编制：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击确定编制": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击确定编制",
+                    "大师联盟_编制标题",
+                    "大师联盟_编制确认"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击确定编制",
+            "Node.Action.Succeeded": "点击确定编制完成",
+            "Node.Action.Failed": "点击确定编制失败",
+            "Node.PipelineNode.Failed": "点击确定编制：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击选择对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击选择对手",
+                    "大师联盟_联盟标题",
+                    "大师联盟_选择对手"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击选择对手",
+            "Node.Action.Succeeded": "点击选择对手完成",
+            "Node.Action.Failed": "点击选择对手失败",
+            "Node.PipelineNode.Failed": "点击选择对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击编制": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击编制",
+                    "大师联盟_联盟标题",
+                    "大师联盟_编制按钮"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击编制",
+            "Node.Action.Succeeded": "点击编制完成",
+            "Node.Action.Failed": "点击编制失败",
+            "Node.PipelineNode.Failed": "点击编制：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击SKIP": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击SKIP",
+                    "大师联盟_跳过"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击SKIP",
+            "Node.Action.Succeeded": "点击SKIP完成",
+            "Node.Action.Failed": "点击SKIP失败",
+            "Node.PipelineNode.Failed": "点击SKIP：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击大师联盟": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击大师联盟",
+                    "大师联盟_联盟入口"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击大师联盟",
+            "Node.Action.Succeeded": "点击大师联盟完成",
+            "Node.Action.Failed": "点击大师联盟失败",
+            "Node.PipelineNode.Failed": "点击大师联盟：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击关卡": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击关卡",
+                    "大师联盟_主页",
+                    "大师联盟_关卡入口"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击关卡",
+            "Node.Action.Succeeded": "点击关卡完成",
+            "Node.Action.Failed": "点击关卡失败",
+            "Node.PipelineNode.Failed": "点击关卡：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击第1位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击第1位对手",
+                    "大师联盟_对手页标题"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    95,
+                    267
+                ]
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击第1位对手",
+            "Node.Action.Succeeded": "点击第1位对手完成",
+            "Node.Action.Failed": "点击第1位对手失败",
+            "Node.PipelineNode.Failed": "点击第1位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击刷新第1位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击刷新第1位对手",
+                    "大师联盟_对手页标题",
+                    "大师联盟_对手1刷新"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击刷新第1位对手",
+            "Node.Action.Succeeded": "点击刷新第1位对手完成",
+            "Node.Action.Failed": "点击刷新第1位对手失败",
+            "Node.PipelineNode.Failed": "点击刷新第1位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击第2位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击第2位对手",
+                    "大师联盟_对手页标题"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    286,
+                    267
+                ]
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击第2位对手",
+            "Node.Action.Succeeded": "点击第2位对手完成",
+            "Node.Action.Failed": "点击第2位对手失败",
+            "Node.PipelineNode.Failed": "点击第2位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击刷新第2位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击刷新第2位对手",
+                    "大师联盟_对手页标题",
+                    "大师联盟_对手2刷新"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击刷新第2位对手",
+            "Node.Action.Succeeded": "点击刷新第2位对手完成",
+            "Node.Action.Failed": "点击刷新第2位对手失败",
+            "Node.PipelineNode.Failed": "点击刷新第2位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击第3位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击第3位对手",
+                    "大师联盟_对手页标题"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    477,
+                    267
+                ]
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击第3位对手",
+            "Node.Action.Succeeded": "点击第3位对手完成",
+            "Node.Action.Failed": "点击第3位对手失败",
+            "Node.PipelineNode.Failed": "点击第3位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击刷新第3位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击刷新第3位对手",
+                    "大师联盟_对手页标题",
+                    "大师联盟_对手3刷新"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击刷新第3位对手",
+            "Node.Action.Succeeded": "点击刷新第3位对手完成",
+            "Node.Action.Failed": "点击刷新第3位对手失败",
+            "Node.PipelineNode.Failed": "点击刷新第3位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击第4位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击第4位对手",
+                    "大师联盟_对手页标题"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    667,
+                    267
+                ]
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击第4位对手",
+            "Node.Action.Succeeded": "点击第4位对手完成",
+            "Node.Action.Failed": "点击第4位对手失败",
+            "Node.PipelineNode.Failed": "点击第4位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击刷新第4位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击刷新第4位对手",
+                    "大师联盟_对手页标题",
+                    "大师联盟_对手4刷新"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击刷新第4位对手",
+            "Node.Action.Succeeded": "点击刷新第4位对手完成",
+            "Node.Action.Failed": "点击刷新第4位对手失败",
+            "Node.PipelineNode.Failed": "点击刷新第4位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击第5位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击第5位对手",
+                    "大师联盟_对手页标题"
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    858,
+                    267
+                ]
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击第5位对手",
+            "Node.Action.Succeeded": "点击第5位对手完成",
+            "Node.Action.Failed": "点击第5位对手失败",
+            "Node.PipelineNode.Failed": "点击第5位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_点击刷新第5位对手": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    "大师联盟_允许点击刷新第5位对手",
+                    "大师联盟_对手页标题",
+                    "大师联盟_对手5刷新"
+                ],
+                "box_index": 2
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "大师联盟_记录动作完成"
+        ],
+        "on_error": [
+            "大师联盟_记录动作结果不明"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "timeout": 5000,
+        "focus": {
+            "Node.Action.Starting": "点击刷新第5位对手",
+            "Node.Action.Succeeded": "点击刷新第5位对手完成",
+            "Node.Action.Failed": "点击刷新第5位对手失败",
+            "Node.PipelineNode.Failed": "点击刷新第5位对手：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_记录动作完成": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "commit"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_页面轮询"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "记录动作完成",
+            "Node.Action.Succeeded": "记录动作完成完成",
+            "Node.Action.Failed": "记录动作完成失败",
+            "Node.PipelineNode.Failed": "记录动作完成：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_记录动作结果不明": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "uncertain"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_页面轮询"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "记录动作结果不明",
+            "Node.Action.Succeeded": "记录动作结果不明完成",
+            "Node.Action.Failed": "记录动作结果不明失败",
+            "Node.PipelineNode.Failed": "记录动作结果不明：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_未发送重试": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "retry"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_页面轮询"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "focus": {
+            "Node.Action.Starting": "未发送重试",
+            "Node.Action.Succeeded": "未发送重试完成",
+            "Node.Action.Failed": "未发送重试失败",
+            "Node.PipelineNode.Failed": "未发送重试：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_识别重试": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "retry"
+                }
+            }
+        },
+        "next": [
+            "大师联盟_页面轮询"
+        ],
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "focus": {
+            "Node.Action.Starting": "识别重试",
+            "Node.Action.Succeeded": "识别重试完成",
+            "Node.Action.Failed": "识别重试失败",
+            "Node.PipelineNode.Failed": "识别重试：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_等待下一帧": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "wait"
+                }
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "post_delay": 1000,
+        "next": [
+            "大师联盟_页面轮询"
+        ],
+        "focus": {
+            "Node.Action.Starting": "保留会话，等待下一帧",
+            "Node.Action.Succeeded": "保留会话，等待下一帧完成",
+            "Node.Action.Failed": "保留会话，等待下一帧失败",
+            "Node.PipelineNode.Failed": "保留会话，等待下一帧：检查下一节点识别或等待超时"
+        }
+    },
+    "大师联盟_完成": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "done"
+                }
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "MasterLeague",
+                "custom_action_param": {
+                    "op": "finish"
+                }
+            }
+        },
+        "focus": {
+            "Node.Action.Starting": "大师联盟本轮任务结束",
+            "Node.Action.Succeeded": "大师联盟本轮任务结束完成",
+            "Node.Action.Failed": "大师联盟本轮任务结束失败",
+            "Node.PipelineNode.Failed": "大师联盟本轮任务结束：检查下一节点识别或等待超时"
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "大师联盟_自动编制配置": {
+        "enabled": false
+    },
+    "大师联盟_刷新配置": {
+        "enabled": false
+    },
+    "大师联盟_联盟标题": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/title_master_league.png",
+                "roi": [
+                    133,
+                    0,
+                    214,
+                    67
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_对手页标题": {
+        "recognition": {
+            "type": "Or",
+            "param": {
+                "any_of": [
+                    "大师联盟_对手页标题模板",
+                    "大师联盟_对手页标题OCR"
+                ]
+            }
+        }
+    },
+    "大师联盟_对手页标题模板": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/title_select_opponent.png",
+                "roi": [
+                    133,
+                    0,
+                    294,
+                    67
+                ],
+                "threshold": 0.7,
+                "green_mask": true
+            }
+        }
+    },
+    "大师联盟_对手页标题OCR": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [133, 0, 294, 67],
+                "expected": "^选择对战对手$",
+                "threshold": 0.9
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "OCR 已确认选择对战对手标题"
+        }
+    },
+    "大师联盟_准备标题": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/title_battle_preparation.png",
+                "roi": [
+                    133,
+                    0,
+                    214,
+                    67
+                ],
+                "threshold": 0.7,
+                "green_mask": true
+            }
+        }
+    },
+    "大师联盟_编制标题": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/title_battle_formation.png",
+                "roi": [
+                    133,
+                    0,
+                    214,
+                    67
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_变更标题": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/title_change_opponent.png",
+                "roi": [
+                    533,
+                    30,
+                    214,
+                    60
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_关卡情报": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/title_stage_boost_info.png",
+                "roi": [
+                    467,
+                    260,
+                    347,
+                    67
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_对战": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_battle.png",
+                "roi": [
+                    963,
+                    540,
+                    267,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_选择对手": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_select_opponent.png",
+                "roi": [
+                    963,
+                    540,
+                    267,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_结算返回": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_result_select_opponent.png",
+                "roi": [
+                    997,
+                    603,
+                    274,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_变更确认": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_change_opponent.png",
+                "roi": [
+                    627,
+                    607,
+                    274,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_编制按钮": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_formation.png",
+                "roi": [
+                    707,
+                    540,
+                    267,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_编制确认": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_confirm_formation.png",
+                "roi": [
+                    980,
+                    607,
+                    274,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_空位提示": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/empty_unit_slot_hint.png",
+                "roi": [
+                    507,
+                    100,
+                    267,
+                    80
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_空位确认": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_confirm_empty_formation.png",
+                "roi": [
+                    627,
+                    607,
+                    274,
+                    107
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_自动编制标题": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/auto-form.png",
+                "roi": [
+                    287,
+                    0,
+                    706,
+                    100
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_自动编制按钮": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_auto-form.png",
+                "roi": [
+                    0,
+                    540,
+                    1280,
+                    180
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_自动编制确认": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_confirm.png",
+                "roi": [
+                    0,
+                    540,
+                    1280,
+                    180
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_返回": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/back.png",
+                "roi": [
+                    0,
+                    0,
+                    138,
+                    61
+                ],
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_刷新按钮": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大师联盟/button_refresh_opponent.png",
+                    "大师联盟/button_refresh_opponent_selected.png"
+                ],
+                "threshold": [
+                    0.7,
+                    0.7
+                ]
+            }
+        }
+    },
+    "大师联盟_胜利": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_victory.png",
+                "threshold": 0.7,
+                "green_mask": true
+            }
+        }
+    },
+    "大师联盟_败北": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_defeat.png",
+                "threshold": 0.7
+            }
+        }
+    },
+    "大师联盟_跳过": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/button_skip.png",
+                "roi": [
+                    937,
+                    3,
+                    140,
+                    67
+                ],
+                "threshold": 0.7,
+                "green_mask": true
+            }
+        }
+    },
+    "大师联盟_结算标题": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    183,
+                    320,
+                    54
+                ],
+                "expected": "^BATTLE\\s*SCORE$",
+                "threshold": 0.95
+            }
+        }
+    },
+    "大师联盟_挑战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    980,
+                    620,
+                    280,
+                    95
+                ],
+                "expected": "挑战",
+                "threshold": 0.9
+            }
+        }
+    },
+    "大师联盟_继续提示": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    320,
+                    500,
+                    640,
+                    220
+                ],
+                "expected": "TAP\\s*TO\\s*NEXT",
+                "threshold": 0.9
+            }
+        }
+    },
+    "大师联盟_数字": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^[0-9]{1,7}$",
+                "threshold": 0.9,
+                "only_rec": true,
+                "replace": []
+            }
+        }
+    },
+    "大师联盟_主页": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    163,
+                    120
+                ],
+                "expected": "RANK",
+                "threshold": 0.8
+            }
+        }
+    },
+    "大师联盟_关卡入口": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    595,
+                    600,
+                    147,
+                    104
+                ],
+                "expected": "^关卡$",
+                "threshold": 0.85
+            }
+        }
+    },
+    "大师联盟_联盟入口": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    800,
+                    180,
+                    480,
+                    360
+                ],
+                "expected": "^大师联盟$",
+                "threshold": 0.9
+            }
+        }
+    },
+    "大师联盟_对手1胜利": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_victory.png",
+                "threshold": 0.7,
+                "green_mask": true,
+                "roi": [
+                    0,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 1 位对手胜利"
+        }
+    },
+    "大师联盟_对手1败北": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_defeat.png",
+                "threshold": 0.7,
+                "roi": [
+                    0,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 1 位对手败北"
+        }
+    },
+    "大师联盟_对手1刷新": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大师联盟/button_refresh_opponent.png",
+                    "大师联盟/button_refresh_opponent_selected.png"
+                ],
+                "threshold": [
+                    0.7,
+                    0.7
+                ],
+                "roi": [
+                    120,
+                    580,
+                    58,
+                    58
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 1 位对手刷新按钮"
+        }
+    },
+    "大师联盟_对手2胜利": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_victory.png",
+                "threshold": 0.7,
+                "green_mask": true,
+                "roi": [
+                    187,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 2 位对手胜利"
+        }
+    },
+    "大师联盟_对手2败北": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_defeat.png",
+                "threshold": 0.7,
+                "roi": [
+                    187,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 2 位对手败北"
+        }
+    },
+    "大师联盟_对手2刷新": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大师联盟/button_refresh_opponent.png",
+                    "大师联盟/button_refresh_opponent_selected.png"
+                ],
+                "threshold": [
+                    0.7,
+                    0.7
+                ],
+                "roi": [
+                    311,
+                    580,
+                    58,
+                    58
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 2 位对手刷新按钮"
+        }
+    },
+    "大师联盟_对手3胜利": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_victory.png",
+                "threshold": 0.7,
+                "green_mask": true,
+                "roi": [
+                    377,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 3 位对手胜利"
+        }
+    },
+    "大师联盟_对手3败北": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_defeat.png",
+                "threshold": 0.7,
+                "roi": [
+                    377,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 3 位对手败北"
+        }
+    },
+    "大师联盟_对手3刷新": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大师联盟/button_refresh_opponent.png",
+                    "大师联盟/button_refresh_opponent_selected.png"
+                ],
+                "threshold": [
+                    0.7,
+                    0.7
+                ],
+                "roi": [
+                    501,
+                    580,
+                    58,
+                    58
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 3 位对手刷新按钮"
+        }
+    },
+    "大师联盟_对手4胜利": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_victory.png",
+                "threshold": 0.7,
+                "green_mask": true,
+                "roi": [
+                    568,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 4 位对手胜利"
+        }
+    },
+    "大师联盟_对手4败北": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_defeat.png",
+                "threshold": 0.7,
+                "roi": [
+                    568,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 4 位对手败北"
+        }
+    },
+    "大师联盟_对手4刷新": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大师联盟/button_refresh_opponent.png",
+                    "大师联盟/button_refresh_opponent_selected.png"
+                ],
+                "threshold": [
+                    0.7,
+                    0.7
+                ],
+                "roi": [
+                    692,
+                    580,
+                    58,
+                    58
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 4 位对手刷新按钮"
+        }
+    },
+    "大师联盟_对手5胜利": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_victory.png",
+                "threshold": 0.7,
+                "green_mask": true,
+                "roi": [
+                    759,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 5 位对手胜利"
+        }
+    },
+    "大师联盟_对手5败北": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "大师联盟/result_defeat.png",
+                "threshold": 0.7,
+                "roi": [
+                    759,
+                    380,
+                    71,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 5 位对手败北"
+        }
+    },
+    "大师联盟_对手5刷新": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大师联盟/button_refresh_opponent.png",
+                    "大师联盟/button_refresh_opponent_selected.png"
+                ],
+                "threshold": [
+                    0.7,
+                    0.7
+                ],
+                "roi": [
+                    883,
+                    580,
+                    58,
+                    58
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "识别第 5 位对手刷新按钮"
+        }
+    },
+    "大师联盟_对手1积分": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {},
+                "roi": [
+                    48,
+                    477,
+                    140,
+                    44
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "对手1积分已识别"
+        }
+    },
+    "大师联盟_对手2积分": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {},
+                "roi": [
+                    239,
+                    477,
+                    140,
+                    44
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "对手2积分已识别"
+        }
+    },
+    "大师联盟_对手3积分": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {},
+                "roi": [
+                    429,
+                    477,
+                    140,
+                    44
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "对手3积分已识别"
+        }
+    },
+    "大师联盟_对手4积分": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {},
+                "roi": [
+                    620,
+                    477,
+                    140,
+                    44
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "对手4积分已识别"
+        }
+    },
+    "大师联盟_对手5积分": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {},
+                "roi": [
+                    811,
+                    477,
+                    140,
+                    44
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "对手5积分已识别"
+        }
+    },
+    "大师联盟_列表变更次数": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {
+                    "max_value": 5
+                },
+                "roi": [
+                    733,
+                    19,
+                    20,
+                    31
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "列表变更次数已识别"
+        }
+    },
+    "大师联盟_挑战次数": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {
+                    "max_value": 5
+                },
+                "roi": [
+                    1123,
+                    667,
+                    19,
+                    27
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "挑战次数已识别"
+        }
+    },
+    "大师联盟_弹窗变更次数": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {
+                    "max_value": 5,
+                    "dark_ink": true
+                },
+                "roi": [
+                    863,
+                    547,
+                    24,
+                    30
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "弹窗变更次数已识别"
+        }
+    },
+    "大师联盟_舍弃积分": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeagueNumber",
+                "custom_recognition_param": {},
+                "roi": [
+                    467,
+                    430,
+                    113,
+                    47
+                ]
+            }
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "舍弃积分已识别"
+        }
+    },
+    "大师联盟_允许点击关闭关卡情报": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "dismiss_boost"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击结算返回": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "return"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击继续提示": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "continue"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击确认变更": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "confirm_refresh"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击挑战": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "challenge"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击对战": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "battle"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击返回联盟": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "back"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击空位确认": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "confirm_empty"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击自动编制确认": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "confirm_auto"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击自动编制": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "auto_form"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击确定编制": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "confirm_formation"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击选择对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "opponents"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击编制": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "open_formation"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击SKIP": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "skip"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击大师联盟": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "league_entry"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击关卡": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "stage"
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击第1位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "select",
+                    "target": 0
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击刷新第1位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "refresh",
+                    "target": 0
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击第2位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "select",
+                    "target": 1
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击刷新第2位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "refresh",
+                    "target": 1
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击第3位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "select",
+                    "target": 2
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击刷新第3位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "refresh",
+                    "target": 2
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击第4位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "select",
+                    "target": 3
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击刷新第4位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "refresh",
+                    "target": 3
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击第5位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "select",
+                    "target": 4
+                }
+            }
+        }
+    },
+    "大师联盟_允许点击刷新第5位对手": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "MasterLeaguePending",
+                "custom_recognition_param": {
+                    "action": "refresh",
+                    "target": 4
+                }
+            }
+        }
+    }
+}
