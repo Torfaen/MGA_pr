@@ -123,11 +123,15 @@ def install_agent():
         "ReturnHome.py",
         "StageSelect.py",
         "BatchStageSweep.py",
+        "MasterLeague.py",
+        "master_league_state.py",
         "DailyBattle.py",
         "GP.py",
         "RunTask.py",
         "RoleRequirementTracker.py",
         "RoleRequirementDelivery.py",
+        "portrait_features.py",
+        "build_delivery_portrait_cache.py",
         "RoleRequirementCommission.py",
     )
     missing = [name for name in required_modules if not (agent_src / name).is_file()]

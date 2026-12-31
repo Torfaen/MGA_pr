@@ -21,6 +21,11 @@
     },
     "task": [
         {
+            "name": "自动修补",
+            "entry": "自动修补入口",
+            "description": "在游戏未运行时，按当前游戏的数据清单校验并补齐缺失的 SQLite 缓存。"
+        },
+        {
             "name": "启动加速器",
             "description": "通过 ADB 执行 StartApp 拉起加速器；在任务选项选择加速器类型",
             "entry": "启动加速器入口",
@@ -73,11 +78,16 @@
         },
         {
             "name": "故事开荒",
-            "entry": "故事开荒入口",
+      "entry": "故事开荒独立入口",
             "description": "从当前故事/事件关卡页开始，连续推进 NEXT 关卡直到无下一关。",
             "option": [
                 "故事开荒体力包"
             ]
+        },
+        {
+            "name": "BOSS挑战开荒",
+            "entry": "BOSS挑战开荒入口",
+            "description": "从当前 BOSS 战斗难度页开始，按 EXPERT、HARD、NORMAL 顺序挑战可开荒难度；使用当前编队。"
         },
         {
             "name": "GP任务",
@@ -95,9 +105,34 @@
         {
             "name": "领取礼物盒",
             "entry": "领取礼物"
+        },
+        {
+            "name": "大师联盟",
+            "entry": "大师联盟入口",
+            "description": "简中 16:9 横屏；从主页、联盟页或对手列表开始，按 3、2、4、1、5 顺序挑战。默认不刷新，不购买次数；识别异常时保持等待，可随时中止。",
+            "option": ["大师联盟自动编制", "大师联盟刷新败北对手"]
         }
     ],
     "option": {
+        "大师联盟自动编制": {
+            "type": "select",
+            "label": "进行自动编制",
+            "default_case": "关闭",
+            "cases": [
+                { "name": "关闭", "pipeline_override": { "大师联盟_自动编制配置": { "enabled": false } } },
+                { "name": "开启", "pipeline_override": { "大师联盟_自动编制配置": { "enabled": true } } }
+            ]
+        },
+        "大师联盟刷新败北对手": {
+            "type": "select",
+            "label": "刷新挑战失败的对手",
+            "description": "五人均已挑战后，仅刷新明确败北者；会舍弃该对手积分，变更次数为零时停止。",
+            "default_case": "关闭",
+            "cases": [
+                { "name": "关闭", "pipeline_override": { "大师联盟_刷新配置": { "enabled": false } } },
+                { "name": "开启", "pipeline_override": { "大师联盟_刷新配置": { "enabled": true } } }
+            ]
+        },
         "加速器类型": {
             "type": "select",
             "label": "加速器",
@@ -424,23 +459,153 @@
             ]
         },
         "强敌来袭目标": {
-            "description": "选择强敌来袭活动名称",
+            "description": "选择当前强敌或历史战斗目标；已结束的活动从历史战斗进入。",
             "cases": [
                 {
-                    "name": "斯德毕尔",
+                    "name": "魔鬼高达Jr.",
                     "pipeline_override": {
                         "强敌来袭：选择机体": {
                             "recognition": {
                                 "param": {
                                     "template": [
-                                        "强敌来袭/斯德毕尔.PNG"
+                                        "强敌来袭/魔鬼高达Jr.PNG"
+                                    ]
+                                },
+                                "type": "TemplateMatch"
+                            },
+                            "enabled": true
+                        },
+                        "进入历史战斗": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "里格・林格",
+                    "pipeline_override": {
+                        "强敌来袭：选择机体": {
+                            "recognition": {
+                                "param": {
+                                    "template": [
+                                        "强敌来袭/里格・林格.PNG"
+                                    ]
+                                },
+                                "type": "TemplateMatch"
+                            },
+                            "enabled": true
+                        },
+                        "进入历史战斗": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "NT-X",
+                    "pipeline_override": {
+                        "强敌来袭：选择机体": {
+                            "recognition": {
+                                "param": {
+                                    "template": [
+                                        "强敌来袭/NT-X.PNG"
+                                    ]
+                                },
+                                "type": "TemplateMatch"
+                            },
+                            "enabled": true
+                        },
+                        "进入历史战斗": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "骑士高达（半人马型态）",
+                    "pipeline_override": {
+                        "强敌来袭：选择机体": {
+                            "recognition": {
+                                "param": {
+                                    "template": [
+                                        "强敌来袭/骑士高达（半人马型态）.PNG"
+                                    ]
+                                },
+                                "type": "TemplateMatch"
+                            },
+                            "enabled": true
+                        },
+                        "进入历史战斗": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "武者亡灵",
+                    "pipeline_override": {
+                        "强敌来袭：选择机体": {
+                            "enabled": false
+                        },
+                        "进入历史战斗": {
+                            "enabled": true
+                        },
+                        "寻找目标历史战斗_匹配": {
+                            "recognition": {
+                                "param": {
+                                    "template": [
+                                        "强敌来袭/历史战斗/武者亡灵.PNG"
+                                    ],
+                                    "threshold": [
+                                        0.65
                                     ]
                                 },
                                 "type": "TemplateMatch"
                             }
+                        }
+                    }
+                },
+                {
+                    "name": "古罗连",
+                    "pipeline_override": {
+                        "强敌来袭：选择机体": {
+                            "enabled": false
                         },
                         "进入历史战斗": {
+                            "enabled": true
+                        },
+                        "寻找目标历史战斗_匹配": {
+                            "recognition": {
+                                "param": {
+                                    "template": [
+                                        "强敌来袭/历史战斗/古罗连.PNG"
+                                    ],
+                                    "threshold": [
+                                        0.65
+                                    ]
+                                },
+                                "type": "TemplateMatch"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "斯德毕尔",
+                    "pipeline_override": {
+                        "强敌来袭：选择机体": {
                             "enabled": false
+                        },
+                        "进入历史战斗": {
+                            "enabled": true
+                        },
+                        "寻找目标历史战斗_匹配": {
+                            "recognition": {
+                                "param": {
+                                    "template": [
+                                        "强敌来袭/历史战斗/斯德毕尔.PNG"
+                                    ],
+                                    "threshold": [
+                                        0.65
+                                    ]
+                                },
+                                "type": "TemplateMatch"
+                            }
                         }
                     }
                 },
@@ -448,17 +613,23 @@
                     "name": "高达F90（火星独立吉翁军规格）",
                     "pipeline_override": {
                         "强敌来袭：选择机体": {
+                            "enabled": false
+                        },
+                        "进入历史战斗": {
+                            "enabled": true
+                        },
+                        "寻找目标历史战斗_匹配": {
                             "recognition": {
                                 "param": {
                                     "template": [
-                                        "强敌来袭/高达F90（火星独立吉翁军规格）.PNG"
+                                        "强敌来袭/历史战斗/高达F90（火星独立吉翁军规格）.PNG"
+                                    ],
+                                    "threshold": [
+                                        0.65
                                     ]
                                 },
                                 "type": "TemplateMatch"
                             }
-                        },
-                        "进入历史战斗": {
-                            "enabled": false
                         }
                     }
                 },
@@ -466,17 +637,23 @@
                     "name": "高达Mk-IV",
                     "pipeline_override": {
                         "强敌来袭：选择机体": {
+                            "enabled": false
+                        },
+                        "进入历史战斗": {
+                            "enabled": true
+                        },
+                        "寻找目标历史战斗_匹配": {
                             "recognition": {
                                 "param": {
                                     "template": [
-                                        "强敌来袭/高达Mk-IV.PNG"
+                                        "强敌来袭/历史战斗/高达Mk-IV.PNG"
+                                    ],
+                                    "threshold": [
+                                        0.65
                                     ]
                                 },
                                 "type": "TemplateMatch"
                             }
-                        },
-                        "进入历史战斗": {
-                            "enabled": false
                         }
                     }
                 },
@@ -532,17 +709,23 @@
                     "name": "扎古战士（演唱会式样）",
                     "pipeline_override": {
                         "强敌来袭：选择机体": {
+                            "enabled": false
+                        },
+                        "进入历史战斗": {
+                            "enabled": true
+                        },
+                        "寻找目标历史战斗_匹配": {
                             "recognition": {
                                 "param": {
                                     "template": [
-                                        "强敌来袭/扎古战士（演唱会式样）.PNG"
+                                        "强敌来袭/历史战斗/扎古战士（演唱会式样）.PNG"
+                                    ],
+                                    "threshold": [
+                                        0.65
                                     ]
                                 },
                                 "type": "TemplateMatch"
                             }
-                        },
-                        "进入历史战斗": {
-                            "enabled": false
                         }
                     }
                 },
@@ -1679,26 +1862,26 @@
                 {
                     "name": "使用体力包",
                     "pipeline_override": {
-                        "故事开荒_体力不足异常处理": {
+            "故事开荒独立_体力不足异常处理": {
                             "enabled": true
                         },
                         "补充体力_选择体力包": {
                             "enabled": true,
                             "on_error": [
-                                "故事开荒_体力不足退出"
+                "故事开荒独立_体力不足退出"
                             ]
                         },
                         "补充体力_执行": {
                             "on_error": [
-                                "故事开荒_体力不足退出"
+                "故事开荒独立_体力不足退出"
                             ]
                         },
                         "补充体力_关闭": {
                             "next": [
-                                "故事开荒_出击后状态轮询"
+                "故事开荒独立_出击后状态轮询"
                             ],
                             "on_error": [
-                                "故事开荒_体力不足退出"
+                "故事开荒独立_体力不足退出"
                             ]
                         }
                     }
@@ -1774,8 +1957,8 @@
             ]
         }
     },
-    "version": "v0.0.1",
-    "custom_title": "MGA v0.0.1",
+    "version": "v0.0.3-dev.20261128",
+    "custom_title": "MGA v0.0.2-dev.20261013",
     "name": "MGA",
     "url": "https://github.com/283P/MGA"
 }

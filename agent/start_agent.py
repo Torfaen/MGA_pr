@@ -42,6 +42,10 @@ def run_agent_logic(socket_id):
         import ReturnHome
         import StageSelect
         import BatchStageSweep
+        import StrongEnemyEvent
+        import StrongEnemyList
+        import GameWakeRecovery
+        import MasterLeague
         import DailyBattle
         import GP
         import RunTask
