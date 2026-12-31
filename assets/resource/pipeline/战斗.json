@@ -15,6 +15,12 @@
         }
     },
     "体力耗尽": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：体力耗尽",
+            "Node.Action.Succeeded": "节点动作完成：体力耗尽",
+            "Node.Action.Failed": "节点动作失败：体力耗尽",
+            "Node.PipelineNode.Failed": "节点流程异常：体力耗尽（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -42,7 +48,12 @@
             "type": "StopTask",
             "param": {}
         },
-        "focus": "战斗任务完成",
+        "focus": {
+            "Node.Action.Succeeded": "战斗任务完成",
+            "Node.Action.Starting": "节点开始：战斗出口",
+            "Node.Action.Failed": "节点动作失败：战斗出口",
+            "Node.PipelineNode.Failed": "节点流程异常：战斗出口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 5799,
@@ -51,6 +62,12 @@
         }
     },
     "BOSS等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：BOSS等待",
+            "Node.Action.Succeeded": "节点动作完成：BOSS等待",
+            "Node.Action.Failed": "节点动作失败：BOSS等待",
+            "Node.PipelineNode.Failed": "节点流程异常：BOSS等待（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -90,6 +107,12 @@
         }
     },
     "auto检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：auto检查",
+            "Node.Action.Succeeded": "节点动作完成：auto检查",
+            "Node.Action.Failed": "节点动作失败：auto检查",
+            "Node.PipelineNode.Failed": "节点流程异常：auto检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -138,6 +161,10 @@
         },
         "timeout": 200,
         "focus": {
+            "Node.Action.Starting": "节点开始：主线左复位",
+            "Node.Action.Succeeded": "节点动作完成：主线左复位",
+            "Node.Action.Failed": "节点动作失败：主线左复位",
+            "Node.PipelineNode.Failed": "节点流程异常：主线左复位（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "左复位成功"
         },
         "next": [
@@ -157,6 +184,12 @@
         }
     },
     "主页返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：主页返回",
+            "Node.Action.Succeeded": "节点动作完成：主页返回",
+            "Node.Action.Failed": "节点动作失败：主页返回",
+            "Node.PipelineNode.Failed": "节点流程异常：主页返回（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Custom",
             "param": {
@@ -184,6 +217,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：体力不够退出",
+            "Node.Action.Failed": "节点动作失败：体力不够退出",
+            "Node.PipelineNode.Failed": "节点流程异常：体力不够退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "体力不够，退出任务"
         },
         "$__mpe_code": {
@@ -194,6 +230,12 @@
         }
     },
     "补充体力_选择体力包": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：补充体力_选择体力包",
+            "Node.Action.Succeeded": "节点动作完成：补充体力_选择体力包",
+            "Node.Action.Failed": "节点动作失败：补充体力_选择体力包",
+            "Node.PipelineNode.Failed": "节点流程异常：补充体力_选择体力包（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "max_hit": 3,
         "recognition": {
@@ -217,6 +259,12 @@
         ]
     },
     "补充体力_执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：补充体力_执行",
+            "Node.Action.Succeeded": "节点动作完成：补充体力_执行",
+            "Node.Action.Failed": "节点动作失败：补充体力_执行",
+            "Node.PipelineNode.Failed": "节点流程异常：补充体力_执行（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -239,6 +287,12 @@
         ]
     },
     "补充体力_关闭": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：补充体力_关闭",
+            "Node.Action.Succeeded": "节点动作完成：补充体力_关闭",
+            "Node.Action.Failed": "节点动作失败：补充体力_关闭",
+            "Node.PipelineNode.Failed": "节点流程异常：补充体力_关闭（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -261,6 +315,12 @@
         ]
     },
     "倍速检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：倍速检查",
+            "Node.Action.Succeeded": "节点动作完成：倍速检查",
+            "Node.Action.Failed": "节点动作失败：倍速检查",
+            "Node.PipelineNode.Failed": "节点流程异常：倍速检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -293,6 +353,12 @@
         }
     },
     "关卡匹配": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：关卡匹配",
+            "Node.Action.Succeeded": "节点动作完成：关卡匹配",
+            "Node.Action.Failed": "节点动作失败：关卡匹配",
+            "Node.PipelineNode.Failed": "节点流程异常：关卡匹配（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Custom",
             "param": {
@@ -320,6 +386,12 @@
         }
     },
     "关卡结算": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：关卡结算",
+            "Node.Action.Succeeded": "节点动作完成：关卡结算",
+            "Node.Action.Failed": "节点动作失败：关卡结算",
+            "Node.PipelineNode.Failed": "节点流程异常：关卡结算（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "And",
             "param": {
@@ -347,6 +419,12 @@
         }
     },
     "关卡结算_继续OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：关卡结算_继续OCR",
+            "Node.Action.Succeeded": "节点动作完成：关卡结算_继续OCR",
+            "Node.Action.Failed": "节点动作失败：关卡结算_继续OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：关卡结算_继续OCR（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -363,6 +441,12 @@
         }
     },
     "关卡结算_REWARD标题模板": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：关卡结算_REWARD标题模板",
+            "Node.Action.Succeeded": "节点动作完成：关卡结算_REWARD标题模板",
+            "Node.Action.Failed": "节点动作失败：关卡结算_REWARD标题模板",
+            "Node.PipelineNode.Failed": "节点流程异常：关卡结算_REWARD标题模板（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -378,6 +462,12 @@
         }
     },
     "关卡结算前置": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：关卡结算前置",
+            "Node.Action.Succeeded": "节点动作完成：关卡结算前置",
+            "Node.Action.Failed": "节点动作失败：关卡结算前置",
+            "Node.PipelineNode.Failed": "节点流程异常：关卡结算前置（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -421,6 +511,10 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：再次出击",
+            "Node.Action.Succeeded": "节点动作完成：再次出击",
+            "Node.Action.Failed": "节点动作失败：再次出击",
+            "Node.PipelineNode.Failed": "节点流程异常：再次出击（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "本次战斗完成，开始下一次战斗"
         },
         "next": [
@@ -435,6 +529,12 @@
         }
     },
     "出击任务": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：出击任务",
+            "Node.Action.Succeeded": "节点动作完成：出击任务",
+            "Node.Action.Failed": "节点动作失败：出击任务",
+            "Node.PipelineNode.Failed": "节点流程异常：出击任务（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -482,6 +582,12 @@
         }
     },
     "出击空位/地形确认": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：出击空位/地形确认",
+            "Node.Action.Succeeded": "节点动作完成：出击空位/地形确认",
+            "Node.Action.Failed": "节点动作失败：出击空位/地形确认",
+            "Node.PipelineNode.Failed": "节点流程异常：出击空位/地形确认（请检查动作、识别结果或等待超时）"
+        },
         "max_hit": 1,
         "recognition": {
             "type": "OCR",
@@ -509,6 +615,12 @@
         }
     },
     "寻找HARD": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：寻找HARD",
+            "Node.Action.Succeeded": "节点动作完成：寻找HARD",
+            "Node.Action.Failed": "节点动作失败：寻找HARD",
+            "Node.PipelineNode.Failed": "节点流程异常：寻找HARD（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -542,6 +654,12 @@
         }
     },
     "寻找目标历史关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：寻找目标历史关卡",
+            "Node.Action.Succeeded": "节点动作完成：寻找目标历史关卡",
+            "Node.Action.Failed": "节点动作失败：寻找目标历史关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：寻找目标历史关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -585,6 +703,10 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：寻找目标故事",
+            "Node.Action.Succeeded": "节点动作完成：寻找目标故事",
+            "Node.Action.Failed": "节点动作失败：寻找目标故事",
+            "Node.PipelineNode.Failed": "节点流程异常：寻找目标故事（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "成功识别到目标"
         },
         "next": [
@@ -598,6 +720,12 @@
         }
     },
     "尝试左滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：尝试左滑动",
+            "Node.Action.Succeeded": "节点动作完成：尝试左滑动",
+            "Node.Action.Failed": "节点动作失败：尝试左滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：尝试左滑动（请检查动作、识别结果或等待超时）"
+        },
         "max_hit": 3,
         "action": {
             "type": "Swipe",
@@ -645,6 +773,10 @@
         "timeout": 500000,
         "rate_limit": 10000,
         "focus": {
+            "Node.Action.Starting": "节点开始：开始战斗",
+            "Node.Action.Succeeded": "节点动作完成：开始战斗",
+            "Node.Action.Failed": "节点动作失败：开始战斗",
+            "Node.PipelineNode.Failed": "节点流程异常：开始战斗（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始战斗任务，进入等待"
         },
         "next": [
@@ -659,6 +791,12 @@
         }
     },
     "开始进入关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：开始进入关卡",
+            "Node.Action.Succeeded": "节点动作完成：开始进入关卡",
+            "Node.Action.Failed": "节点动作失败：开始进入关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：开始进入关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -693,6 +831,10 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：意外失败",
+            "Node.Action.Succeeded": "节点动作完成：意外失败",
+            "Node.Action.Failed": "节点动作失败：意外失败",
+            "Node.PipelineNode.Failed": "节点流程异常：意外失败（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "MGA_TASK_FAILED: 关卡意外失败"
         },
         "$__mpe_code": {
@@ -702,1540 +844,16 @@
             }
         }
     },
-    "故事开荒入口": {
-        "timeout": 5000,
-        "next": [
-            "故事开荒_寻找NEXT"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -1188,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_寻找NEXT": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    96,
-                    680,
-                    460
-                ],
-                "expected": [
-                    "NEXT"
-                ]
-            }
-        },
-        "pre_wait_freezes": 300,
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 5000,
-        "next": [
-            "故事开荒_点击出击"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -838,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_点击出击": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1060,
-                    560,
-                    150,
-                    45
-                ],
-                "expected": [
-                    "出击",
-                    "出击准备"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    1065,
-                    565,
-                    135,
-                    35
-                ]
-            }
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_出击后状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -488,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_出击后状态轮询": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "执行",
-                    "下载",
-                    "AP不足",
-                    "出击",
-                    "出击次数",
-                    "MENU",
-                    "AUTO",
-                    "SKIP",
-                    "TAP",
-                    "BATTLE CLEAR",
-                    "达成胜利条件",
-                    "超一击",
-                    "敌军全灭",
-                    "REWARD",
-                    "继续",
-                    "故事",
-                    "选择关卡",
-                    "UP",
-                    "STAGE",
-                    "关卡",
-                    "Loading",
-                    "ロード"
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_体力不足异常检测",
-            "故事开荒_固定小队执行",
-            "故事开荒_资源下载",
-            "故事开荒_消耗次数出击",
-            "故事开荒_自选小队出击",
-            "故事开荒_点击出击",
-            "故事开荒_剧情Skip",
-            "故事开荒_寻找点击Menu",
-            "故事开荒_点击战斗说明",
-            "故事开荒_战斗结束过渡等待",
-            "故事开荒_进入auto检查",
-            "故事开荒_进入倍速检查",
-            "故事开荒_奖励回故事",
-            "故事开荒_奖励选关",
-            "故事开荒_BOSS等待",
-            "故事开荒_关卡结算前置",
-            "故事开荒_出击后状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -138,
-                "y": -1048
-            }
-        }
-    },
-    "故事开荒_体力不足异常检测": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [536, 280, 188, 73],
-                "expected": ["AP不足"]
-            }
-        },
-        "action": {
-            "type": "DoNothing",
-            "param": {}
-        },
-        "next": [
-            "故事开荒_体力不足异常处理",
-            "故事开荒_体力不足取消"
-        ],
-        "on_error": [
-            "故事开荒_体力不足停止任务"
-        ],
-        "timeout": 10000
-    },
-    "故事开荒_体力不足异常处理": {
-        "enabled": false,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [643, 531, 243, 73],
-                "template": ["按钮_是.png"],
-                "threshold": [0.75]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "next": [
-            "补充体力_选择体力包",
-            "故事开荒_体力不足退出"
-        ],
-        "on_error": [
-            "故事开荒_体力不足退出"
-        ],
-        "timeout": 10000,
-        "post_wait_freezes": 500
-    },
-    "故事开荒_体力不足取消": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [399, 530, 225, 72],
-                "expected": ["取消"]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "next": [
-            "故事开荒_体力不足点击返回"
-        ],
-        "on_error": [
-            "故事开荒_体力不足停止任务"
-        ],
-        "post_wait_freezes": 500,
-        "timeout": 10000
-    },
-    "故事开荒_体力不足点击返回": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [0, 0, 170, 90],
-                "template": ["返回.png"],
-                "threshold": [0.75]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "next": [
-            "故事开荒_体力不足停止任务"
-        ],
-        "on_error": [
-            "故事开荒_体力不足停止任务"
-        ],
-        "post_wait_freezes": 500,
-        "timeout": 5000
-    },
-    "故事开荒_体力不足停止任务": {
-        "recognition": {
-            "type": "DirectHit",
-            "param": {}
-        },
-        "action": {
-            "type": "StopTask",
-            "param": {}
-        },
-        "focus": {
-            "Node.Action.Starting": "MGA_TASK_FAILED: 故事开荒AP不足，停止任务"
-        }
-    },
-    "故事开荒_体力不足退出": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": ["关闭"]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "next": [
-            "故事开荒_体力不足点击返回"
-        ],
-        "on_error": [
-            "故事开荒_体力不足停止任务"
-        ],
-        "post_wait_freezes": 500,
-        "timeout": 10000,
-        "focus": {
-            "Node.Action.Succeeded": "MGA_TASK_FAILED: 故事开荒体力不足，关闭补充弹窗并退出任务"
-        }
-    },
-    "故事开荒_固定小队执行": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    640,
-                    520,
-                    270,
-                    95
-                ],
-                "expected": [
-                    "执行"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    645,
-                    528,
-                    250,
-                    78
-                ]
-            }
-        },
-        "post_wait_freezes": 1000,
-        "timeout": 1500,
-        "next": [
-            "故事开荒_出击后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -138,
-                "y": -1348
-            }
-        }
-    },
-    "故事开荒_消耗次数出击": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    640,
-                    560,
-                    260,
-                    90
-                ],
-                "expected": [
-                    "出击"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    645,
-                    565,
-                    245,
-                    78
-                ]
-            }
-        },
-        "post_wait_freezes": 500,
-        "timeout": 1500,
-        "next": [
-            "故事开荒_出击后状态轮询"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒消耗次数弹窗点击出击"
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 212,
-                "y": -1348
-            }
-        }
-    },
-    "故事开荒_自选小队出击": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    980,
-                    580,
-                    250,
-                    125
-                ],
-                "expected": [
-                    "出击"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    990,
-                    615,
-                    240,
-                    90
-                ]
-            }
-        },
-        "post_wait_freezes": 500,
-        "timeout": 1500,
-        "next": [
-            "故事开荒_出击后状态轮询"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒自选小队页点击出击"
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 212,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_战斗说明检测": {
-        "enabled": false,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    0,
-                    360,
-                    1280,
-                    360
-                ],
-                "template": [
-                    "战斗说明TAP_TO_NEXT.png"
-                ],
-                "threshold": [
-                    0.75
-                ]
-            }
-        },
-        "pre_wait_freezes": 300,
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 500000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒无剧情，点击战斗说明 TAP TO NEXT"
-        },
-        "next": [
-            "故事开荒_进入auto检查",
-            "故事开荒_结算后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 562,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_资源下载": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    687,
-                    544,
-                    152,
-                    44
-                ],
-                "expected": [
-                    "下载"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒检测到资源未下载，开始下载"
-        },
-        "next": [
-            "故事开荒_出击后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -138,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_寻找点击Menu": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1040,
-                    0,
-                    240,
-                    120
-                ],
-                "template": [
-                    "剧情MENU.png",
-                    "剧情MENU_对话.png"
-                ],
-                "threshold": [
-                    0.75,
-                    0.75
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_delay": 300,
-        "timeout": 30000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_剧情Skip",
-            "故事开荒_剧情后状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_剧情后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 212,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_剧情Skip": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1080,
-                    120,
-                    200,
-                    260
-                ],
-                "expected": [
-                    "SKIP"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_剧情后状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_剧情后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 562,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_点击战斗说明": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    0,
-                    360,
-                    1280,
-                    360
-                ],
-                "template": [
-                    "战斗说明TAP_TO_NEXT.png"
-                ],
-                "threshold": [
-                    0.75
-                ]
-            }
-        },
-        "pre_wait_freezes": 300,
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 500000,
-        "rate_limit": 10000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒点击战斗说明 TAP TO NEXT"
-        },
-        "next": [
-            "故事开荒_进入auto检查",
-            "故事开荒_结算后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 912,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_点击战斗说明OCR": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    380,
-                    560,
-                    520,
-                    120
-                ],
-                "expected": [
-                    "TAP",
-                    "NEXT"
-                ]
-            }
-        },
-        "pre_wait_freezes": 300,
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 10000,
-        "rate_limit": 1000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒OCR点击战斗说明 TAP TO NEXT"
-        },
-        "next": [
-            "故事开荒_进入auto检查",
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1262,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_剧情后状态轮询": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "MENU",
-                    "AUTO",
-                    "SKIP",
-                    "TAP",
-                    "BATTLE CLEAR",
-                    "达成胜利条件",
-                    "超一击",
-                    "敌军全灭",
-                    "REWARD",
-                    "继续",
-                    "故事",
-                    "选择关卡",
-                    "UP",
-                    "TURN",
-                    "STAGE",
-                    "关卡"
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_剧情Skip",
-            "故事开荒_寻找点击Menu",
-            "故事开荒_点击战斗说明",
-            "故事开荒_进入auto检查",
-            "故事开荒_进入倍速检查",
-            "故事开荒_奖励回故事",
-            "故事开荒_奖励选关",
-            "故事开荒_BOSS等待",
-            "故事开荒_关卡结算前置",
-            "故事开荒_剧情后状态轮询",
-            "故事开荒_战斗中状态轮询",
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 912,
-                "y": -1048
-            }
-        }
-    },
-    "故事开荒_战斗结束过渡等待": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "BATTLE CLEAR",
-                    "达成胜利条件"
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_关卡结算前置",
-            "故事开荒_结算后状态轮询",
-            "故事开荒_战斗结束过渡等待"
-        ],
-        "on_error": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1262,
-                "y": -1048
-            }
-        }
-    },
-    "故事开荒_战斗中状态轮询": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "MENU",
-                    "AUTO",
-                    "SKIP",
-                    "TAP",
-                    "BATTLE CLEAR",
-                    "达成胜利条件",
-                    "超一击",
-                    "敌军全灭",
-                    "REWARD",
-                    "继续",
-                    "故事",
-                    "选择关卡",
-                    "UP",
-                    "TURN",
-                    "STAGE",
-                    "关卡"
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_剧情Skip",
-            "故事开荒_寻找点击Menu",
-            "故事开荒_点击战斗说明",
-            "故事开荒_战斗结束过渡等待",
-            "故事开荒_奖励回故事",
-            "故事开荒_奖励选关",
-            "故事开荒_困难BOSS挑战",
-            "故事开荒_BOSS等待",
-            "故事开荒_关卡结算前置",
-            "故事开荒_结算后状态轮询",
-            "故事开荒_战斗中状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1262,
-                "y": -878
-            }
-        }
-    },
-    "故事开荒_开始战斗": {
-        "enabled": false,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "TAP"
-                ]
-            }
-        },
-        "pre_wait_freezes": 150,
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "timeout": 500000,
-        "rate_limit": 10000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒进入战斗等待"
-        },
-        "next": [
-            "故事开荒_剧情后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1262,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_困难BOSS挑战": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "挑战"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 10000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1612,
-                "y": -1048
-            }
-        }
-    },
-    "故事开荒_BOSS等待": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    459,
-                    629,
-                    111,
-                    48
-                ],
-                "expected": [
-                    "不挑战"
-                ]
-            }
-        },
-        "pre_wait_freezes": 200,
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": {
-            "time": 1000,
-            "threshold": 0.98
-        },
-        "timeout": 500000,
-        "rate_limit": 10000,
-        "next": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "意外失败"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1612,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_奖励回故事": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    980,
-                    620,
-                    250,
-                    105
-                ],
-                "expected": [
-                    "故事"
-                ]
-            }
-        },
-        "pre_wait_freezes": 500,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    985,
-                    650,
-                    240,
-                    88
-                ]
-            }
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒首通奖励页返回故事"
-        },
-        "next": [
-            "故事开荒_结算后状态轮询",
-            "故事开荒_回到关卡页"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1962,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_奖励选关": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    980,
-                    620,
-                    250,
-                    105
-                ],
-                "expected": [
-                    "选择关卡"
-                ]
-            }
-        },
-        "pre_wait_freezes": 500,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    985,
-                    650,
-                    240,
-                    88
-                ]
-            }
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "focus": {
-            "Node.Recognition.Succeeded": "故事开荒奖励页选择关卡"
-        },
-        "next": [
-            "故事开荒_结算后状态轮询",
-            "故事开荒_回到关卡页"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1962,
-                "y": -1718
-            }
-        }
-    },
-    "故事开荒_奖励后剧情Menu": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1040,
-                    0,
-                    240,
-                    120
-                ],
-                "template": [
-                    "剧情MENU.png",
-                    "剧情MENU_对话.png"
-                ],
-                "threshold": [
-                    0.75,
-                    0.75
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_delay": 300,
-        "timeout": 30000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_奖励后剧情Skip",
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2312,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_奖励后剧情Skip": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1080,
-                    120,
-                    200,
-                    260
-                ],
-                "expected": [
-                    "SKIP"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 10000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_出击后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2662,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_结算后状态轮询": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "故事",
-                    "选择关卡",
-                    "继续",
-                    "REWARD",
-                    "BATTLE CLEAR",
-                    "达成胜利条件",
-                    "MENU",
-                    "SKIP",
-                    "TAP",
-                    "NEXT",
-                    "STAGE",
-                    "事件关卡",
-                    "历史关卡",
-                    "Loading",
-                    "Louding",
-                    "ロード"
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_奖励回故事",
-            "故事开荒_奖励选关",
-            "故事开荒_战斗结束过渡等待",
-            "故事开荒_关卡结算前置",
-            "故事开荒_结算明细等待",
-            "故事开荒_奖励后剧情Skip",
-            "故事开荒_奖励后剧情Menu",
-            "故事开荒_点击战斗说明OCR",
-            "故事开荒_点击战斗说明",
-            "故事开荒_回到关卡页"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3012,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_结算明细等待": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "完成关卡",
-                    "TOTAL SCORE",
-                    "HIGH SCORE",
-                    "损伤报告"
-                ]
-            }
-        },
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_关卡结算前置",
-            "故事开荒_结算明细等待",
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3362,
-                "y": -1718
-            }
-        }
-    },
-    "故事开荒_回到关卡页": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    100,
-                    0,
-                    320,
-                    90
-                ],
-                "expected": [
-                    "选择关卡",
-                    "事件关卡",
-                    "历史关卡",
-                    "关卡"
-                ]
-            }
-        },
-        "timeout": 5000,
-        "next": [
-            "故事开荒_寻找NEXT"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3362,
-                "y": -1548
-            }
-        }
-    },
-    "故事开荒_进入auto检查": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    930,
-                    0,
-                    170,
-                    90
-                ],
-                "expected": [
-                    "AUTO"
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_auto检查",
-            "故事开荒_点击auto",
-            "故事开荒_进入倍速检查",
-            "故事开荒_战斗中状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1262,
-                "y": -1048
-            }
-        }
-    },
-    "故事开荒_auto检查": {
-        "recognition": {
-            "type": "ColorMatch",
-            "param": {
-                "roi": [
-                    975,
-                    25,
-                    70,
-                    30
-                ],
-                "method": 4,
-                "lower": [
-                    90,
-                    180,
-                    190
-                ],
-                "upper": [
-                    200,
-                    255,
-                    255
-                ],
-                "count": 200
-            }
-        },
-        "pre_wait_freezes": 20,
-        "pre_delay": 1000,
-        "timeout": 1000,
-        "next": [
-            "故事开荒_进入倍速检查"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1262,
-                "y": -878
-            }
-        }
-    },
-    "故事开荒_点击auto": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    930,
-                    0,
-                    170,
-                    90
-                ],
-                "expected": [
-                    "AUTO"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    946,
-                    10,
-                    120,
-                    60
-                ]
-            }
-        },
-        "post_wait_freezes": 1000,
-        "timeout": 1000,
-        "next": [
-            "故事开荒_auto检查",
-            "故事开荒_点击auto"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1612,
-                "y": -878
-            }
-        }
-    },
-    "故事开荒_进入倍速检查": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1100,
-                    16,
-                    68,
-                    37
-                ],
-                "template": [
-                    "倍速.png"
-                ],
-                "threshold": [
-                    0.6
-                ]
-            }
-        },
-        "timeout": 500000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_倍速检查",
-            "故事开荒_点击倍速",
-            "故事开荒_战斗中状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1612,
-                "y": -1048
-            }
-        }
-    },
-    "故事开荒_倍速检查": {
-        "recognition": {
-            "type": "ColorMatch",
-            "param": {
-                "roi": [
-                    1105,
-                    17,
-                    66,
-                    36
-                ],
-                "method": 4,
-                "lower": [
-                    90,
-                    180,
-                    190
-                ],
-                "upper": [
-                    200,
-                    255,
-                    255
-                ],
-                "count": 100
-            }
-        },
-        "pre_delay": 1000,
-        "timeout": 1000,
-        "next": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1962,
-                "y": -878
-            }
-        }
-    },
-    "故事开荒_点击倍速": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1100,
-                    16,
-                    68,
-                    37
-                ],
-                "template": [
-                    "倍速.png"
-                ],
-                "threshold": [
-                    0.6
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    1099,
-                    17,
-                    79,
-                    38
-                ]
-            }
-        },
-        "post_wait_freezes": 1000,
-        "timeout": 1000,
-        "next": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "on_error": [
-            "故事开荒_战斗中状态轮询"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2312,
-                "y": -878
-            }
-        }
-    },
-    "故事开荒_关卡结算前置": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1002,
-                    624,
-                    220,
-                    68
-                ],
-                "expected": [
-                    "继续"
-                ]
-            }
-        },
-        "post_wait_freezes": 200,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_关卡结算",
-            "故事开荒_升级"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1962,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_关卡结算": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1002,
-                    624,
-                    220,
-                    68
-                ],
-                "expected": [
-                    "继续"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2312,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_经验结算前置": {
-        "enabled": false,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "继续"
-                ]
-            }
-        },
-        "post_wait_freezes": 200,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_经验结算"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2662,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_经验结算": {
-        "enabled": false,
-        "recognition": {
-            "type": "ColorMatch",
-            "param": {
-                "roi": [
-                    1031,
-                    625,
-                    176,
-                    68
-                ],
-                "lower": [
-                    [
-                        45,
-                        134,
-                        255
-                    ]
-                ],
-                "upper": [
-                    255,
-                    255,
-                    255
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3012,
-                "y": -1198
-            }
-        }
-    },
-    "故事开荒_升级": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "UP"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {}
-        },
-        "post_wait_freezes": 500,
-        "timeout": 120000,
-        "rate_limit": 1000,
-        "next": [
-            "故事开荒_结算后状态轮询"
-        ],
-        "on_error": [
-            "战斗出口"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2312,
-                "y": -1548
-            }
-        }
-    },
     "战斗入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：战斗入口",
+            "Node.Action.Succeeded": "节点动作完成：战斗入口",
+            "Node.Action.Failed": "节点动作失败：战斗入口",
+            "Node.PipelineNode.Failed": "节点流程异常：战斗入口（请检查动作、识别结果或等待超时）"
+        },
         "timeout": 5000,
         "next": [
-            "战斗检测主画面",
+            "检测主画面",
             {
                 "name": "主页返回",
                 "jump_back": true
@@ -2254,6 +872,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：战斗寻找错误退出",
+            "Node.Action.Failed": "节点动作失败：战斗寻找错误退出",
+            "Node.PipelineNode.Failed": "节点流程异常：战斗寻找错误退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "战斗寻找意外错误"
         },
         "$__mpe_code": {
@@ -2263,16 +884,26 @@
             }
         }
     },
-    "战斗检测主画面": {
+    "检测主画面": {
         "recognition": {
             "type": "OCR",
             "param": {
+                "roi": [
+                    0,
+                    0,
+                    244,
+                    179
+                ],
                 "expected": [
                     "RANK"
                 ]
             }
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：检测主画面",
+            "Node.Action.Succeeded": "节点动作完成：检测主画面",
+            "Node.Action.Failed": "节点动作失败：检测主画面",
+            "Node.PipelineNode.Failed": "节点流程异常：检测主画面（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "检测到当前为主画面"
         },
         "next": [
@@ -2286,6 +917,12 @@
         }
     },
     "执行关卡略过": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：执行关卡略过",
+            "Node.Action.Succeeded": "节点动作完成：执行关卡略过",
+            "Node.Action.Failed": "节点动作失败：执行关卡略过",
+            "Node.PipelineNode.Failed": "节点流程异常：执行关卡略过（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2309,6 +946,12 @@
         }
     },
     "略过结果_状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：略过结果_状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：略过结果_状态轮询",
+            "Node.Action.Failed": "节点动作失败：略过结果_状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：略过结果_状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "DoNothing",
             "param": {}
@@ -2350,6 +993,10 @@
         },
         "post_wait_freezes": 500,
         "focus": {
+            "Node.Action.Starting": "节点开始：略过结果_TAP_TO_NEXT",
+            "Node.Action.Succeeded": "节点动作完成：略过结果_TAP_TO_NEXT",
+            "Node.Action.Failed": "节点动作失败：略过结果_TAP_TO_NEXT",
+            "Node.PipelineNode.Failed": "节点流程异常：略过结果_TAP_TO_NEXT（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "略过结果点击 TAP TO NEXT"
         },
         "next": [
@@ -2357,6 +1004,12 @@
         ]
     },
     "点击auto": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击auto",
+            "Node.Action.Succeeded": "节点动作完成：点击auto",
+            "Node.Action.Failed": "节点动作失败：点击auto",
+            "Node.PipelineNode.Failed": "节点流程异常：点击auto（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2384,6 +1037,12 @@
         }
     },
     "点击倍速": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击倍速",
+            "Node.Action.Succeeded": "节点动作完成：点击倍速",
+            "Node.Action.Failed": "节点动作失败：点击倍速",
+            "Node.PipelineNode.Failed": "节点流程异常：点击倍速（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -2411,6 +1070,12 @@
         }
     },
     "连续扫荡_略过入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：连续扫荡_略过入口",
+            "Node.Action.Succeeded": "节点动作完成：连续扫荡_略过入口",
+            "Node.Action.Failed": "节点动作失败：连续扫荡_略过入口",
+            "Node.PipelineNode.Failed": "节点流程异常：连续扫荡_略过入口（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "DoNothing",
             "param": {}
@@ -2434,10 +1099,20 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：连续扫荡_次数上限",
+            "Node.Action.Succeeded": "节点动作完成：连续扫荡_次数上限",
+            "Node.Action.Failed": "节点动作失败：连续扫荡_次数上限",
+            "Node.PipelineNode.Failed": "节点流程异常：连续扫荡_次数上限（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "当前关卡略过次数上限，继续下一关"
         }
     },
     "略过关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：略过关卡",
+            "Node.Action.Succeeded": "节点动作完成：略过关卡",
+            "Node.Action.Failed": "节点动作失败：略过关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：略过关卡（请检查动作、识别结果或等待超时）"
+        },
         "enabled": true,
         "recognition": {
             "type": "OCR",
@@ -2468,6 +1143,12 @@
         }
     },
     "目标关卡滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：目标关卡滑动",
+            "Node.Action.Succeeded": "节点动作完成：目标关卡滑动",
+            "Node.Action.Failed": "节点动作失败：目标关卡滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：目标关卡滑动（请检查动作、识别结果或等待超时）"
+        },
         "max_hit": 10,
         "action": {
             "type": "Swipe",
@@ -2496,6 +1177,12 @@
         }
     },
     "目标故事滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：目标故事滑动",
+            "Node.Action.Succeeded": "节点动作完成：目标故事滑动",
+            "Node.Action.Failed": "节点动作失败：目标故事滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：目标故事滑动（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Swipe",
             "param": {
@@ -2539,6 +1226,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：等待退出",
+            "Node.Action.Failed": "节点动作失败：等待退出",
+            "Node.PipelineNode.Failed": "节点流程异常：等待退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "关卡略过成功"
         },
         "$__mpe_code": {
@@ -2549,6 +1239,12 @@
         }
     },
     "经验结算": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：经验结算",
+            "Node.Action.Succeeded": "节点动作完成：经验结算",
+            "Node.Action.Failed": "节点动作失败：经验结算",
+            "Node.PipelineNode.Failed": "节点流程异常：经验结算（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -2589,6 +1285,12 @@
         }
     },
     "经验结算前置": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：经验结算前置",
+            "Node.Action.Succeeded": "节点动作完成：经验结算前置",
+            "Node.Action.Failed": "节点动作失败：经验结算前置",
+            "Node.PipelineNode.Failed": "节点流程异常：经验结算前置（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2630,6 +1332,10 @@
         },
         "post_wait_freezes": 3500,
         "focus": {
+            "Node.Action.Starting": "节点开始：资源下载",
+            "Node.Action.Succeeded": "节点动作完成：资源下载",
+            "Node.Action.Failed": "节点动作失败：资源下载",
+            "Node.PipelineNode.Failed": "节点流程异常：资源下载（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "检测到资源未下载，开始下载"
         },
         "$__mpe_code": {
@@ -2640,6 +1346,12 @@
         }
     },
     "起始节点滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：起始节点滑动",
+            "Node.Action.Succeeded": "节点动作完成：起始节点滑动",
+            "Node.Action.Failed": "节点动作失败：起始节点滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：起始节点滑动（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Swipe",
             "param": {
@@ -2667,6 +1379,12 @@
         }
     },
     "进入auto检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入auto检查",
+            "Node.Action.Succeeded": "节点动作完成：进入auto检查",
+            "Node.Action.Failed": "节点动作失败：进入auto检查",
+            "Node.PipelineNode.Failed": "节点流程异常：进入auto检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2693,6 +1411,12 @@
         }
     },
     "进入主要关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入主要关卡",
+            "Node.Action.Succeeded": "节点动作完成：进入主要关卡",
+            "Node.Action.Failed": "节点动作失败：进入主要关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：进入主要关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2724,6 +1448,12 @@
         }
     },
     "进入倍速检查": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入倍速检查",
+            "Node.Action.Succeeded": "节点动作完成：进入倍速检查",
+            "Node.Action.Failed": "节点动作失败：进入倍速检查",
+            "Node.PipelineNode.Failed": "节点流程异常：进入倍速检查（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -2759,6 +1489,12 @@
         }
     },
     "进入出击准备": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入出击准备",
+            "Node.Action.Succeeded": "节点动作完成：进入出击准备",
+            "Node.Action.Failed": "节点动作失败：进入出击准备",
+            "Node.PipelineNode.Failed": "节点流程异常：进入出击准备（请检查动作、识别结果或等待超时）"
+        },
         "enabled": true,
         "recognition": {
             "type": "OCR",
@@ -2784,6 +1520,12 @@
         }
     },
     "进入历史关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入历史关卡",
+            "Node.Action.Succeeded": "节点动作完成：进入历史关卡",
+            "Node.Action.Failed": "节点动作失败：进入历史关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：进入历史关卡（请检查动作、识别结果或等待超时）"
+        },
         "enabled": false,
         "recognition": {
             "type": "OCR",
@@ -2812,6 +1554,12 @@
         }
     },
     "历史故事上滑重试1": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：历史故事上滑重试1",
+            "Node.Action.Succeeded": "节点动作完成：历史故事上滑重试1",
+            "Node.Action.Failed": "节点动作失败：历史故事上滑重试1",
+            "Node.PipelineNode.Failed": "节点流程异常：历史故事上滑重试1（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Swipe",
             "param": {
@@ -2828,6 +1576,12 @@
         }
     },
     "历史故事上滑重试2": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：历史故事上滑重试2",
+            "Node.Action.Succeeded": "节点动作完成：历史故事上滑重试2",
+            "Node.Action.Failed": "节点动作失败：历史故事上滑重试2",
+            "Node.PipelineNode.Failed": "节点流程异常：历史故事上滑重试2（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Swipe",
             "param": {
@@ -2844,6 +1598,12 @@
         }
     },
     "历史故事上滑重试3": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：历史故事上滑重试3",
+            "Node.Action.Succeeded": "节点动作完成：历史故事上滑重试3",
+            "Node.Action.Failed": "节点动作失败：历史故事上滑重试3",
+            "Node.PipelineNode.Failed": "节点流程异常：历史故事上滑重试3（请检查动作、识别结果或等待超时）"
+        },
         "action": {
             "type": "Swipe",
             "param": {
@@ -2860,6 +1620,12 @@
         }
     },
     "进入历史关卡选择": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入历史关卡选择",
+            "Node.Action.Succeeded": "节点动作完成：进入历史关卡选择",
+            "Node.Action.Failed": "节点动作失败：进入历史关卡选择",
+            "Node.PipelineNode.Failed": "节点流程异常：进入历史关卡选择（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2898,6 +1664,12 @@
         }
     },
     "进入对应历史关卡": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入对应历史关卡",
+            "Node.Action.Succeeded": "节点动作完成：进入对应历史关卡",
+            "Node.Action.Failed": "节点动作失败：进入对应历史关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：进入对应历史关卡（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2927,6 +1699,12 @@
         }
     },
     "进入目标故事": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：进入目标故事",
+            "Node.Action.Succeeded": "节点动作完成：进入目标故事",
+            "Node.Action.Failed": "节点动作失败：进入目标故事",
+            "Node.PipelineNode.Failed": "节点流程异常：进入目标故事（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2973,6 +1751,9 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：退出关卡",
+            "Node.Action.Failed": "节点动作失败：退出关卡",
+            "Node.PipelineNode.Failed": "节点流程异常：退出关卡（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "退出关卡"
         },
         "next": [
@@ -2999,6 +1780,10 @@
             "param": {}
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：次数上限退出",
+            "Node.Action.Succeeded": "节点动作完成：次数上限退出",
+            "Node.Action.Failed": "节点动作失败：次数上限退出",
+            "Node.PipelineNode.Failed": "节点流程异常：次数上限退出（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "扫荡次数达到上限，退出任务"
         },
         "$__mpe_code": {
@@ -3009,6 +1794,12 @@
         }
     },
     "升级": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：升级",
+            "Node.Action.Succeeded": "节点动作完成：升级",
+            "Node.Action.Failed": "节点动作失败：升级",
+            "Node.PipelineNode.Failed": "节点流程异常：升级（请检查动作、识别结果或等待超时）"
+        },
         "recognition": {
             "type": "OCR",
             "param": {

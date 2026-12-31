@@ -15,6 +15,12 @@
         }
     },
     "HARD1": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD1",
+            "Node.Action.Succeeded": "节点动作完成：HARD1",
+            "Node.Action.Failed": "节点动作失败：HARD1",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD1（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 29,
@@ -29,6 +35,12 @@
         }
     },
     "HARD1_OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD1_OCR",
+            "Node.Action.Succeeded": "节点动作完成：HARD1_OCR",
+            "Node.Action.Failed": "节点动作失败：HARD1_OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD1_OCR（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -504,
@@ -49,6 +61,12 @@
         }
     },
     "HARD2": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD2",
+            "Node.Action.Succeeded": "节点动作完成：HARD2",
+            "Node.Action.Failed": "节点动作失败：HARD2",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD2（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -118,
@@ -63,6 +81,12 @@
         }
     },
     "HARD2_OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD2_OCR",
+            "Node.Action.Succeeded": "节点动作完成：HARD2_OCR",
+            "Node.Action.Failed": "节点动作失败：HARD2_OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD2_OCR（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 782,
@@ -83,6 +107,12 @@
         }
     },
     "HARD3": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD3",
+            "Node.Action.Succeeded": "节点动作完成：HARD3",
+            "Node.Action.Failed": "节点动作失败：HARD3",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD3（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 418,
@@ -97,6 +127,12 @@
         }
     },
     "HARD3_OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD3_OCR",
+            "Node.Action.Succeeded": "节点动作完成：HARD3_OCR",
+            "Node.Action.Failed": "节点动作失败：HARD3_OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD3_OCR（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 394,
@@ -117,6 +153,12 @@
         }
     },
     "HARD4": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD4",
+            "Node.Action.Succeeded": "节点动作完成：HARD4",
+            "Node.Action.Failed": "节点动作失败：HARD4",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD4（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 283,
@@ -131,6 +173,12 @@
         }
     },
     "HARD4_OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD4_OCR",
+            "Node.Action.Succeeded": "节点动作完成：HARD4_OCR",
+            "Node.Action.Failed": "节点动作失败：HARD4_OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD4_OCR（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -229,
@@ -151,6 +199,12 @@
         }
     },
     "HARD5": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD5",
+            "Node.Action.Succeeded": "节点动作完成：HARD5",
+            "Node.Action.Failed": "节点动作失败：HARD5",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD5（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 158,
@@ -165,6 +219,12 @@
         }
     },
     "HARD5_OCR": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD5_OCR",
+            "Node.Action.Succeeded": "节点动作完成：HARD5_OCR",
+            "Node.Action.Failed": "节点动作失败：HARD5_OCR",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD5_OCR（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -467,
@@ -185,6 +245,12 @@
         }
     },
     "HARD关卡识别": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD关卡识别",
+            "Node.Action.Succeeded": "节点动作完成：HARD关卡识别",
+            "Node.Action.Failed": "节点动作失败：HARD关卡识别",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD关卡识别（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1282,
@@ -209,6 +275,12 @@
         }
     },
     "HARD实验节点": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD实验节点",
+            "Node.Action.Succeeded": "节点动作完成：HARD实验节点",
+            "Node.Action.Failed": "节点动作失败：HARD实验节点",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD实验节点（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1572,
@@ -232,6 +304,12 @@
         }
     },
     "HARD模板识别": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：HARD模板识别",
+            "Node.Action.Succeeded": "节点动作完成：HARD模板识别",
+            "Node.Action.Failed": "节点动作失败：HARD模板识别",
+            "Node.PipelineNode.Failed": "节点流程异常：HARD模板识别（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1278,
@@ -248,6 +326,12 @@
         }
     },
     "点击主画面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击主画面",
+            "Node.Action.Succeeded": "节点动作完成：点击主画面",
+            "Node.Action.Failed": "节点动作失败：点击主画面",
+            "Node.PipelineNode.Failed": "节点流程异常：点击主画面（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 941,
@@ -272,6 +356,12 @@
         "timeout": 2000
     },
     "点击关闭/取消": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击关闭/取消",
+            "Node.Action.Succeeded": "节点动作完成：点击关闭/取消",
+            "Node.Action.Failed": "节点动作失败：点击关闭/取消",
+            "Node.PipelineNode.Failed": "节点流程异常：点击关闭/取消（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 75,
@@ -300,6 +390,12 @@
         "timeout": 2000
     },
     "点击返回": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击返回",
+            "Node.Action.Succeeded": "节点动作完成：点击返回",
+            "Node.Action.Failed": "节点动作失败：点击返回",
+            "Node.PipelineNode.Failed": "节点流程异常：点击返回（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 548,
@@ -324,6 +420,12 @@
         "timeout": 2000
     },
     "结果检测": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：结果检测",
+            "Node.Action.Succeeded": "节点动作完成：结果检测",
+            "Node.Action.Failed": "节点动作失败：结果检测",
+            "Node.PipelineNode.Failed": "节点流程异常：结果检测（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1315,
@@ -341,6 +443,12 @@
         "timeout": 2000
     },
     "返回主画面入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：返回主画面入口",
+            "Node.Action.Succeeded": "节点动作完成：返回主画面入口",
+            "Node.Action.Failed": "节点动作失败：返回主画面入口",
+            "Node.PipelineNode.Failed": "节点流程异常：返回主画面入口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -569,

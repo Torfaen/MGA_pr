@@ -1,29 +1,23 @@
-from typing import final
-from unittest import result
 from maa.agent.agent_server import AgentServer
-from maa.custom_action import CustomAction
 from maa.context import Context
-from maa.define import Status
+from maa.custom_action import CustomAction
+
 
 @AgentServer.custom_action("强制返回主页")
 class ReturnHome(CustomAction):
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        Strat_Node = "返回主画面入口"
-        final_node = "结果检测"
-        
-        print(f"[返回主画面] 开始调度流水线: {Strat_Node}...")
-
+        print("[返回主画面] 开始执行返回主画面入口", flush=True)
         try:
-            context.run_task(Strat_Node)
-            final_result = context.run_task(final_node)
-            if final_result !=  None :
-                print("[返回主画面]  执行成功！")
-                return True
-            else:
-                print("MGA_TASK_FAILED: [返回主画面] 执行失败！")
+            home = context.run_task("返回主画面入口")
+            if home is None or not home.status.succeeded:
+                print("MGA_TASK_FAILED: [返回主画面] 返回流程失败", flush=True)
                 return False
-        except Exception as e:
-            print(f"MGA_TASK_FAILED: [返回主画面] Python 脚本执行异常: {e}")
-            import traceback
-            traceback.print_exc()
+            result = context.run_task("结果检测")
+            if result is None or not result.status.succeeded:
+                print("MGA_TASK_FAILED: [返回主画面] 主画面结果检测失败", flush=True)
+                return False
+            print("[返回主画面] 返回及结果检测完成", flush=True)
+            return True
+        except Exception as exc:
+            print(f"MGA_TASK_FAILED: [返回主画面] 执行异常: {exc}", flush=True)
             return False

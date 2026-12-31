@@ -37,11 +37,21 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：AP消耗",
+            "Node.Action.Succeeded": "节点动作完成：AP消耗",
+            "Node.Action.Failed": "节点动作失败：AP消耗",
+            "Node.PipelineNode.Failed": "节点流程异常：AP消耗（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "进入每日AP消耗任务"
         },
         "max_hit": 1
     },
     "上复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：上复位",
+            "Node.Action.Succeeded": "节点动作完成：上复位",
+            "Node.Action.Failed": "节点动作失败：上复位",
+            "Node.PipelineNode.Failed": "节点流程异常：上复位（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 944,
@@ -73,6 +83,12 @@
         "repeat": 4
     },
     "主画面检测": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：主画面检测",
+            "Node.Action.Succeeded": "节点动作完成：主画面检测",
+            "Node.Action.Failed": "节点动作失败：主画面检测",
+            "Node.PipelineNode.Failed": "节点流程异常：主画面检测（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -391,
@@ -108,6 +124,12 @@
         "timeout": 5000
     },
     "点击tap_to_next": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击tap_to_next",
+            "Node.Action.Succeeded": "节点动作完成：点击tap_to_next",
+            "Node.Action.Failed": "节点动作失败：点击tap_to_next",
+            "Node.PipelineNode.Failed": "节点流程异常：点击tap_to_next（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -391,
@@ -151,6 +173,9 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Succeeded": "节点动作完成：体力领取失败",
+            "Node.Action.Failed": "节点动作失败：体力领取失败",
+            "Node.PipelineNode.Failed": "节点流程异常：体力领取失败（请检查动作、识别结果或等待超时）",
             "Node.Action.Starting": "体力领取失败，开始返回主页"
         }
     },
@@ -168,6 +193,9 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Succeeded": "节点动作完成：体力领取成功退出",
+            "Node.Action.Failed": "节点动作失败：体力领取成功退出",
+            "Node.PipelineNode.Failed": "节点流程异常：体力领取成功退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Starting": "体力领取成功，开始返回主页"
         }
     },
@@ -179,6 +207,10 @@
             }
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：免费商品检测",
+            "Node.Action.Succeeded": "节点动作完成：免费商品检测",
+            "Node.Action.Failed": "节点动作失败：免费商品检测",
+            "Node.PipelineNode.Failed": "节点流程异常：免费商品检测（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Failed": "已经购买过免费商品"
         },
         "next": [
@@ -195,6 +227,12 @@
         "timeout": 5000
     },
     "全部领取": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：全部领取",
+            "Node.Action.Succeeded": "节点动作完成：全部领取",
+            "Node.Action.Failed": "节点动作失败：全部领取",
+            "Node.PipelineNode.Failed": "节点流程异常：全部领取（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 847,
@@ -218,6 +256,12 @@
         }
     },
     "关闭商品页面": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：关闭商品页面",
+            "Node.Action.Succeeded": "节点动作完成：关闭商品页面",
+            "Node.Action.Failed": "节点动作失败：关闭商品页面",
+            "Node.PipelineNode.Failed": "节点流程异常：关闭商品页面（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1778,
@@ -241,6 +285,12 @@
         }
     },
     "右复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：右复位",
+            "Node.Action.Succeeded": "节点动作完成：右复位",
+            "Node.Action.Failed": "节点动作失败：右复位",
+            "Node.PipelineNode.Failed": "节点流程异常：右复位（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1237,
@@ -272,6 +322,12 @@
         "repeat": 4
     },
     "向左滑动": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：向左滑动",
+            "Node.Action.Succeeded": "节点动作完成：向左滑动",
+            "Node.Action.Failed": "节点动作失败：向左滑动",
+            "Node.PipelineNode.Failed": "节点流程异常：向左滑动（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1542,
@@ -321,6 +377,9 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Succeeded": "节点动作完成：战舰体力查找失败",
+            "Node.Action.Failed": "节点动作失败：战舰体力查找失败",
+            "Node.PipelineNode.Failed": "节点流程异常：战舰体力查找失败（请检查动作、识别结果或等待超时）",
             "Node.Action.Starting": "MGA_TASK_FAILED: 战舰体力领取失败，4次未找到战舰，跳过该分支，开始返回主页"
         }
     },
@@ -332,10 +391,14 @@
             }
         },
         "action": {
-            "param": {},
-            "type": "StopTask"
+            "param": {"custom_action": "停止未登录的任务队列"},
+            "type": "Custom"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：唤醒失败",
+            "Node.Action.Succeeded": "节点动作完成：唤醒失败",
+            "Node.Action.Failed": "节点动作失败：唤醒失败",
+            "Node.PipelineNode.Failed": "节点流程异常：唤醒失败（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "MGA_TASK_FAILED: 发生意外错误，请检查网络以及模拟器状况"
         },
         "recognition": {
@@ -350,6 +413,12 @@
         }
     },
     "商品购买": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：商品购买",
+            "Node.Action.Succeeded": "节点动作完成：商品购买",
+            "Node.Action.Failed": "节点动作失败：商品购买",
+            "Node.PipelineNode.Failed": "节点流程异常：商品购买（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1210,
@@ -367,6 +436,12 @@
         ]
     },
     "尝试战舰巡航复位": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：尝试战舰巡航复位",
+            "Node.Action.Succeeded": "节点动作完成：尝试战舰巡航复位",
+            "Node.Action.Failed": "节点动作失败：尝试战舰巡航复位",
+            "Node.PipelineNode.Failed": "节点流程异常：尝试战舰巡航复位（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 664,
@@ -390,6 +465,10 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：开发任务",
+            "Node.Action.Succeeded": "节点动作完成：开发任务",
+            "Node.Action.Failed": "节点动作失败：开发任务",
+            "Node.PipelineNode.Failed": "节点流程异常：开发任务（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始执行开发强化任务"
         },
         "max_hit": 1,
@@ -406,6 +485,23 @@
         }
     },
     "开始唤醒": {
+        "next": ["游戏唤醒_331弹窗", "游戏唤醒_进程退出恢复", "游戏唤醒_数据读取错误", "唤醒失败", "游戏唤醒_点击START", "游戏唤醒_已在主页"],
+        "timeout": 45000
+    },
+    "游戏唤醒_已在主页": {
+        "recognition": {"type": "And", "param": {"all_of": ["游戏唤醒_主页等级", "游戏唤醒_主页关卡菜单"]}},
+        "focus": {"Node.Action.Succeeded": "已在主页，确认 RANK 与关卡菜单"}
+    },
+    "游戏唤醒_主页等级": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^RANK$"], "roi": [12, 5, 132, 65]}}
+    },
+    "游戏唤醒_主页关卡菜单": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^关卡$"], "roi": [610, 646, 108, 69]}}
+    },
+    "游戏唤醒_点击START": {
+        "focus": {
+            "Node.Action.Starting": "检测到 START，点击进入游戏"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -1454,
@@ -429,7 +525,128 @@
         },
         "timeout": 45000
     },
+    "游戏唤醒_331错误代码": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"expected": ["^错误代码\\s*[：:]?\\s*331$"], "roi": [490, 248, 300, 70]}
+        }
+    },
+    "游戏唤醒_返回标题按钮": {
+        "recognition": {
+            "type": "OCR",
+            "param": {"expected": ["^返回标题$"], "roi": [515, 525, 250, 78]}
+        }
+    },
+    "游戏唤醒_331弹窗": {
+        "recognition": {
+            "type": "And",
+            "param": {"all_of": ["游戏唤醒_331错误代码", "游戏唤醒_返回标题按钮"], "box_index": 1}
+        },
+        "next": ["游戏唤醒_331返回标题", "游戏唤醒_331弹窗已离开", "游戏唤醒_331处理失败"]
+    },
+    "游戏唤醒_331返回标题": {
+        "recognition": {"type": "And", "param": {"all_of": ["游戏唤醒_331弹窗"], "box_index": 0}},
+        "action": {"type": "Click"},
+        "max_hit": 1,
+        "focus": {"Node.Action.Succeeded": "游戏提示错误 331，已点击返回标题重新读取数据"},
+        "next": ["游戏唤醒_331弹窗已离开"],
+        "timeout": 45000,
+        "rate_limit": 1000,
+        "on_error": ["游戏唤醒_331处理失败"]
+    },
+    "游戏唤醒_331弹窗已离开": {
+        "recognition": {"type": "And", "param": {"all_of": ["游戏唤醒_331弹窗"]}},
+        "inverse": true,
+        "next": ["游戏唤醒_状态轮询"]
+    },
+    "游戏唤醒_331处理失败": {
+        "action": {"type": "Custom", "param": {"custom_action": "停止未登录的任务队列"}},
+        "focus": {"Node.Action.Starting": "MGA_TASK_FAILED: 错误 331 未能返回标题或在同次唤醒中再次出现"}
+    },
+    "游戏唤醒_数据读取错误": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": ["游戏唤醒_数据错误标题", "游戏唤醒_游戏数据异常提示", "游戏唤醒_重启应用提示"],
+                "box_index": 0
+            }
+        },
+        "next": ["游戏唤醒_修复缓存", "游戏唤醒_数据恢复失败"]
+    },
+    "游戏唤醒_数据错误标题": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["^数据读取错误$"],
+                "roi": [480, 110, 320, 95]
+            }
+        }
+    },
+    "游戏唤醒_游戏数据异常提示": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["^游戏数据中发现问题[。.]?$"],
+                "roi": [430, 298, 420, 63]
+            }
+        }
+    },
+    "游戏唤醒_重启应用提示": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["^请重新启动应用程序[。.]?$"],
+                "roi": [430, 340, 420, 65]
+            }
+        }
+    },
+    "游戏唤醒_修复缓存": {
+        "action": {
+            "type": "Custom",
+            "param": {"custom_action": "修复游戏主数据缓存"}
+        },
+        "focus": {
+            "Node.Action.Starting": "检测到数据读取错误，检查游戏主数据缓存",
+            "Node.Action.Failed": "MGA_TASK_FAILED: 无法修复游戏数据读取错误"
+        },
+        "max_hit": 2,
+        "next": ["游戏唤醒_状态轮询"],
+        "on_error": ["游戏唤醒_数据恢复失败"]
+    },
+    "游戏唤醒_数据恢复失败": {
+        "action": {"type": "Custom", "param": {"custom_action": "停止未登录的任务队列"}},
+        "focus": {"Node.Action.Starting": "MGA_TASK_FAILED: 游戏主数据恢复失败或重启后仍未完成唤醒"}
+    },
+    "游戏唤醒_进程退出恢复": {
+        "recognition": {"type": "Custom", "param": {"custom_recognition": "识别唤醒中已退出的游戏"}},
+        "action": {"type": "Custom", "param": {"custom_action": "重新拉起唤醒中退出的游戏"}},
+        "next": ["游戏唤醒_状态轮询"],
+        "on_error": ["游戏唤醒_数据恢复失败"]
+    },
+    "游戏唤醒_恢复后轮询": {
+        "max_hit": 60,
+        "next": [
+            "游戏唤醒_331弹窗",
+            "游戏唤醒_进程退出恢复",
+            "游戏唤醒_数据读取错误",
+            "唤醒失败",
+            "游戏唤醒_资源下载",
+            "游戏唤醒_关闭公告",
+            "点击tap_to_next",
+            "游戏唤醒_点击START",
+            "主画面检测"
+        ],
+        "timeout": 120000,
+        "rate_limit": 1000,
+        "on_error": ["游戏唤醒_数据恢复失败"]
+    },
     "游戏唤醒_状态轮询": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：游戏唤醒_状态轮询",
+            "Node.Action.Succeeded": "节点动作完成：游戏唤醒_状态轮询",
+            "Node.Action.Failed": "节点动作失败：游戏唤醒_状态轮询",
+            "Node.PipelineNode.Failed": "节点流程异常：游戏唤醒_状态轮询（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -1240,
@@ -441,15 +658,19 @@
             "type": "DoNothing"
         },
         "next": [
+            "游戏唤醒_331弹窗",
+            "游戏唤醒_进程退出恢复",
+            "游戏唤醒_数据读取错误",
             "唤醒失败",
             "游戏唤醒_资源下载",
             "游戏唤醒_关闭公告",
             "点击tap_to_next",
-            "开始唤醒",
+            "游戏唤醒_点击START",
             "主画面检测",
             "游戏唤醒_状态轮询"
         ],
         "on_error": [
+            "游戏唤醒_331弹窗",
             "唤醒失败",
             "主画面检测"
         ],
@@ -469,6 +690,10 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：游戏唤醒_资源下载",
+            "Node.Action.Succeeded": "节点动作完成：游戏唤醒_资源下载",
+            "Node.Action.Failed": "节点动作失败：游戏唤醒_资源下载",
+            "Node.PipelineNode.Failed": "节点流程异常：游戏唤醒_资源下载（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "检测到游戏资源未下载，开始下载"
         },
         "next": [
@@ -492,6 +717,12 @@
         "timeout": 3000
     },
     "游戏唤醒_下载后等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：游戏唤醒_下载后等待",
+            "Node.Action.Succeeded": "节点动作完成：游戏唤醒_下载后等待",
+            "Node.Action.Failed": "节点动作失败：游戏唤醒_下载后等待",
+            "Node.PipelineNode.Failed": "节点流程异常：游戏唤醒_下载后等待（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -782,
@@ -503,15 +734,19 @@
             "type": "DoNothing"
         },
         "next": [
+            "游戏唤醒_331弹窗",
+            "游戏唤醒_进程退出恢复",
+            "游戏唤醒_数据读取错误",
             "唤醒失败",
             "游戏唤醒_关闭公告",
             "点击tap_to_next",
-            "开始唤醒",
+            "游戏唤醒_点击START",
             "主画面检测",
             "游戏唤醒_状态轮询"
         ],
         "max_hit": 120,
         "on_error": [
+            "游戏唤醒_331弹窗",
             "唤醒失败",
             "主画面检测"
         ],
@@ -534,6 +769,10 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：游戏唤醒_关闭公告",
+            "Node.Action.Succeeded": "节点动作完成：游戏唤醒_关闭公告",
+            "Node.Action.Failed": "节点动作失败：游戏唤醒_关闭公告",
+            "Node.PipelineNode.Failed": "节点流程异常：游戏唤醒_关闭公告（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "检测到下载后公告，点击关闭"
         },
         "next": [
@@ -556,6 +795,12 @@
         }
     },
     "战舰巡航结算": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：战舰巡航结算",
+            "Node.Action.Succeeded": "节点动作完成：战舰巡航结算",
+            "Node.Action.Failed": "节点动作失败：战舰巡航结算",
+            "Node.PipelineNode.Failed": "节点流程异常：战舰巡航结算（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1669,
@@ -570,6 +815,12 @@
         }
     },
     "执行": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：执行",
+            "Node.Action.Succeeded": "节点动作完成：执行",
+            "Node.Action.Failed": "节点动作失败：执行",
+            "Node.PipelineNode.Failed": "节点流程异常：执行（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 2244,
@@ -602,6 +853,12 @@
         }
     },
     "执行开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：执行开发",
+            "Node.Action.Succeeded": "节点动作完成：执行开发",
+            "Node.Action.Failed": "节点动作失败：执行开发",
+            "Node.PipelineNode.Failed": "节点流程异常：执行开发（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1984,
@@ -626,6 +883,12 @@
         }
     },
     "日常任务入口": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：日常任务入口",
+            "Node.Action.Succeeded": "节点动作完成：日常任务入口",
+            "Node.Action.Failed": "节点动作失败：日常任务入口",
+            "Node.PipelineNode.Failed": "节点流程异常：日常任务入口（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -782,
@@ -659,6 +922,10 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：日常奖励",
+            "Node.Action.Succeeded": "节点动作完成：日常奖励",
+            "Node.Action.Failed": "节点动作失败：日常奖励",
+            "Node.PipelineNode.Failed": "节点流程异常：日常奖励（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "进入日常奖励领取"
         },
         "max_hit": 1,
@@ -688,12 +955,21 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Succeeded": "节点动作完成：检测失败退出",
+            "Node.Action.Failed": "节点动作失败：检测失败退出",
+            "Node.PipelineNode.Failed": "节点流程异常：检测失败退出（请检查动作、识别结果或等待超时）",
             "Node.Action.Starting": "未检测到免费商品，开始返回主画面"
         },
         "post_delay": 200,
         "pre_delay": 200
     },
     "测试节点": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：测试节点",
+            "Node.Action.Succeeded": "节点动作完成：测试节点",
+            "Node.Action.Failed": "节点动作失败：测试节点",
+            "Node.PipelineNode.Failed": "节点流程异常：测试节点（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": -1569,
@@ -705,6 +981,12 @@
         ]
     },
     "点击00799": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击00799",
+            "Node.Action.Succeeded": "节点动作完成：点击00799",
+            "Node.Action.Failed": "节点动作失败：点击00799",
+            "Node.PipelineNode.Failed": "节点流程异常：点击00799（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 651,
@@ -728,6 +1010,12 @@
         }
     },
     "点击全部开发": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击全部开发",
+            "Node.Action.Succeeded": "节点动作完成：点击全部开发",
+            "Node.Action.Failed": "节点动作失败：点击全部开发",
+            "Node.PipelineNode.Failed": "节点流程异常：点击全部开发（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1724,
@@ -752,6 +1040,12 @@
         }
     },
     "开发等待": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：开发等待",
+            "Node.Action.Succeeded": "节点动作完成：开发等待",
+            "Node.Action.Failed": "节点动作失败：开发等待",
+            "Node.PipelineNode.Failed": "节点流程异常：开发等待（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1964,
@@ -777,6 +1071,12 @@
         }
     },
     "点击刚坦克": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击刚坦克",
+            "Node.Action.Succeeded": "节点动作完成：点击刚坦克",
+            "Node.Action.Failed": "节点动作失败：点击刚坦克",
+            "Node.PipelineNode.Failed": "节点流程异常：点击刚坦克（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1464,
@@ -801,6 +1101,12 @@
         }
     },
     "点击地球联邦": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击地球联邦",
+            "Node.Action.Succeeded": "节点动作完成：点击地球联邦",
+            "Node.Action.Failed": "节点动作失败：点击地球联邦",
+            "Node.PipelineNode.Failed": "节点流程异常：点击地球联邦（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1202,
@@ -824,6 +1130,12 @@
         }
     },
     "点击战舰": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击战舰",
+            "Node.Action.Succeeded": "节点动作完成：点击战舰",
+            "Node.Action.Failed": "节点动作失败：点击战舰",
+            "Node.PipelineNode.Failed": "节点流程异常：点击战舰（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 675,
@@ -855,6 +1167,12 @@
         "timeout": 2000
     },
     "点击终极": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击终极",
+            "Node.Action.Succeeded": "节点动作完成：点击终极",
+            "Node.Action.Failed": "节点动作失败：点击终极",
+            "Node.PipelineNode.Failed": "节点流程异常：点击终极（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 942,
@@ -878,6 +1196,12 @@
         }
     },
     "点击高级": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：点击高级",
+            "Node.Action.Succeeded": "节点动作完成：点击高级",
+            "Node.Action.Failed": "节点动作失败：点击高级",
+            "Node.PipelineNode.Failed": "节点流程异常：点击高级（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 528,
@@ -918,6 +1242,10 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：登录体力领取",
+            "Node.Action.Succeeded": "节点动作完成：登录体力领取",
+            "Node.Action.Failed": "节点动作失败：登录体力领取",
+            "Node.PipelineNode.Failed": "节点流程异常：登录体力领取（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始领取登录体力"
         },
         "max_hit": 1,
@@ -934,6 +1262,12 @@
         }
     },
     "确认购买": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：确认购买",
+            "Node.Action.Succeeded": "节点动作完成：确认购买",
+            "Node.Action.Failed": "节点动作失败：确认购买",
+            "Node.PipelineNode.Failed": "节点流程异常：确认购买（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1524,
@@ -975,6 +1309,9 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：确认领取战舰体力",
+            "Node.Action.Failed": "节点动作失败：确认领取战舰体力",
+            "Node.PipelineNode.Failed": "节点流程异常：确认领取战舰体力（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "战舰体力领取成功",
             "Node.Recognition.Failed": "未领取成功"
         },
@@ -1004,6 +1341,10 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：确认领取日常奖励",
+            "Node.Action.Succeeded": "节点动作完成：确认领取日常奖励",
+            "Node.Action.Failed": "节点动作失败：确认领取日常奖励",
+            "Node.PipelineNode.Failed": "节点流程异常：确认领取日常奖励（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "日常奖励领取成功"
         },
         "recognition": {
@@ -1018,6 +1359,12 @@
         }
     },
     "确认领取登录体力": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：确认领取登录体力",
+            "Node.Action.Succeeded": "节点动作完成：确认领取登录体力",
+            "Node.Action.Failed": "节点动作失败：确认领取登录体力",
+            "Node.PipelineNode.Failed": "节点流程异常：确认领取登录体力（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1010,
@@ -1041,6 +1388,12 @@
         }
     },
     "确认领取礼物": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：确认领取礼物",
+            "Node.Action.Succeeded": "节点动作完成：确认领取礼物",
+            "Node.Action.Failed": "节点动作失败：确认领取礼物",
+            "Node.PipelineNode.Failed": "节点流程异常：确认领取礼物（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 1232,
@@ -1075,6 +1428,9 @@
             "type": "Click"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：等待画面",
+            "Node.Action.Failed": "节点动作失败：等待画面",
+            "Node.PipelineNode.Failed": "节点流程异常：等待画面（请检查动作、识别结果或等待超时）",
             "Node.Action.Succeeded": "开发强化任务成功"
         },
         "post_wait_freezes": 200,
@@ -1108,11 +1464,40 @@
         "enabled": false,
         "max_hit": 1,
         "next": [
-            "主画面检测"
+            "日常_角色要求后确认主页",
+            "日常_角色要求后从基地返回"
         ],
         "focus": {
+            "Node.Action.Starting": "节点开始：日常_角色要求",
+            "Node.Action.Succeeded": "节点动作完成：日常_角色要求",
+            "Node.Action.Failed": "节点动作失败：日常_角色要求",
+            "Node.PipelineNode.Failed": "节点流程异常：日常_角色要求（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始日常角色要求"
         }
+    },
+    "日常_角色要求后从基地返回": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": ["日常_角色要求后基地标题", "日常_角色要求后主画面按钮"],
+                "box_index": 1
+            }
+        },
+        "action": "Click",
+        "next": ["日常_角色要求后确认主页"],
+        "timeout": 10000,
+        "focus": {"Node.Action.Succeeded": "角色要求结束，已点击个人基地的主画面按钮"}
+    },
+    "日常_角色要求后基地标题": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^个人基地$"], "roi": [8, 2, 218, 60]}}
+    },
+    "日常_角色要求后主画面按钮": {
+        "recognition": {"type": "OCR", "param": {"expected": ["^主画面$"], "roi": [75, 653, 112, 60]}}
+    },
+    "日常_角色要求后确认主页": {
+        "recognition": {"type": "And", "param": {"all_of": ["游戏唤醒_主页等级", "游戏唤醒_主页关卡菜单"]}},
+        "next": ["主画面检测"],
+        "focus": {"Node.Action.Succeeded": "角色要求已返回主页，继续日常任务"}
     },
     "结束出口": {
         "$__mpe_code": {
@@ -1127,6 +1512,10 @@
         },
         "enabled": true,
         "focus": {
+            "Node.Action.Starting": "节点开始：结束出口",
+            "Node.Action.Succeeded": "节点动作完成：结束出口",
+            "Node.Action.Failed": "节点动作失败：结束出口",
+            "Node.PipelineNode.Failed": "节点流程异常：结束出口（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Starting": "任务结束"
         }
     },
@@ -1144,6 +1533,10 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：购买成功退出",
+            "Node.Action.Succeeded": "节点动作完成：购买成功退出",
+            "Node.Action.Failed": "节点动作失败：购买成功退出",
+            "Node.PipelineNode.Failed": "节点流程异常：购买成功退出（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Starting": "免费购买已完成"
         },
         "post_delay": 200,
@@ -1163,6 +1556,9 @@
             "type": "Custom"
         },
         "focus": {
+            "Node.Action.Starting": "节点开始：返回主画面",
+            "Node.Action.Succeeded": "节点动作完成：返回主画面",
+            "Node.PipelineNode.Failed": "节点流程异常：返回主画面（请检查动作、识别结果或等待超时）",
             "Node.Action.Failed": "MGA_TASK_FAILED: 强制返回主页失败"
         },
         "timeout": 5000
@@ -1180,6 +1576,10 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：进入商店",
+            "Node.Action.Succeeded": "节点动作完成：进入商店",
+            "Node.Action.Failed": "节点动作失败：进入商店",
+            "Node.PipelineNode.Failed": "节点流程异常：进入商店（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始执行商店购买任务"
         },
         "max_hit": 1,
@@ -1196,6 +1596,12 @@
         }
     },
     "领取": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：领取",
+            "Node.Action.Succeeded": "节点动作完成：领取",
+            "Node.Action.Failed": "节点动作失败：领取",
+            "Node.PipelineNode.Failed": "节点流程异常：领取（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 970,
@@ -1223,6 +1629,12 @@
         "timeout": 2000
     },
     "领取体力": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：领取体力",
+            "Node.Action.Succeeded": "节点动作完成：领取体力",
+            "Node.Action.Failed": "节点动作失败：领取体力",
+            "Node.PipelineNode.Failed": "节点流程异常：领取体力（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 630,
@@ -1262,6 +1674,10 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：领取战舰体力",
+            "Node.Action.Succeeded": "节点动作完成：领取战舰体力",
+            "Node.Action.Failed": "节点动作失败：领取战舰体力",
+            "Node.PipelineNode.Failed": "节点流程异常：领取战舰体力（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始领取战舰体力"
         },
         "max_hit": 1,
@@ -1282,6 +1698,12 @@
         "timeout": 2000
     },
     "领取日常奖励": {
+        "focus": {
+            "Node.Action.Starting": "节点开始：领取日常奖励",
+            "Node.Action.Succeeded": "节点动作完成：领取日常奖励",
+            "Node.Action.Failed": "节点动作失败：领取日常奖励",
+            "Node.PipelineNode.Failed": "节点流程异常：领取日常奖励（请检查动作、识别结果或等待超时）"
+        },
         "$__mpe_code": {
             "position": {
                 "x": 646,
@@ -1318,6 +1740,10 @@
         },
         "enabled": false,
         "focus": {
+            "Node.Action.Starting": "节点开始：领取礼物",
+            "Node.Action.Succeeded": "节点动作完成：领取礼物",
+            "Node.Action.Failed": "节点动作失败：领取礼物",
+            "Node.PipelineNode.Failed": "节点流程异常：领取礼物（请检查动作、识别结果或等待超时）",
             "Node.Recognition.Succeeded": "开始领取礼物"
         },
         "max_hit": 1,
